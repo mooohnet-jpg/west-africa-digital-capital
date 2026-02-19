@@ -2,95 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+/* ============================================
+   SENEGAL CAPITAL INTELLIGENCE – DESIGN SYSTEM
+   Atlantic Blue · Institutional Green · Sand
+   ============================================ */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core Palette */
+    --background: 36 22% 97%;
+    --foreground: 218 42% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 218 42% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 218 42% 12%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Atlantic Blue – Primary Brand */
+    --primary: 210 65% 28%;
+    --primary-foreground: 36 22% 97%;
+    --primary-light: 210 55% 42%;
+    --primary-dark: 210 70% 18%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Institutional Green – Secondary */
+    --secondary: 155 45% 30%;
+    --secondary-foreground: 36 22% 97%;
+    --secondary-light: 155 40% 42%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Sand Neutrals */
+    --muted: 36 18% 93%;
+    --muted-foreground: 218 20% 42%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Gold Accent */
+    --accent: 38 62% 52%;
+    --accent-foreground: 218 42% 12%;
+    --accent-light: 38 70% 68%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Borders & Inputs */
+    --border: 36 15% 86%;
+    --input: 36 15% 86%;
+    --ring: 210 65% 28%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Semantic */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* Sidebar */
+    --sidebar-background: 218 42% 10%;
+    --sidebar-foreground: 36 22% 92%;
+    --sidebar-primary: 38 62% 52%;
+    --sidebar-primary-foreground: 218 42% 10%;
+    --sidebar-accent: 218 35% 18%;
+    --sidebar-accent-foreground: 36 22% 92%;
+    --sidebar-border: 218 35% 20%;
+    --sidebar-ring: 210 65% 55%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    /* Typography */
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
 
-    --sidebar-primary: 240 5.9% 10%;
+    /* Gradients */
+    --gradient-hero: linear-gradient(
+      165deg,
+      hsl(210, 70%, 14%) 0%,
+      hsl(210, 60%, 22%) 40%,
+      hsl(218, 55%, 10%) 100%
+    );
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-dark)));
+    --gradient-gold: linear-gradient(135deg, hsl(38, 62%, 52%), hsl(38, 70%, 38%));
+    --gradient-section: linear-gradient(180deg, hsl(36, 22%, 97%) 0%, hsl(210, 30%, 95%) 100%);
+    --gradient-card-hover: linear-gradient(135deg, hsl(210, 65%, 28%, 0.04) 0%, hsl(38, 62%, 52%, 0.06) 100%);
 
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Shadows */
+    --shadow-card: 0 2px 16px -4px hsl(210, 65%, 28%, 0.12), 0 1px 4px hsl(210, 65%, 28%, 0.06);
+    --shadow-card-hover: 0 8px 32px -8px hsl(210, 65%, 28%, 0.22), 0 2px 8px hsl(210, 65%, 28%, 0.1);
+    --shadow-nav: 0 2px 24px -4px hsl(218, 42%, 12%, 0.18);
+    --shadow-gold: 0 4px 24px -4px hsl(38, 62%, 52%, 0.3);
   }
 }
 
@@ -99,7 +91,257 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    line-height: 1.6;
   }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-serif);
+    line-height: 1.2;
+  }
+
+  /* Editorial Typography Scale */
+  .display-xl {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .display-lg {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .display-md {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .display-sm {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .label-caps {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .body-editorial {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    font-weight: 400;
+  }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(36, 22%, 95%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(210, 65%, 28%);
+  border-radius: 3px;
+}
+
+/* ============================================
+   SECTION DIVIDER
+   ============================================ */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--border)) 20%,
+    hsl(var(--accent) / 0.4) 50%,
+    hsl(var(--border)) 80%,
+    transparent 100%
+  );
+  margin: 0;
+}
+
+.section-divider-gold {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--accent)) 20%,
+    hsl(var(--accent-light)) 50%,
+    hsl(var(--accent)) 80%,
+    transparent 100%
+  );
+}
+
+/* ============================================
+   DATA CALLOUT BOXES
+   ============================================ */
+.data-callout {
+  background: hsl(var(--card));
+  border-left: 3px solid hsl(var(--accent));
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.data-callout-primary {
+  background: hsl(var(--primary) / 0.05);
+  border-left: 3px solid hsl(var(--primary));
+}
+
+.data-callout-green {
+  background: hsl(var(--secondary) / 0.05);
+  border-left: 3px solid hsl(var(--secondary));
+}
+
+/* ============================================
+   MAGAZINE FEATURE LAYOUTS
+   ============================================ */
+.magazine-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .magazine-grid-2 {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 3rem;
+  }
+  .magazine-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawLine {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(38, 62%, 52%, 0.3); }
+  50%       { box-shadow: 0 0 0 8px hsl(38, 62%, 52%, 0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease both;
+}
+.animate-slide-left {
+  animation: slideInLeft 0.6s ease both;
+}
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+.animate-delay-400 { animation-delay: 0.4s; }
+.animate-delay-500 { animation-delay: 0.5s; }
+.animate-delay-600 { animation-delay: 0.6s; }
+
+/* ============================================
+   HERO OVERLAY
+   ============================================ */
+.hero-overlay {
+  background: var(--gradient-hero);
+}
+
+.hero-image-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    hsl(210, 70%, 12%, 0.92) 0%,
+    hsl(210, 70%, 12%, 0.75) 50%,
+    hsl(210, 70%, 12%, 0.45) 100%
+  );
+  z-index: 1;
+}
+
+/* ============================================
+   LOCKED CONTENT OVERLAY
+   ============================================ */
+.locked-blur {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ============================================
+   NAV GLASS
+   ============================================ */
+.nav-glass {
+  background: hsl(218, 42%, 10%, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ============================================
+   PULLQUOTE EDITORIAL
+   ============================================ */
+.pullquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  border-left: 4px solid hsl(var(--accent));
+  padding-left: 1.5rem;
+  color: hsl(var(--primary));
 }
