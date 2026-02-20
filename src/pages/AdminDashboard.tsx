@@ -1,0 +1,349 @@
+import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, ChevronDown } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/useAuth';
+import ScrollReveal from '@/components/ScrollReveal';
+
+type Stage = 'Origination' | 'Structuring' | 'Due Diligence' | 'Term Sheet' | 'Closing';
+type Status = 'Active' | 'Monitoring' | 'Closed';
+
+interface Deal {
+  id: string;
+  name: string;
+  sector: string;
+  country: string;
+  stage: Stage;
+  status: Status;
+  capital_requirement: string;
+  target_return: string;
+  timeline: string;
+  tags: string[];
+  summary: string;
+  locked: boolean;
+  sort_order: number;
+}
+
+const STAGES: Stage[] = ['Origination', 'Structuring', 'Due Diligence', 'Term Sheet', 'Closing'];
+const STATUSES: Status[] = ['Active', 'Monitoring', 'Closed'];
+const SECTORS = ['Energy & Gas', 'Ports & Logistics', 'Real Estate', 'Mining', 'Digital Finance', 'Agriculture'];
+
+const emptyDeal: Omit<Deal, 'id'> = {
+  name: '', sector: SECTORS[0], country: 'Senegal', stage: 'Origination', status: 'Active',
+  capital_requirement: '', target_return: '', timeline: '', tags: [], summary: '', locked: true, sort_order: 0,
+};
+
+const STAGE_COLORS: Record<Stage, string> = {
+  'Origination': 'bg-muted-foreground/20 text-muted-foreground',
+  'Structuring': 'bg-primary/15 text-primary',
+  'Due Diligence': 'bg-accent/15 text-accent',
+  'Term Sheet': 'bg-secondary/15 text-secondary',
+  'Closing': 'bg-emerald-500/15 text-emerald-600',
+};
+
+const inputClass = "w-full bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/20 transition-all";
+const labelClass = "label-caps text-muted-foreground text-[0.65rem] block mb-1.5";
+
+interface DealFormProps {
+  initial?: Deal;
+  onSave: (data: Omit<Deal, 'id'>) => Promise<void>;
+  onCancel: () => void;
+  saving: boolean;
+}
+
+const DealForm = ({ initial, onSave, onCancel, saving }: DealFormProps) => {
+  const [form, setForm] = useState<Omit<Deal, 'id'>>(initial ? {
+    name: initial.name, sector: initial.sector, country: initial.country,
+    stage: initial.stage, status: initial.status, capital_requirement: initial.capital_requirement,
+    target_return: initial.target_return, timeline: initial.timeline,
+    tags: initial.tags, summary: initial.summary, locked: initial.locked, sort_order: initial.sort_order,
+  } : { ...emptyDeal });
+
+  const [tagInput, setTagInput] = useState('');
+
+  const set = (k: keyof typeof form, v: unknown) => setForm(f => ({ ...f, [k]: v }));
+
+  const addTag = () => {
+    const t = tagInput.trim();
+    if (t && !form.tags.includes(t)) set('tags', [...form.tags, t]);
+    setTagInput('');
+  };
+
+  const removeTag = (tag: string) => set('tags', form.tags.filter(t => t !== tag));
+
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="md:col-span-2">
+          <label className={labelClass}>Deal Name *</label>
+          <input className={inputClass} value={form.name} onChange={e => set('name', e.target.value)} placeholder="Deal name" required />
+        </div>
+        <div>
+          <label className={labelClass}>Sector *</label>
+          <select className={inputClass} value={form.sector} onChange={e => set('sector', e.target.value)}>
+            {SECTORS.map(s => <option key={s}>{s}</option>)}
+          </select>
+        </div>
+        <div>
+          <label className={labelClass}>Country / Region *</label>
+          <input className={inputClass} value={form.country} onChange={e => set('country', e.target.value)} placeholder="e.g. Senegal" />
+        </div>
+        <div>
+          <label className={labelClass}>Stage</label>
+          <select className={inputClass} value={form.stage} onChange={e => set('stage', e.target.value as Stage)}>
+            {STAGES.map(s => <option key={s}>{s}</option>)}
+          </select>
+        </div>
+        <div>
+          <label className={labelClass}>Status</label>
+          <select className={inputClass} value={form.status} onChange={e => set('status', e.target.value as Status)}>
+            {STATUSES.map(s => <option key={s}>{s}</option>)}
+          </select>
+        </div>
+        <div>
+          <label className={labelClass}>Capital Requirement</label>
+          <input className={inputClass} value={form.capital_requirement} onChange={e => set('capital_requirement', e.target.value)} placeholder="e.g. $420M" />
+        </div>
+        <div>
+          <label className={labelClass}>Target Return</label>
+          <input className={inputClass} value={form.target_return} onChange={e => set('target_return', e.target.value)} placeholder="e.g. 9–12% IRR" />
+        </div>
+        <div>
+          <label className={labelClass}>Timeline</label>
+          <input className={inputClass} value={form.timeline} onChange={e => set('timeline', e.target.value)} placeholder="e.g. Q3 2025 close" />
+        </div>
+        <div>
+          <label className={labelClass}>Sort Order</label>
+          <input type="number" className={inputClass} value={form.sort_order} onChange={e => set('sort_order', parseInt(e.target.value) || 0)} />
+        </div>
+        <div className="md:col-span-2">
+          <label className={labelClass}>Summary *</label>
+          <textarea className={`${inputClass} min-h-[90px] resize-none`} value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="Deal summary" />
+        </div>
+        <div className="md:col-span-2">
+          <label className={labelClass}>Tags</label>
+          <div className="flex gap-2 flex-wrap mb-2">
+            {form.tags.map(tag => (
+              <span key={tag} className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary/10 text-primary text-xs rounded border border-primary/20">
+                {tag}
+                <button type="button" onClick={() => removeTag(tag)} className="hover:text-destructive transition-colors"><X size={10} /></button>
+              </span>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <input className={inputClass} value={tagInput} onChange={e => setTagInput(e.target.value)} placeholder="Add tag…" onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } }} />
+            <button type="button" onClick={addTag} className="px-3 py-2 bg-muted border border-border rounded text-xs text-muted-foreground hover:text-foreground transition-colors">Add</button>
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <input type="checkbox" id="locked" checked={form.locked} onChange={e => set('locked', e.target.checked)} className="rounded border-border" />
+          <label htmlFor="locked" className="text-sm text-foreground">Locked (requires login to view)</label>
+        </div>
+      </div>
+
+      <div className="flex gap-3 pt-2">
+        <button
+          onClick={() => onSave(form)}
+          disabled={saving || !form.name.trim() || !form.summary.trim()}
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded hover:bg-primary/90 transition-colors disabled:opacity-50"
+        >
+          <Check size={14} />
+          {saving ? 'Saving…' : 'Save Deal'}
+        </button>
+        <button onClick={onCancel} className="px-4 py-2.5 border border-border text-muted-foreground text-sm rounded hover:text-foreground transition-colors">
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+};
+
+const AdminDashboard = () => {
+  const { user, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
+  const [deals, setDeals] = useState<Deal[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);   // deal id or 'new'
+  const [saving, setSaving] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
+
+  // Redirect if not logged in
+  useEffect(() => {
+    if (!authLoading && !user) navigate('/login');
+  }, [user, authLoading, navigate]);
+
+  const fetchDeals = async () => {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from('deals')
+      .select('*')
+      .order('sort_order', { ascending: true });
+    if (error) setError(error.message);
+    else setDeals((data as Deal[]) || []);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    if (user) fetchDeals();
+  }, [user]);
+
+  const handleCreate = async (formData: Omit<Deal, 'id'>) => {
+    setSaving(true);
+    const { error } = await supabase.from('deals').insert([formData]);
+    if (error) setError(error.message);
+    else { setEditing(null); await fetchDeals(); }
+    setSaving(false);
+  };
+
+  const handleUpdate = async (id: string, formData: Omit<Deal, 'id'>) => {
+    setSaving(true);
+    const { error } = await supabase.from('deals').update(formData).eq('id', id);
+    if (error) setError(error.message);
+    else { setEditing(null); await fetchDeals(); }
+    setSaving(false);
+  };
+
+  const handleDelete = async (id: string) => {
+    const { error } = await supabase.from('deals').delete().eq('id', id);
+    if (error) setError(error.message);
+    else { setDeleteConfirm(null); await fetchDeals(); }
+  };
+
+  if (authLoading || !user) return (
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="w-6 h-6 border-2 border-accent/30 border-t-accent rounded-full animate-spin" />
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen pt-16 bg-muted/40">
+      {/* Header */}
+      <div className="bg-atlantic-900 border-b border-sand-200/10">
+        <div className="container mx-auto px-4 py-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="flex items-center gap-3 mb-1">
+                <Link to="/deal-flow" className="inline-flex items-center gap-1.5 text-sand-400 hover:text-sand-200 text-xs transition-colors">
+                  <ArrowLeft size={12} />
+                  Deal Flow
+                </Link>
+              </div>
+              <div className="flex items-center gap-3">
+                <Shield size={18} className="text-accent" />
+                <h1 className="font-serif text-sand-50 text-2xl font-bold">Deal Flow Admin</h1>
+              </div>
+              <p className="text-sand-400 text-sm mt-1">Manage the active deal pipeline · {deals.length} deals</p>
+            </div>
+            <button
+              onClick={() => setEditing('new')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors"
+            >
+              <Plus size={15} />
+              Add Deal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-8">
+        {error && (
+          <div className="flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded mb-6">
+            <AlertCircle size={15} className="text-red-500 shrink-0 mt-0.5" />
+            <p className="text-red-700 text-sm">{error}</p>
+            <button onClick={() => setError(null)} className="ml-auto text-red-400 hover:text-red-600"><X size={14} /></button>
+          </div>
+        )}
+
+        {/* New Deal Form */}
+        {editing === 'new' && (
+          <ScrollReveal variant="fade-up">
+            <div className="bg-card border border-border rounded p-6 shadow-card mb-6">
+              <h2 className="font-serif text-foreground text-lg font-semibold mb-5 pb-3 border-b border-border">New Deal</h2>
+              <DealForm onSave={handleCreate} onCancel={() => setEditing(null)} saving={saving} />
+            </div>
+          </ScrollReveal>
+        )}
+
+        {/* Deal List */}
+        {loading ? (
+          <div className="flex items-center justify-center py-20">
+            <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {deals.map((deal, i) => (
+              <ScrollReveal key={deal.id} variant="fade-up" delay={i * 40}>
+                <div className="bg-card border border-border rounded shadow-card overflow-hidden">
+                  {editing === deal.id ? (
+                    <div className="p-6">
+                      <h2 className="font-serif text-foreground text-base font-semibold mb-4 pb-3 border-b border-border">Edit Deal</h2>
+                      <DealForm
+                        initial={deal}
+                        onSave={(data) => handleUpdate(deal.id, data)}
+                        onCancel={() => setEditing(null)}
+                        saving={saving}
+                      />
+                    </div>
+                  ) : (
+                    <div className="p-5">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap mb-2">
+                            <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${STAGE_COLORS[deal.stage]}`}>{deal.stage}</span>
+                            <span className="label-caps text-[0.6rem] text-muted-foreground border border-border px-2 py-0.5 rounded">{deal.status}</span>
+                            {deal.locked && <span className="label-caps text-[0.58rem] text-accent border border-accent/30 px-2 py-0.5 rounded">Locked</span>}
+                            <span className="label-caps text-[0.58rem] text-muted-foreground">#{deal.sort_order}</span>
+                          </div>
+                          <h3 className="font-serif text-foreground font-semibold leading-snug mb-1">{deal.name}</h3>
+                          <p className="text-xs text-muted-foreground mb-2">{deal.sector} · {deal.country} · {deal.capital_requirement} · {deal.target_return}</p>
+                          <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{deal.summary}</p>
+                          <div className="flex flex-wrap gap-1 mt-2">
+                            {deal.tags.map(t => (
+                              <span key={t} className="label-caps text-[0.55rem] border border-border text-muted-foreground px-1.5 py-0.5 rounded">{t}</span>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <Link
+                            to={`/report/${deal.id}`}
+                            className="p-2 text-muted-foreground hover:text-primary transition-colors rounded hover:bg-muted"
+                            title="View report"
+                          >
+                            <ArrowLeft size={15} className="rotate-180" />
+                          </Link>
+                          <button onClick={() => setEditing(deal.id)} className="p-2 text-muted-foreground hover:text-primary transition-colors rounded hover:bg-muted">
+                            <Pencil size={15} />
+                          </button>
+                          {deleteConfirm === deal.id ? (
+                            <div className="flex items-center gap-1">
+                              <button onClick={() => handleDelete(deal.id)} className="p-2 text-destructive hover:bg-destructive/10 rounded transition-colors"><Check size={15} /></button>
+                              <button onClick={() => setDeleteConfirm(null)} className="p-2 text-muted-foreground hover:bg-muted rounded transition-colors"><X size={15} /></button>
+                            </div>
+                          ) : (
+                            <button onClick={() => setDeleteConfirm(deal.id)} className="p-2 text-muted-foreground hover:text-destructive transition-colors rounded hover:bg-muted">
+                              <Trash2 size={15} />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </ScrollReveal>
+            ))}
+
+            {deals.length === 0 && !loading && (
+              <div className="text-center py-16 text-muted-foreground">
+                <p className="font-serif text-xl mb-2">No deals yet</p>
+                <button onClick={() => setEditing('new')} className="text-sm text-accent hover:text-accent-light transition-colors">Add your first deal →</button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default AdminDashboard;
