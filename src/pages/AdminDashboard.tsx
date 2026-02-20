@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, ChevronDown } from 'lucide-react';
+import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -24,6 +24,20 @@ interface Deal {
   sort_order: number;
 }
 
+interface Profile {
+  id: string;
+  user_id: string;
+  full_name: string | null;
+  institution: string | null;
+  role: string | null;
+  created_at: string;
+}
+
+interface UserRole {
+  user_id: string;
+  role: 'admin' | 'user';
+}
+
 const STAGES: Stage[] = ['Origination', 'Structuring', 'Due Diligence', 'Term Sheet', 'Closing'];
 const STATUSES: Status[] = ['Active', 'Monitoring', 'Closed'];
 const SECTORS = ['Energy & Gas', 'Ports & Logistics', 'Real Estate', 'Mining', 'Digital Finance', 'Agriculture'];
@@ -44,6 +58,7 @@ const STAGE_COLORS: Record<Stage, string> = {
 const inputClass = "w-full bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/20 transition-all";
 const labelClass = "label-caps text-muted-foreground text-[0.65rem] block mb-1.5";
 
+// ──────────── Deal Form ────────────
 interface DealFormProps {
   initial?: Deal;
   onSave: (data: Omit<Deal, 'id'>) => Promise<void>;
@@ -58,17 +73,9 @@ const DealForm = ({ initial, onSave, onCancel, saving }: DealFormProps) => {
     target_return: initial.target_return, timeline: initial.timeline,
     tags: initial.tags, summary: initial.summary, locked: initial.locked, sort_order: initial.sort_order,
   } : { ...emptyDeal });
-
   const [tagInput, setTagInput] = useState('');
-
   const set = (k: keyof typeof form, v: unknown) => setForm(f => ({ ...f, [k]: v }));
-
-  const addTag = () => {
-    const t = tagInput.trim();
-    if (t && !form.tags.includes(t)) set('tags', [...form.tags, t]);
-    setTagInput('');
-  };
-
+  const addTag = () => { const t = tagInput.trim(); if (t && !form.tags.includes(t)) set('tags', [...form.tags, t]); setTagInput(''); };
   const removeTag = (tag: string) => set('tags', form.tags.filter(t => t !== tag));
 
   return (
@@ -140,7 +147,6 @@ const DealForm = ({ initial, onSave, onCancel, saving }: DealFormProps) => {
           <label htmlFor="locked" className="text-sm text-foreground">Locked (requires login to view)</label>
         </div>
       </div>
-
       <div className="flex gap-3 pt-2">
         <button
           onClick={() => onSave(form)}
@@ -158,36 +164,58 @@ const DealForm = ({ initial, onSave, onCancel, saving }: DealFormProps) => {
   );
 };
 
+// ──────────── Main Dashboard ────────────
+type Tab = 'deals' | 'users';
+
 const AdminDashboard = () => {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, isAdmin } = useAuth();
   const navigate = useNavigate();
+
+  const [tab, setTab] = useState<Tab>('deals');
+
+  // Deals state
   const [deals, setDeals] = useState<Deal[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [editing, setEditing] = useState<string | null>(null);   // deal id or 'new'
+  const [editing, setEditing] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
 
-  // Redirect if not logged in
+  // Users state
+  const [profiles, setProfiles] = useState<Profile[]>([]);
+  const [adminIds, setAdminIds] = useState<Set<string>>(new Set());
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [roleUpdating, setRoleUpdating] = useState<string | null>(null);
+
+  // Redirect if not admin
   useEffect(() => {
-    if (!authLoading && !user) navigate('/login');
-  }, [user, authLoading, navigate]);
+    if (!authLoading && (!user || !isAdmin)) navigate('/login');
+  }, [user, authLoading, isAdmin, navigate]);
 
   const fetchDeals = async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from('deals')
-      .select('*')
-      .order('sort_order', { ascending: true });
+    const { data, error } = await supabase.from('deals').select('*').order('sort_order', { ascending: true });
     if (error) setError(error.message);
     else setDeals((data as Deal[]) || []);
     setLoading(false);
   };
 
-  useEffect(() => {
-    if (user) fetchDeals();
-  }, [user]);
+  useEffect(() => { if (user) fetchDeals(); }, [user]);
 
+  const fetchUsers = async () => {
+    setUsersLoading(true);
+    const [{ data: profileData }, { data: roleData }] = await Promise.all([
+      supabase.from('profiles').select('*').order('created_at', { ascending: false }),
+      supabase.from('user_roles').select('user_id, role').eq('role', 'admin'),
+    ]);
+    if (profileData) setProfiles(profileData as Profile[]);
+    if (roleData) setAdminIds(new Set((roleData as UserRole[]).map(r => r.user_id)));
+    setUsersLoading(false);
+  };
+
+  useEffect(() => { if (user && tab === 'users') fetchUsers(); }, [user, tab]);
+
+  // Deal CRUD
   const handleCreate = async (formData: Omit<Deal, 'id'>) => {
     setSaving(true);
     const { error } = await supabase.from('deals').insert([formData]);
@@ -195,7 +223,6 @@ const AdminDashboard = () => {
     else { setEditing(null); await fetchDeals(); }
     setSaving(false);
   };
-
   const handleUpdate = async (id: string, formData: Omit<Deal, 'id'>) => {
     setSaving(true);
     const { error } = await supabase.from('deals').update(formData).eq('id', id);
@@ -203,11 +230,25 @@ const AdminDashboard = () => {
     else { setEditing(null); await fetchDeals(); }
     setSaving(false);
   };
-
   const handleDelete = async (id: string) => {
     const { error } = await supabase.from('deals').delete().eq('id', id);
     if (error) setError(error.message);
     else { setDeleteConfirm(null); await fetchDeals(); }
+  };
+
+  // Role management
+  const toggleAdmin = async (userId: string) => {
+    if (userId === user?.id) return; // prevent self-demotion
+    setRoleUpdating(userId);
+    const isCurrentlyAdmin = adminIds.has(userId);
+    if (isCurrentlyAdmin) {
+      await supabase.from('user_roles').delete().eq('user_id', userId).eq('role', 'admin');
+      setAdminIds(prev => { const next = new Set(prev); next.delete(userId); return next; });
+    } else {
+      await supabase.from('user_roles').insert({ user_id: userId, role: 'admin' });
+      setAdminIds(prev => new Set([...prev, userId]));
+    }
+    setRoleUpdating(null);
   };
 
   if (authLoading || !user) return (
@@ -231,17 +272,37 @@ const AdminDashboard = () => {
               </div>
               <div className="flex items-center gap-3">
                 <Shield size={18} className="text-accent" />
-                <h1 className="font-serif text-sand-50 text-2xl font-bold">Deal Flow Admin</h1>
+                <h1 className="font-serif text-sand-50 text-2xl font-bold">Super Admin Dashboard</h1>
               </div>
-              <p className="text-sand-400 text-sm mt-1">Manage the active deal pipeline · {deals.length} deals</p>
+              <p className="text-sand-400 text-sm mt-1">Manage deals and user permissions</p>
             </div>
-            <button
-              onClick={() => setEditing('new')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors"
-            >
-              <Plus size={15} />
-              Add Deal
-            </button>
+            {tab === 'deals' && (
+              <button
+                onClick={() => setEditing('new')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors"
+              >
+                <Plus size={15} />
+                Add Deal
+              </button>
+            )}
+          </div>
+
+          {/* Tabs */}
+          <div className="flex gap-1 mt-6">
+            {(['deals', 'users'] as Tab[]).map(t => (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-t transition-colors ${
+                  tab === t
+                    ? 'bg-background text-foreground'
+                    : 'text-sand-400 hover:text-sand-200'
+                }`}
+              >
+                {t === 'deals' ? <Shield size={13} /> : <Users size={13} />}
+                {t === 'deals' ? `Deals (${deals.length})` : 'User Roles'}
+              </button>
+            ))}
           </div>
         </div>
       </div>
@@ -255,88 +316,178 @@ const AdminDashboard = () => {
           </div>
         )}
 
-        {/* New Deal Form */}
-        {editing === 'new' && (
-          <ScrollReveal variant="fade-up">
-            <div className="bg-card border border-border rounded p-6 shadow-card mb-6">
-              <h2 className="font-serif text-foreground text-lg font-semibold mb-5 pb-3 border-b border-border">New Deal</h2>
-              <DealForm onSave={handleCreate} onCancel={() => setEditing(null)} saving={saving} />
-            </div>
-          </ScrollReveal>
-        )}
+        {/* ── Deals Tab ── */}
+        {tab === 'deals' && (
+          <>
+            {editing === 'new' && (
+              <ScrollReveal variant="fade-up">
+                <div className="bg-card border border-border rounded p-6 shadow-card mb-6">
+                  <h2 className="font-serif text-foreground text-lg font-semibold mb-5 pb-3 border-b border-border">New Deal</h2>
+                  <DealForm onSave={handleCreate} onCancel={() => setEditing(null)} saving={saving} />
+                </div>
+              </ScrollReveal>
+            )}
 
-        {/* Deal List */}
-        {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {deals.map((deal, i) => (
-              <ScrollReveal key={deal.id} variant="fade-up" delay={i * 40}>
-                <div className="bg-card border border-border rounded shadow-card overflow-hidden">
-                  {editing === deal.id ? (
-                    <div className="p-6">
-                      <h2 className="font-serif text-foreground text-base font-semibold mb-4 pb-3 border-b border-border">Edit Deal</h2>
-                      <DealForm
-                        initial={deal}
-                        onSave={(data) => handleUpdate(deal.id, data)}
-                        onCancel={() => setEditing(null)}
-                        saving={saving}
-                      />
-                    </div>
-                  ) : (
-                    <div className="p-5">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap mb-2">
-                            <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${STAGE_COLORS[deal.stage]}`}>{deal.stage}</span>
-                            <span className="label-caps text-[0.6rem] text-muted-foreground border border-border px-2 py-0.5 rounded">{deal.status}</span>
-                            {deal.locked && <span className="label-caps text-[0.58rem] text-accent border border-accent/30 px-2 py-0.5 rounded">Locked</span>}
-                            <span className="label-caps text-[0.58rem] text-muted-foreground">#{deal.sort_order}</span>
-                          </div>
-                          <h3 className="font-serif text-foreground font-semibold leading-snug mb-1">{deal.name}</h3>
-                          <p className="text-xs text-muted-foreground mb-2">{deal.sector} · {deal.country} · {deal.capital_requirement} · {deal.target_return}</p>
-                          <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{deal.summary}</p>
-                          <div className="flex flex-wrap gap-1 mt-2">
-                            {deal.tags.map(t => (
-                              <span key={t} className="label-caps text-[0.55rem] border border-border text-muted-foreground px-1.5 py-0.5 rounded">{t}</span>
-                            ))}
+            {loading ? (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {deals.map((deal, i) => (
+                  <ScrollReveal key={deal.id} variant="fade-up" delay={i * 40}>
+                    <div className="bg-card border border-border rounded shadow-card overflow-hidden">
+                      {editing === deal.id ? (
+                        <div className="p-6">
+                          <h2 className="font-serif text-foreground text-base font-semibold mb-4 pb-3 border-b border-border">Edit Deal</h2>
+                          <DealForm initial={deal} onSave={(data) => handleUpdate(deal.id, data)} onCancel={() => setEditing(null)} saving={saving} />
+                        </div>
+                      ) : (
+                        <div className="p-5">
+                          <div className="flex items-start justify-between gap-4">
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap mb-2">
+                                <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${STAGE_COLORS[deal.stage]}`}>{deal.stage}</span>
+                                <span className="label-caps text-[0.6rem] text-muted-foreground border border-border px-2 py-0.5 rounded">{deal.status}</span>
+                                {deal.locked && <span className="label-caps text-[0.58rem] text-accent border border-accent/30 px-2 py-0.5 rounded">Locked</span>}
+                                <span className="label-caps text-[0.58rem] text-muted-foreground">#{deal.sort_order}</span>
+                              </div>
+                              <h3 className="font-serif text-foreground font-semibold leading-snug mb-1">{deal.name}</h3>
+                              <p className="text-xs text-muted-foreground mb-2">{deal.sector} · {deal.country} · {deal.capital_requirement} · {deal.target_return}</p>
+                              <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{deal.summary}</p>
+                              <div className="flex flex-wrap gap-1 mt-2">
+                                {deal.tags.map(t => (
+                                  <span key={t} className="label-caps text-[0.55rem] border border-border text-muted-foreground px-1.5 py-0.5 rounded">{t}</span>
+                                ))}
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <Link to={`/report/${deal.id}`} className="p-2 text-muted-foreground hover:text-primary transition-colors rounded hover:bg-muted" title="View report">
+                                <ArrowLeft size={15} className="rotate-180" />
+                              </Link>
+                              <button onClick={() => setEditing(deal.id)} className="p-2 text-muted-foreground hover:text-primary transition-colors rounded hover:bg-muted">
+                                <Pencil size={15} />
+                              </button>
+                              {deleteConfirm === deal.id ? (
+                                <div className="flex items-center gap-1">
+                                  <button onClick={() => handleDelete(deal.id)} className="p-2 text-destructive hover:bg-destructive/10 rounded transition-colors"><Check size={15} /></button>
+                                  <button onClick={() => setDeleteConfirm(null)} className="p-2 text-muted-foreground hover:bg-muted rounded transition-colors"><X size={15} /></button>
+                                </div>
+                              ) : (
+                                <button onClick={() => setDeleteConfirm(deal.id)} className="p-2 text-muted-foreground hover:text-destructive transition-colors rounded hover:bg-muted">
+                                  <Trash2 size={15} />
+                                </button>
+                              )}
+                            </div>
                           </div>
                         </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <Link
-                            to={`/report/${deal.id}`}
-                            className="p-2 text-muted-foreground hover:text-primary transition-colors rounded hover:bg-muted"
-                            title="View report"
-                          >
-                            <ArrowLeft size={15} className="rotate-180" />
-                          </Link>
-                          <button onClick={() => setEditing(deal.id)} className="p-2 text-muted-foreground hover:text-primary transition-colors rounded hover:bg-muted">
-                            <Pencil size={15} />
-                          </button>
-                          {deleteConfirm === deal.id ? (
-                            <div className="flex items-center gap-1">
-                              <button onClick={() => handleDelete(deal.id)} className="p-2 text-destructive hover:bg-destructive/10 rounded transition-colors"><Check size={15} /></button>
-                              <button onClick={() => setDeleteConfirm(null)} className="p-2 text-muted-foreground hover:bg-muted rounded transition-colors"><X size={15} /></button>
+                      )}
+                    </div>
+                  </ScrollReveal>
+                ))}
+                {deals.length === 0 && !loading && (
+                  <div className="text-center py-16 text-muted-foreground">
+                    <p className="font-serif text-xl mb-2">No deals yet</p>
+                    <button onClick={() => setEditing('new')} className="text-sm text-accent hover:text-accent-light transition-colors">Add your first deal →</button>
+                  </div>
+                )}
+              </div>
+            )}
+          </>
+        )}
+
+        {/* ── Users Tab ── */}
+        {tab === 'users' && (
+          <div>
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="font-serif text-foreground text-lg font-semibold">Platform Users</h2>
+                <p className="text-muted-foreground text-sm mt-0.5">Promote or revoke admin access for registered users</p>
+              </div>
+              <button onClick={fetchUsers} className="text-xs text-accent hover:text-accent-light transition-colors">
+                Refresh
+              </button>
+            </div>
+
+            {usersLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+              </div>
+            ) : profiles.length === 0 ? (
+              <div className="text-center py-16 text-muted-foreground">
+                <Users size={32} className="mx-auto mb-3 opacity-30" />
+                <p className="font-serif text-xl">No registered users yet</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {profiles.map((profile, i) => {
+                  const isThisAdmin = adminIds.has(profile.user_id);
+                  const isSelf = profile.user_id === user?.id;
+                  const isUpdating = roleUpdating === profile.user_id;
+
+                  return (
+                    <ScrollReveal key={profile.id} variant="fade-up" delay={i * 30}>
+                      <div className="bg-card border border-border rounded p-4 shadow-card flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
+                            isThisAdmin ? 'bg-accent/20' : 'bg-muted'
+                          }`}>
+                            {isThisAdmin
+                              ? <Crown size={15} className="text-accent" />
+                              : <span className="text-xs font-semibold text-muted-foreground">
+                                  {(profile.full_name || 'U')[0].toUpperCase()}
+                                </span>
+                            }
+                          </div>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <p className="text-sm font-medium text-foreground truncate">
+                                {profile.full_name || 'Unknown User'}
+                              </p>
+                              {isThisAdmin && (
+                                <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-accent/15 text-accent rounded border border-accent/20">
+                                  Admin
+                                </span>
+                              )}
+                              {isSelf && (
+                                <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-primary/10 text-primary rounded">
+                                  You
+                                </span>
+                              )}
                             </div>
+                            <p className="text-xs text-muted-foreground truncate">
+                              {profile.institution || 'No institution'} · Joined {new Date(profile.created_at).toLocaleDateString()}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="shrink-0">
+                          {isSelf ? (
+                            <span className="text-xs text-muted-foreground italic">Cannot change own role</span>
                           ) : (
-                            <button onClick={() => setDeleteConfirm(deal.id)} className="p-2 text-muted-foreground hover:text-destructive transition-colors rounded hover:bg-muted">
-                              <Trash2 size={15} />
+                            <button
+                              onClick={() => toggleAdmin(profile.user_id)}
+                              disabled={isUpdating}
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded border transition-colors disabled:opacity-50 ${
+                                isThisAdmin
+                                  ? 'border-destructive/30 text-destructive hover:bg-destructive/10'
+                                  : 'border-accent/40 text-accent hover:bg-accent/10'
+                              }`}
+                            >
+                              {isUpdating ? (
+                                <div className="w-3 h-3 border border-current border-t-transparent rounded-full animate-spin" />
+                              ) : isThisAdmin ? (
+                                <><UserMinus size={11} /> Revoke Admin</>
+                              ) : (
+                                <><Crown size={11} /> Promote to Admin</>
+                              )}
                             </button>
                           )}
                         </div>
                       </div>
-                    </div>
-                  )}
-                </div>
-              </ScrollReveal>
-            ))}
-
-            {deals.length === 0 && !loading && (
-              <div className="text-center py-16 text-muted-foreground">
-                <p className="font-serif text-xl mb-2">No deals yet</p>
-                <button onClick={() => setEditing('new')} className="text-sm text-accent hover:text-accent-light transition-colors">Add your first deal →</button>
+                    </ScrollReveal>
+                  );
+                })}
               </div>
             )}
           </div>

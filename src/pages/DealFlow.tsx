@@ -1,13 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   TrendingUp, Zap, Anchor, Building2, Wheat, BarChart3, Globe2,
-  Filter, ArrowRight, Clock, CheckCircle2, Activity, Lock
+  Filter, ArrowRight, Activity, Lock, Loader2
 } from 'lucide-react';
 import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
 
 type Stage = 'Origination' | 'Structuring' | 'Due Diligence' | 'Term Sheet' | 'Closing';
 type Status = 'Active' | 'Monitoring' | 'Closed';
@@ -16,16 +17,16 @@ interface Deal {
   id: string;
   name: string;
   sector: string;
-  sectorIcon: React.ElementType;
   country: string;
   stage: Stage;
   status: Status;
-  capitalRequirement: string;
-  targetReturn: string;
+  capital_requirement: string;
+  target_return: string;
   timeline: string;
   tags: string[];
   summary: string;
   locked: boolean;
+  sort_order: number;
 }
 
 const STAGE_ORDER: Stage[] = ['Origination', 'Structuring', 'Due Diligence', 'Term Sheet', 'Closing'];
@@ -44,98 +45,14 @@ const STATUS_COLORS: Record<Status, string> = {
   'Closed': 'text-muted-foreground',
 };
 
-const deals: Deal[] = [
-  {
-    id: 'deal-001',
-    name: 'Greater Tortue LNG Export Facility — Phase II Financing',
-    sector: 'Energy & Gas',
-    sectorIcon: Zap,
-    country: 'Senegal / Mauritania',
-    stage: 'Due Diligence',
-    status: 'Active',
-    capitalRequirement: '$1.2B',
-    targetReturn: '9–12% IRR',
-    timeline: 'Q3 2025 close',
-    tags: ['LNG', 'Infrastructure', 'Project Finance', 'ECOWAS'],
-    summary: 'Offshore LNG production and liquefaction infrastructure supporting 2.5 MTPA export capacity. Blended structure combining DFI senior debt, commercial tranche, and export credit agency guarantees.',
-    locked: false,
-  },
-  {
-    id: 'deal-002',
-    name: 'Dakar Port Logistics Corridor — Concession Bond',
-    sector: 'Ports & Logistics',
-    sectorIcon: Anchor,
-    country: 'Senegal',
-    stage: 'Term Sheet',
-    status: 'Active',
-    capitalRequirement: '$420M',
-    targetReturn: '7–9% IRR',
-    timeline: 'Q4 2025 close',
-    tags: ['Port', 'Logistics', 'Infrastructure Bond', 'Regional'],
-    summary: 'Greenfield container terminal expansion and inland logistics corridor development. 25-year concession structure with sovereign-backed minimum revenue guarantee.',
-    locked: false,
-  },
-  {
-    id: 'deal-003',
-    name: 'Diamniadio Smart City Mixed-Use Development',
-    sector: 'Real Estate',
-    sectorIcon: Building2,
-    country: 'Senegal',
-    stage: 'Structuring',
-    status: 'Active',
-    capitalRequirement: '$280M',
-    targetReturn: '8–10% IRR',
-    timeline: 'Q1 2026 close',
-    tags: ['Real Estate', 'Smart City', 'Mixed-Use', 'Tokenization'],
-    summary: 'Institutional-grade commercial and residential development within Senegal\'s flagship urban development program. Exploring fractional tokenization overlay for Asian family office participation.',
-    locked: true,
-  },
-  {
-    id: 'deal-004',
-    name: 'ECOWAS Phosphate Royalty Streaming Structure',
-    sector: 'Mining',
-    sectorIcon: Globe2,
-    country: 'Senegal / Guinea',
-    stage: 'Origination',
-    status: 'Active',
-    capitalRequirement: '$180M',
-    targetReturn: '10–14% IRR',
-    timeline: 'Q2 2026 close',
-    tags: ['Mining', 'Phosphate', 'Royalty', 'Blended Finance'],
-    summary: 'Royalty streaming structure over confirmed phosphate reserves with commodity-backed digital certificate overlay. Blended finance facility anchored by AfDB guarantee mechanism.',
-    locked: true,
-  },
-  {
-    id: 'deal-005',
-    name: 'BCEAO-Aligned Digital Payment Infrastructure',
-    sector: 'Digital Finance',
-    sectorIcon: BarChart3,
-    country: 'ECOWAS Region',
-    stage: 'Structuring',
-    status: 'Monitoring',
-    capitalRequirement: '$95M',
-    targetReturn: '12–16% IRR',
-    timeline: 'Q3 2026 close',
-    tags: ['Fintech', 'Stablecoin', 'Payment Rail', 'BCEAO'],
-    summary: 'Cross-border digital payment infrastructure targeting ECOWAS trade settlement corridors. BCEAO regulatory sandbox engagement ongoing. Singapore MAS co-regulatory dialogue initiated.',
-    locked: true,
-  },
-  {
-    id: 'deal-006',
-    name: 'Agri-Finance Warehouse Receipt Digitalization',
-    sector: 'Agriculture',
-    sectorIcon: Wheat,
-    country: 'Senegal / Côte d\'Ivoire',
-    stage: 'Origination',
-    status: 'Monitoring',
-    capitalRequirement: '$65M',
-    targetReturn: '11–15% IRR',
-    timeline: 'Q4 2026 close',
-    tags: ['Agriculture', 'Digital Finance', 'Impact', 'IFAD'],
-    summary: 'Digitalized warehouse receipt financing program enabling institutional capital access to structured agricultural lending. FAO/IFAD co-investment framework under development.',
-    locked: true,
-  },
-];
+const SECTOR_ICONS: Record<string, React.ElementType> = {
+  'Energy & Gas': Zap,
+  'Ports & Logistics': Anchor,
+  'Real Estate': Building2,
+  'Mining': Globe2,
+  'Digital Finance': BarChart3,
+  'Agriculture': Wheat,
+};
 
 const StageBar = ({ stage }: { stage: Stage }) => {
   const current = STAGE_ORDER.indexOf(stage);
@@ -155,7 +72,7 @@ const StageBar = ({ stage }: { stage: Stage }) => {
 };
 
 const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
-  const Icon = deal.sectorIcon;
+  const Icon = SECTOR_ICONS[deal.sector] ?? Globe2;
 
   const card = (
     <article className="bg-card border border-border rounded shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
@@ -187,8 +104,8 @@ const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
 
         <div className="grid grid-cols-3 gap-3">
           {[
-            { label: 'Capital', value: deal.capitalRequirement },
-            { label: 'Target Return', value: deal.targetReturn },
+            { label: 'Capital', value: deal.capital_requirement },
+            { label: 'Target Return', value: deal.target_return },
             { label: 'Timeline', value: deal.timeline },
           ].map(m => (
             <div key={m.label} className="bg-muted/60 rounded p-2.5">
@@ -219,6 +136,16 @@ const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
             </span>
           ))}
         </div>
+
+        {/* Report link for authenticated users */}
+        <div className="pt-1">
+          <Link
+            to={`/report/${deal.id}`}
+            className="inline-flex items-center gap-1.5 text-[0.7rem] text-accent hover:text-accent-light font-medium transition-colors"
+          >
+            View Full Report <ArrowRight size={11} />
+          </Link>
+        </div>
       </div>
     </article>
   );
@@ -239,8 +166,23 @@ const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
 
 const DealFlow = () => {
   const { user } = useAuth();
+  const [deals, setDeals] = useState<Deal[]>([]);
+  const [loadingDeals, setLoadingDeals] = useState(true);
   const [filterSector, setFilterSector] = useState<string>('All');
   const [filterStage, setFilterStage] = useState<string>('All');
+
+  useEffect(() => {
+    const fetchDeals = async () => {
+      setLoadingDeals(true);
+      const { data, error } = await supabase
+        .from('deals')
+        .select('*')
+        .order('sort_order', { ascending: true });
+      if (!error && data) setDeals(data as Deal[]);
+      setLoadingDeals(false);
+    };
+    fetchDeals();
+  }, []);
 
   const sectors = ['All', ...Array.from(new Set(deals.map(d => d.sector)))];
   const stages: string[] = ['All', ...STAGE_ORDER];
@@ -252,7 +194,13 @@ const DealFlow = () => {
   });
 
   const activePipeline = deals.filter(d => d.status === 'Active').length;
-  const totalCapital = '$2.24B';
+  const totalCapitalRaw = deals.reduce((sum, d) => {
+    const match = d.capital_requirement.match(/[\d.]+/);
+    return sum + (match ? parseFloat(match[0]) : 0);
+  }, 0);
+  const totalCapital = totalCapitalRaw >= 1000
+    ? `$${(totalCapitalRaw / 1000).toFixed(2)}B`
+    : `$${totalCapitalRaw}M`;
 
   return (
     <div className="min-h-screen pt-16">
@@ -282,16 +230,16 @@ const DealFlow = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <ScrollReveal variant="fade-up" delay={0}>
-              <DataCallout variant="gold" label="Active Opportunities" value={`${activePipeline}`} description="Deals currently in active pipeline" />
+              <DataCallout variant="gold" label="Active Opportunities" value={loadingDeals ? '—' : `${activePipeline}`} description="Deals currently in active pipeline" />
             </ScrollReveal>
             <ScrollReveal variant="fade-up" delay={80}>
-              <DataCallout variant="blue" label="Total Capital Sought" value={totalCapital} description="Aggregate capital requirement across pipeline" />
+              <DataCallout variant="blue" label="Total Capital Sought" value={loadingDeals ? '—' : totalCapital} description="Aggregate capital requirement across pipeline" />
             </ScrollReveal>
             <ScrollReveal variant="fade-up" delay={160}>
-              <DataCallout variant="green" label="Sectors Covered" value="6" description="Strategic sectors with active deal flow" />
+              <DataCallout variant="green" label="Sectors Covered" value={loadingDeals ? '—' : `${sectors.length - 1}`} description="Strategic sectors with active deal flow" />
             </ScrollReveal>
             <ScrollReveal variant="fade-up" delay={240}>
-              <DataCallout variant="gold" label="Avg. Target Return" value="10.8%" description="Portfolio-weighted IRR target" />
+              <DataCallout variant="gold" label="Total Pipeline" value={loadingDeals ? '—' : `${deals.length}`} description="Deals in active intelligence pipeline" />
             </ScrollReveal>
           </div>
         </div>
@@ -323,7 +271,6 @@ const DealFlow = () => {
               <span className="label-caps text-muted-foreground text-[0.65rem]">Filter Pipeline</span>
             </div>
             <div className="flex flex-wrap gap-2">
-              {/* Sector filter */}
               <div className="flex flex-wrap gap-1">
                 {sectors.map(s => (
                   <button
@@ -340,7 +287,6 @@ const DealFlow = () => {
                 ))}
               </div>
               <div className="w-px bg-border self-stretch hidden sm:block" />
-              {/* Stage filter */}
               <select
                 value={filterStage}
                 onChange={e => setFilterStage(e.target.value)}
@@ -358,7 +304,11 @@ const DealFlow = () => {
       {/* Deal Grid */}
       <section className="py-12 bg-background">
         <div className="container mx-auto px-4">
-          {visibleDeals.length === 0 ? (
+          {loadingDeals ? (
+            <div className="flex items-center justify-center py-24">
+              <Loader2 size={24} className="text-accent animate-spin" />
+            </div>
+          ) : visibleDeals.length === 0 ? (
             <div className="text-center py-16 text-muted-foreground">
               <p className="font-serif text-xl mb-2">No deals match the current filters</p>
               <button
@@ -387,13 +337,15 @@ const DealFlow = () => {
             <p className="text-sand-400 text-sm max-w-md mx-auto mb-7">
               Access PDF-ready institutional research documents for each active deal opportunity.
             </p>
-            <Link
-              to="/report"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors"
-            >
-              View Sample Report
-              <ArrowRight size={14} />
-            </Link>
+            {deals.length > 0 && (
+              <Link
+                to={`/report/${deals[0].id}`}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors"
+              >
+                View Sample Report
+                <ArrowRight size={14} />
+              </Link>
+            )}
           </ScrollReveal>
         </div>
       </section>
