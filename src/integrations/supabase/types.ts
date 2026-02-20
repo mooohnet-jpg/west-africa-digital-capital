@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      deals: {
+        Row: {
+          capital_requirement: string
+          country: string
+          created_at: string
+          id: string
+          locked: boolean
+          name: string
+          sector: string
+          sort_order: number
+          stage: Database["public"]["Enums"]["deal_stage"]
+          status: Database["public"]["Enums"]["deal_status"]
+          summary: string
+          tags: string[]
+          target_return: string
+          timeline: string
+          updated_at: string
+        }
+        Insert: {
+          capital_requirement: string
+          country: string
+          created_at?: string
+          id?: string
+          locked?: boolean
+          name: string
+          sector: string
+          sort_order?: number
+          stage?: Database["public"]["Enums"]["deal_stage"]
+          status?: Database["public"]["Enums"]["deal_status"]
+          summary: string
+          tags?: string[]
+          target_return: string
+          timeline: string
+          updated_at?: string
+        }
+        Update: {
+          capital_requirement?: string
+          country?: string
+          created_at?: string
+          id?: string
+          locked?: boolean
+          name?: string
+          sector?: string
+          sort_order?: number
+          stage?: Database["public"]["Enums"]["deal_stage"]
+          status?: Database["public"]["Enums"]["deal_status"]
+          summary?: string
+          tags?: string[]
+          target_return?: string
+          timeline?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -52,7 +106,13 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      deal_stage:
+        | "Origination"
+        | "Structuring"
+        | "Due Diligence"
+        | "Term Sheet"
+        | "Closing"
+      deal_status: "Active" | "Monitoring" | "Closed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -179,6 +239,15 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      deal_stage: [
+        "Origination",
+        "Structuring",
+        "Due Diligence",
+        "Term Sheet",
+        "Closing",
+      ],
+      deal_status: ["Active", "Monitoring", "Closed"],
+    },
   },
 } as const
