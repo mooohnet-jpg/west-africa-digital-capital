@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   TrendingUp, Zap, Anchor, Building2, Wheat, BarChart3, Globe2,
-  Filter, ArrowRight, Activity, Lock, Loader2
+  Filter, ArrowRight, Activity, Lock, Loader2, Shield, Clock
 } from 'lucide-react';
 import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
@@ -12,6 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 
 type Stage = 'Origination' | 'Structuring' | 'Due Diligence' | 'Term Sheet' | 'Closing';
 type Status = 'Active' | 'Monitoring' | 'Closed';
+type VerificationStatus = 'pending' | 'verified_institutional' | 'rejected';
 
 interface Deal {
   id: string;
@@ -26,6 +27,7 @@ interface Deal {
   tags: string[];
   summary: string;
   locked: boolean;
+  institutional_only: boolean;
   sort_order: number;
 }
 
@@ -59,24 +61,108 @@ const StageBar = ({ stage }: { stage: Stage }) => {
   return (
     <div className="flex items-center gap-1 mt-3">
       {STAGE_ORDER.map((s, i) => (
-        <div
-          key={s}
-          className={`h-1 flex-1 rounded-full transition-colors ${
-            i <= current ? 'bg-accent' : 'bg-border'
-          }`}
-          title={s}
-        />
+        <div key={s} className={`h-1 flex-1 rounded-full transition-colors ${i <= current ? 'bg-accent' : 'bg-border'}`} title={s} />
       ))}
     </div>
   );
 };
 
-const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
+// Pending verification overlay
+const PendingGate = ({ deal }: { deal: Deal }) => (
+  <article className="bg-card border border-primary/20 rounded shadow-card overflow-hidden relative">
+    <div className="absolute inset-0 bg-primary/5 backdrop-blur-[1px] z-10 flex flex-col items-center justify-center p-6 text-center">
+      <div className="w-10 h-10 bg-accent/10 border border-accent/30 rounded-full flex items-center justify-center mb-3">
+        <Clock size={16} className="text-accent" />
+      </div>
+      <p className="font-serif text-foreground font-semibold text-sm mb-1">Verification Pending</p>
+      <p className="text-xs text-muted-foreground max-w-[200px] leading-relaxed">
+        This institutional deal requires verified status. Your application is under review.
+      </p>
+      <span className="mt-3 label-caps text-[0.58rem] text-accent border border-accent/30 px-2 py-0.5 rounded">
+        Awaiting Admin Approval
+      </span>
+    </div>
+    {/* Blurred preview behind overlay */}
+    <div className="blur-sm select-none pointer-events-none">
+      <div className="p-5 border-b border-border">
+        <h3 className="font-serif text-foreground font-semibold text-[0.95rem]">{deal.name}</h3>
+        <p className="text-xs text-muted-foreground mt-1">{deal.sector} · {deal.country}</p>
+      </div>
+      <div className="p-5">
+        <p className="text-xs text-muted-foreground line-clamp-3">{deal.summary}</p>
+      </div>
+    </div>
+  </article>
+);
+
+const DealCard = ({ deal, index, verificationStatus, isAuthenticated }: {
+  deal: Deal;
+  index: number;
+  verificationStatus: VerificationStatus | null;
+  isAuthenticated: boolean;
+}) => {
   const Icon = SECTOR_ICONS[deal.sector] ?? Globe2;
 
+  // Determine access level
+  const isInstitutionalOnly = deal.institutional_only;
+  const isVerified = verificationStatus === 'verified_institutional';
+  const isPending = !!verificationStatus && verificationStatus === 'pending';
+
+  // Gate: institutional_only + not verified → show pending or auth gate
+  if (isInstitutionalOnly && !isVerified) {
+    if (!isAuthenticated) {
+      return (
+        <ScrollReveal variant="fade-up" delay={index * 80}>
+          <AuthGate>
+            <div className="p-5">
+              <div className="flex items-center gap-1.5 mb-2">
+                <Shield size={11} className="text-accent" />
+                <span className="label-caps text-[0.6rem] text-accent">Institutional Only</span>
+              </div>
+              <h3 className="font-serif text-foreground font-semibold">{deal.name}</h3>
+              <p className="text-xs text-muted-foreground mt-2">{deal.sector} · {deal.country}</p>
+            </div>
+          </AuthGate>
+        </ScrollReveal>
+      );
+    }
+    if (isPending) {
+      return (
+        <ScrollReveal variant="fade-up" delay={index * 80}>
+          <PendingGate deal={deal} />
+        </ScrollReveal>
+      );
+    }
+    // rejected or unknown — show auth gate with different message
+    return (
+      <ScrollReveal variant="fade-up" delay={index * 80}>
+        <AuthGate>
+          <div className="p-5">
+            <Shield size={11} className="text-accent mb-2" />
+            <h3 className="font-serif text-foreground font-semibold">{deal.name}</h3>
+            <p className="text-xs text-muted-foreground mt-2">Verified Institutional access required</p>
+          </div>
+        </AuthGate>
+      </ScrollReveal>
+    );
+  }
+
+  // Gate: locked + not authenticated
+  if (deal.locked && !isAuthenticated) {
+    return (
+      <ScrollReveal variant="fade-up" delay={index * 80}>
+        <AuthGate>
+          <div className="p-5">
+            <h3 className="font-serif text-foreground font-semibold">{deal.name}</h3>
+            <p className="text-xs text-muted-foreground mt-2">{deal.sector} · {deal.country}</p>
+          </div>
+        </AuthGate>
+      </ScrollReveal>
+    );
+  }
+
   const card = (
-    <article className="bg-card border border-border rounded shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
-      {/* Header */}
+    <article className="bg-card border border-border rounded shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-0.5 overflow-hidden group">
       <div className="p-5 border-b border-border">
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex items-center gap-2.5">
@@ -89,19 +175,17 @@ const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
             </div>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
+            {deal.institutional_only && <span title="Institutional Only"><Shield size={9} className="text-accent" /></span>}
             <Activity size={10} className={STATUS_COLORS[deal.status]} />
             <span className={`label-caps text-[0.58rem] ${STATUS_COLORS[deal.status]}`}>{deal.status}</span>
           </div>
         </div>
-        <h3 className="font-serif text-foreground font-semibold text-[0.95rem] leading-snug">
+        <h3 className="font-serif text-foreground font-semibold text-[0.95rem] leading-snug group-hover:text-primary transition-colors">
           {deal.name}
         </h3>
       </div>
-
-      {/* Body */}
       <div className="p-5 space-y-4">
         <p className="text-xs text-muted-foreground leading-relaxed">{deal.summary}</p>
-
         <div className="grid grid-cols-3 gap-3">
           {[
             { label: 'Capital', value: deal.capital_requirement },
@@ -114,75 +198,58 @@ const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
             </div>
           ))}
         </div>
-
-        {/* Stage */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${STAGE_COLORS[deal.stage]}`}>
-              {deal.stage}
-            </span>
-            <span className="text-[0.65rem] text-muted-foreground">
-              Stage {STAGE_ORDER.indexOf(deal.stage) + 1}/{STAGE_ORDER.length}
-            </span>
+            <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${STAGE_COLORS[deal.stage]}`}>{deal.stage}</span>
+            <span className="text-[0.65rem] text-muted-foreground">Stage {STAGE_ORDER.indexOf(deal.stage) + 1}/{STAGE_ORDER.length}</span>
           </div>
           <StageBar stage={deal.stage} />
         </div>
-
-        {/* Tags */}
         <div className="flex flex-wrap gap-1.5">
           {deal.tags.map(tag => (
-            <span key={tag} className="label-caps text-[0.55rem] border border-border text-muted-foreground px-2 py-0.5 rounded">
-              {tag}
-            </span>
+            <span key={tag} className="label-caps text-[0.55rem] border border-border text-muted-foreground px-2 py-0.5 rounded">{tag}</span>
           ))}
         </div>
-
-        {/* Report link for authenticated users */}
-        <div className="pt-1">
-          <Link
-            to={`/report/${deal.id}`}
-            className="inline-flex items-center gap-1.5 text-[0.7rem] text-accent hover:text-accent-light font-medium transition-colors"
-          >
-            View Full Report <ArrowRight size={11} />
+        <div className="flex items-center justify-between pt-1">
+          <Link to={`/deals/${deal.id}`} className="inline-flex items-center gap-1.5 text-[0.72rem] text-primary hover:text-primary-light font-semibold transition-colors">
+            Full Investment Brief <ArrowRight size={11} />
+          </Link>
+          <Link to={`/report/${deal.id}`} className="inline-flex items-center gap-1 text-[0.68rem] text-accent hover:text-accent-light transition-colors">
+            Report <ArrowRight size={10} />
           </Link>
         </div>
       </div>
     </article>
   );
 
-  return (
-    <ScrollReveal variant="fade-up" delay={index * 80}>
-      {deal.locked ? (
-        <AuthGate>
-          <div className="p-5">
-            <h3 className="font-serif text-foreground font-semibold">{deal.name}</h3>
-            <p className="text-xs text-muted-foreground mt-2">{deal.sector} · {deal.country}</p>
-          </div>
-        </AuthGate>
-      ) : card}
-    </ScrollReveal>
-  );
+  return <ScrollReveal variant="fade-up" delay={index * 80}>{card}</ScrollReveal>;
 };
 
 const DealFlow = () => {
   const { user } = useAuth();
   const [deals, setDeals] = useState<Deal[]>([]);
   const [loadingDeals, setLoadingDeals] = useState(true);
+  const [verificationStatus, setVerificationStatus] = useState<VerificationStatus | null>(null);
   const [filterSector, setFilterSector] = useState<string>('All');
   const [filterStage, setFilterStage] = useState<string>('All');
 
   useEffect(() => {
     const fetchDeals = async () => {
       setLoadingDeals(true);
-      const { data, error } = await supabase
-        .from('deals')
-        .select('*')
-        .order('sort_order', { ascending: true });
+      const { data, error } = await supabase.from('deals').select('*').order('sort_order', { ascending: true });
       if (!error && data) setDeals(data as Deal[]);
       setLoadingDeals(false);
     };
     fetchDeals();
   }, []);
+
+  useEffect(() => {
+    if (!user) { setVerificationStatus(null); return; }
+    supabase.from('profiles').select('verification_status').eq('user_id', user.id).maybeSingle()
+      .then(({ data }) => {
+        if (data) setVerificationStatus(data.verification_status as VerificationStatus);
+      });
+  }, [user]);
 
   const sectors = ['All', ...Array.from(new Set(deals.map(d => d.sector)))];
   const stages: string[] = ['All', ...STAGE_ORDER];
@@ -201,6 +268,8 @@ const DealFlow = () => {
   const totalCapital = totalCapitalRaw >= 1000
     ? `$${(totalCapitalRaw / 1000).toFixed(2)}B`
     : `$${totalCapitalRaw}M`;
+
+  const showPendingBanner = user && verificationStatus === 'pending';
 
   return (
     <div className="min-h-screen pt-16">
@@ -245,7 +314,7 @@ const DealFlow = () => {
         </div>
       </section>
 
-      {/* Auth check before showing locked content notice */}
+      {/* Status banners */}
       {!user && (
         <div className="bg-primary/5 border-b border-primary/20 py-4">
           <div className="container mx-auto px-4">
@@ -257,6 +326,34 @@ const DealFlow = () => {
                   Access Intelligence Portal →
                 </Link>
               </p>
+            </div>
+          </div>
+        </div>
+      )}
+      {showPendingBanner && (
+        <div className="bg-accent/5 border-b border-accent/20 py-4">
+          <div className="container mx-auto px-4">
+            <div className="flex items-center gap-3 text-sm">
+              <Clock size={14} className="text-accent shrink-0" />
+              <p className="text-muted-foreground">
+                <span className="text-foreground font-medium">Verification Pending</span> — Your institutional access is under review. Some deals require verified status. You'll be notified when approved.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tier legend */}
+      {user && (
+        <div className="py-3 bg-muted/20 border-b border-border">
+          <div className="container mx-auto px-4">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+              <span className="label-caps text-[0.6rem]">Access Tiers:</span>
+              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-secondary" />Authenticated</span>
+              <span className="flex items-center gap-1.5"><Shield size={10} className="text-accent" />Verified Institutional</span>
+              {verificationStatus === 'verified_institutional' && (
+                <span className="label-caps text-[0.6rem] text-secondary border border-secondary/30 px-2 py-0.5 rounded">✓ Full Access</span>
+              )}
             </div>
           </div>
         </div>
@@ -273,28 +370,16 @@ const DealFlow = () => {
             <div className="flex flex-wrap gap-2">
               <div className="flex flex-wrap gap-1">
                 {sectors.map(s => (
-                  <button
-                    key={s}
-                    onClick={() => setFilterSector(s)}
-                    className={`px-3 py-1 text-xs rounded border transition-colors ${
-                      filterSector === s
-                        ? 'bg-accent text-atlantic-900 border-accent font-semibold'
-                        : 'border-border text-muted-foreground hover:border-accent/50 hover:text-foreground'
-                    }`}
-                  >
+                  <button key={s} onClick={() => setFilterSector(s)}
+                    className={`px-3 py-1 text-xs rounded border transition-colors ${filterSector === s ? 'bg-accent text-atlantic-900 border-accent font-semibold' : 'border-border text-muted-foreground hover:border-accent/50 hover:text-foreground'}`}>
                     {s}
                   </button>
                 ))}
               </div>
               <div className="w-px bg-border self-stretch hidden sm:block" />
-              <select
-                value={filterStage}
-                onChange={e => setFilterStage(e.target.value)}
-                className="px-3 py-1 text-xs bg-background border border-border rounded text-foreground focus:outline-none focus:border-accent/60"
-              >
-                {stages.map(s => (
-                  <option key={s} value={s}>{s === 'All' ? 'All Stages' : s}</option>
-                ))}
+              <select value={filterStage} onChange={e => setFilterStage(e.target.value)}
+                className="px-3 py-1 text-xs bg-background border border-border rounded text-foreground focus:outline-none focus:border-accent/60">
+                {stages.map(s => <option key={s} value={s}>{s === 'All' ? 'All Stages' : s}</option>)}
               </select>
             </div>
           </div>
@@ -311,17 +396,14 @@ const DealFlow = () => {
           ) : visibleDeals.length === 0 ? (
             <div className="text-center py-16 text-muted-foreground">
               <p className="font-serif text-xl mb-2">No deals match the current filters</p>
-              <button
-                onClick={() => { setFilterSector('All'); setFilterStage('All'); }}
-                className="text-sm text-accent hover:text-accent-light transition-colors mt-2"
-              >
+              <button onClick={() => { setFilterSector('All'); setFilterStage('All'); }} className="text-sm text-accent hover:text-accent-light transition-colors mt-2">
                 Clear filters
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {visibleDeals.map((deal, i) => (
-                <DealCard key={deal.id} deal={deal} index={i} />
+                <DealCard key={deal.id} deal={deal} index={i} verificationStatus={verificationStatus} isAuthenticated={!!user} />
               ))}
             </div>
           )}
@@ -338,12 +420,8 @@ const DealFlow = () => {
               Access PDF-ready institutional research documents for each active deal opportunity.
             </p>
             {deals.length > 0 && (
-              <Link
-                to={`/report/${deals[0].id}`}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors"
-              >
-                View Sample Report
-                <ArrowRight size={14} />
+              <Link to={`/report/${deals[0].id}`} className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors">
+                View Sample Report <ArrowRight size={14} />
               </Link>
             )}
           </ScrollReveal>
