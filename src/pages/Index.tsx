@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, TrendingUp, Shield, Globe2, BarChart3, Zap, Wheat, Building2, Anchor } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
+import ScrollReveal from '@/components/ScrollReveal';
 import heroImage from '@/assets/hero-senegal.jpg';
 
 const sectorData = [
@@ -136,57 +137,65 @@ const Index = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
             <div className="lg:col-span-3">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="h-px w-8 bg-accent" />
-                <span className="label-caps text-accent text-[0.65rem]">{t.manifesto.label}</span>
-              </div>
-              <h2 className="display-md text-foreground mb-6 leading-snug">
-                {t.manifesto.title}
-              </h2>
-              <p className="body-editorial text-muted-foreground mb-8">
-                {t.manifesto.body}
-              </p>
-              <blockquote className="pullquote mb-8">
-                "The structural transformation of West African capital markets is not a future event. It is already underway — and requires institutional frameworks equal to its ambition."
-              </blockquote>
-              <Link
-                to="/rwa-digital"
-                className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:text-accent transition-colors group"
-              >
-                Read RWA & Digital Infrastructure Analysis
-                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
+              <ScrollReveal variant="fade-up">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="h-px w-8 bg-accent" />
+                  <span className="label-caps text-accent text-[0.65rem]">{t.manifesto.label}</span>
+                </div>
+                <h2 className="display-md text-foreground mb-6 leading-snug">
+                  {t.manifesto.title}
+                </h2>
+                <p className="body-editorial text-muted-foreground mb-8">
+                  {t.manifesto.body}
+                </p>
+                <blockquote className="pullquote mb-8">
+                  "The structural transformation of West African capital markets is not a future event. It is already underway — and requires institutional frameworks equal to its ambition."
+                </blockquote>
+                <Link
+                  to="/rwa-digital"
+                  className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:text-accent transition-colors group"
+                >
+                  Read RWA & Digital Infrastructure Analysis
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </ScrollReveal>
             </div>
 
             {/* Stats Column */}
             <div className="lg:col-span-2 flex flex-col gap-4">
-              <DataCallout
-                variant="gold"
-                label="Projected FDI Pipeline 2024–2030"
-                value={t.manifesto.stat1}
-                description={t.manifesto.stat1Label}
-              />
-              <DataCallout
-                variant="blue"
-                label="Regional Integration"
-                value={t.manifesto.stat2}
-                description={t.manifesto.stat2Label}
-              />
-              <DataCallout
-                variant="green"
-                label="Market Scale"
-                value={t.manifesto.stat3}
-                description={t.manifesto.stat3Label}
-              />
-
-              {/* TrendingUp accent */}
-              <div className="bg-card border border-border rounded p-4 flex items-start gap-3 shadow-card">
-                <TrendingUp className="text-secondary mt-0.5 shrink-0" size={18} />
-                <div>
-                  <p className="label-caps text-secondary text-[0.6rem] mb-1">Macro Indicator</p>
-                  <p className="text-sm text-foreground font-medium">GDP growth projected at 8–10% CAGR following hydrocarbon production ramp-up (2024–2028)</p>
+              <ScrollReveal variant="fade-up" delay={80}>
+                <DataCallout
+                  variant="gold"
+                  label="Projected FDI Pipeline 2024–2030"
+                  value={t.manifesto.stat1}
+                  description={t.manifesto.stat1Label}
+                />
+              </ScrollReveal>
+              <ScrollReveal variant="fade-up" delay={160}>
+                <DataCallout
+                  variant="blue"
+                  label="Regional Integration"
+                  value={t.manifesto.stat2}
+                  description={t.manifesto.stat2Label}
+                />
+              </ScrollReveal>
+              <ScrollReveal variant="fade-up" delay={240}>
+                <DataCallout
+                  variant="green"
+                  label="Market Scale"
+                  value={t.manifesto.stat3}
+                  description={t.manifesto.stat3Label}
+                />
+              </ScrollReveal>
+              <ScrollReveal variant="fade-up" delay={320}>
+                <div className="bg-card border border-border rounded p-4 flex items-start gap-3 shadow-card">
+                  <TrendingUp className="text-secondary mt-0.5 shrink-0" size={18} />
+                  <div>
+                    <p className="label-caps text-secondary text-[0.6rem] mb-1">Macro Indicator</p>
+                    <p className="text-sm text-foreground font-medium">GDP growth projected at 8–10% CAGR following hydrocarbon production ramp-up (2024–2028)</p>
+                  </div>
                 </div>
-              </div>
+              </ScrollReveal>
             </div>
           </div>
         </div>
@@ -197,46 +206,46 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="section-divider mb-16" />
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="h-px w-8 bg-accent" />
-                <span className="label-caps text-accent text-[0.65rem]">{t.sectors.label}</span>
+          <ScrollReveal variant="fade-up">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="h-px w-8 bg-accent" />
+                  <span className="label-caps text-accent text-[0.65rem]">{t.sectors.label}</span>
+                </div>
+                <h2 className="display-md text-foreground">{t.sectors.title}</h2>
               </div>
-              <h2 className="display-md text-foreground">{t.sectors.title}</h2>
+              <Link
+                to="/sectors"
+                className="inline-flex items-center gap-2 text-primary font-medium text-sm hover:text-accent transition-colors group shrink-0"
+              >
+                Full Sector Analysis
+                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
-            <Link
-              to="/sectors"
-              className="inline-flex items-center gap-2 text-primary font-medium text-sm hover:text-accent transition-colors group shrink-0"
-            >
-              Full Sector Analysis
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {sectorData.map((sector, i) => (
-              <article
-                key={sector.title}
-                className="bg-card border border-border rounded p-6 shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 group"
-                style={{ animationDelay: `${i * 0.08}s` }}
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="w-10 h-10 bg-muted rounded flex items-center justify-center group-hover:bg-primary/10 transition-colors">
-                    <sector.icon size={18} className="text-primary group-hover:text-accent transition-colors" />
+              <ScrollReveal key={sector.title} variant="fade-up" delay={i * 80}>
+                <article className="bg-card border border-border rounded p-6 shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 group h-full">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="w-10 h-10 bg-muted rounded flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                      <sector.icon size={18} className="text-primary group-hover:text-accent transition-colors" />
+                    </div>
+                    <span className={`label-caps text-[0.6rem] ${sector.tagColor} border border-current/20 px-2 py-0.5 rounded`}>
+                      {sector.tag}
+                    </span>
                   </div>
-                  <span className={`label-caps text-[0.6rem] ${sector.tagColor} border border-current/20 px-2 py-0.5 rounded`}>
-                    {sector.tag}
-                  </span>
-                </div>
-                <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{sector.label}</p>
-                <h3 className="font-serif font-semibold text-foreground text-[1.05rem] mb-3 leading-snug">
-                  {sector.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {sector.summary}
-                </p>
-              </article>
+                  <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{sector.label}</p>
+                  <h3 className="font-serif font-semibold text-foreground text-[1.05rem] mb-3 leading-snug">
+                    {sector.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {sector.summary}
+                  </p>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -272,7 +281,7 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="section-divider mb-16" />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
+            <ScrollReveal variant="slide-left">
               <div className="flex items-center gap-3 mb-5">
                 <div className="h-px w-8 bg-accent" />
                 <span className="label-caps text-accent text-[0.65rem]">GEOPOLITICAL CONTEXT</span>
@@ -290,22 +299,24 @@ const Index = () => {
                 Read the Full Geopolitical Case
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </Link>
-            </div>
+            </ScrollReveal>
 
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { label: 'Political Stability Index', value: 'Tier 1', sub: 'West Africa ranking' },
-                { label: 'Sovereign Credit Outlook', value: 'B+/Stable', sub: 'International assessment' },
-                { label: 'Atlantic Coastline', value: '700km', sub: 'Strategic maritime access' },
-                { label: 'Youth Population', value: '75%', sub: 'Under 35 years of age' },
-              ].map(item => (
-                <div key={item.label} className="bg-card border border-border rounded p-5 shadow-card">
-                  <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{item.label}</p>
-                  <p className="font-serif text-2xl font-bold text-foreground">{item.value}</p>
-                  <p className="text-xs text-muted-foreground mt-1">{item.sub}</p>
-                </div>
-              ))}
-            </div>
+            <ScrollReveal variant="fade-up" delay={120}>
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { label: 'Political Stability Index', value: 'Tier 1', sub: 'West Africa ranking' },
+                  { label: 'Sovereign Credit Outlook', value: 'B+/Stable', sub: 'International assessment' },
+                  { label: 'Atlantic Coastline', value: '700km', sub: 'Strategic maritime access' },
+                  { label: 'Youth Population', value: '75%', sub: 'Under 35 years of age' },
+                ].map(item => (
+                  <div key={item.label} className="bg-card border border-border rounded p-5 shadow-card">
+                    <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{item.label}</p>
+                    <p className="font-serif text-2xl font-bold text-foreground">{item.value}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{item.sub}</p>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -313,20 +324,22 @@ const Index = () => {
       {/* ===== INSTITUTIONAL CTA ===== */}
       <section className="py-16 bg-primary">
         <div className="container mx-auto px-4 text-center">
-          <span className="label-caps text-accent text-[0.65rem] block mb-4">Institutional Access</span>
-          <h2 className="font-serif text-sand-50 text-3xl font-bold mb-4">
-            Access the Full Intelligence Portal
-          </h2>
-          <p className="text-sand-300 text-sm max-w-xl mx-auto mb-8">
-            Deal flow intelligence, RWA structuring models, digital settlement frameworks, and premium research — available to verified institutional partners.
-          </p>
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-atlantic-900 font-bold text-sm rounded hover:bg-accent-light transition-all hover:shadow-gold"
-          >
-            <Shield size={15} />
-            Request Institutional Access
-          </Link>
+          <ScrollReveal variant="fade-up">
+            <span className="label-caps text-accent text-[0.65rem] block mb-4">Institutional Access</span>
+            <h2 className="font-serif text-sand-50 text-3xl font-bold mb-4">
+              Access the Full Intelligence Portal
+            </h2>
+            <p className="text-sand-300 text-sm max-w-xl mx-auto mb-8">
+              Deal flow intelligence, RWA structuring models, digital settlement frameworks, and premium research — available to verified institutional partners.
+            </p>
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-atlantic-900 font-bold text-sm rounded hover:bg-accent-light transition-all hover:shadow-gold"
+            >
+              <Shield size={15} />
+              Request Institutional Access
+            </Link>
+          </ScrollReveal>
         </div>
       </section>
     </div>

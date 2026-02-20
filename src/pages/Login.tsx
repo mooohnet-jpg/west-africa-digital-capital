@@ -1,17 +1,59 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Lock, Eye, EyeOff, ArrowLeft, Shield } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Lock, Eye, EyeOff, ArrowLeft, Shield, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useAuth } from '@/hooks/useAuth';
+
+type Mode = 'signin' | 'signup';
 
 const Login = () => {
   const { t } = useLanguage();
+  const { signIn, signUp } = useAuth();
+  const navigate = useNavigate();
+
+  const [mode, setMode] = useState<Mode>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [fullName, setFullName] = useState('');
+  const [institution, setInstitution] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Authentication would be integrated here
+    setError(null);
+    setSuccess(null);
+    setLoading(true);
+
+    if (mode === 'signin') {
+      const { error } = await signIn(email, password);
+      if (error) {
+        setError(error.message === 'Invalid login credentials'
+          ? 'Invalid email or password. Please check your credentials.'
+          : error.message
+        );
+      } else {
+        navigate('/');
+      }
+    } else {
+      if (password.length < 8) {
+        setError('Password must be at least 8 characters.');
+        setLoading(false);
+        return;
+      }
+      const { error } = await signUp(email, password, fullName, institution);
+      if (error) {
+        setError(error.message);
+      } else {
+        setSuccess('Account created. Please check your email to verify your account before signing in.');
+        setMode('signin');
+        setPassword('');
+      }
+    }
+
+    setLoading(false);
   };
 
   return (
@@ -38,7 +80,6 @@ const Login = () => {
             </p>
           </div>
 
-          {/* Feature list */}
           <div className="space-y-4 mt-10">
             {[
               'Deal Flow Intelligence & Pipeline Tracking',
@@ -75,6 +116,30 @@ const Login = () => {
             Return to Platform
           </Link>
 
+          {/* Mode toggle */}
+          <div className="flex bg-atlantic-800 border border-sand-200/10 rounded p-1 mb-8">
+            <button
+              onClick={() => { setMode('signin'); setError(null); setSuccess(null); }}
+              className={`flex-1 py-2 text-sm font-medium rounded transition-colors ${
+                mode === 'signin'
+                  ? 'bg-accent text-atlantic-900'
+                  : 'text-sand-400 hover:text-sand-200'
+              }`}
+            >
+              Sign In
+            </button>
+            <button
+              onClick={() => { setMode('signup'); setError(null); setSuccess(null); }}
+              className={`flex-1 py-2 text-sm font-medium rounded transition-colors ${
+                mode === 'signup'
+                  ? 'bg-accent text-atlantic-900'
+                  : 'text-sand-400 hover:text-sand-200'
+              }`}
+            >
+              Request Access
+            </button>
+          </div>
+
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-8 h-8 bg-accent/10 border border-accent/30 rounded flex items-center justify-center">
@@ -82,11 +147,55 @@ const Login = () => {
               </div>
               <span className="label-caps text-accent text-[0.6rem] tracking-widest">Secure Portal</span>
             </div>
-            <h2 className="font-serif text-sand-50 text-2xl font-bold mb-2">{t.login.title}</h2>
-            <p className="text-sand-400 text-sm">{t.login.subtitle}</p>
+            <h2 className="font-serif text-sand-50 text-2xl font-bold mb-2">
+              {mode === 'signin' ? t.login.title : 'Request Institutional Access'}
+            </h2>
+            <p className="text-sand-400 text-sm">
+              {mode === 'signin' ? t.login.subtitle : 'Create your institutional account to access premium intelligence.'}
+            </p>
           </div>
 
+          {error && (
+            <div className="flex items-start gap-3 p-4 bg-red-950/40 border border-red-500/30 rounded mb-5">
+              <AlertCircle size={15} className="text-red-400 shrink-0 mt-0.5" />
+              <p className="text-red-300 text-sm">{error}</p>
+            </div>
+          )}
+
+          {success && (
+            <div className="flex items-start gap-3 p-4 bg-emerald-950/40 border border-emerald-500/30 rounded mb-5">
+              <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
+              <p className="text-emerald-300 text-sm">{success}</p>
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-5">
+            {mode === 'signup' && (
+              <>
+                <div>
+                  <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">Full Name</label>
+                  <input
+                    type="text"
+                    value={fullName}
+                    onChange={e => setFullName(e.target.value)}
+                    placeholder="Your full name"
+                    required
+                    className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all"
+                  />
+                </div>
+                <div>
+                  <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">Institution</label>
+                  <input
+                    type="text"
+                    value={institution}
+                    onChange={e => setInstitution(e.target.value)}
+                    placeholder="Your institution or fund name"
+                    className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all"
+                  />
+                </div>
+              </>
+            )}
+
             <div>
               <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">
                 {t.login.emailLabel}
@@ -124,18 +233,24 @@ const Login = () => {
               </div>
             </div>
 
-            <div className="flex justify-end">
-              <button type="button" className="text-xs text-sand-500 hover:text-accent transition-colors">
-                {t.login.forgotPassword}
-              </button>
-            </div>
+            {mode === 'signin' && (
+              <div className="flex justify-end">
+                <button type="button" className="text-xs text-sand-500 hover:text-accent transition-colors">
+                  {t.login.forgotPassword}
+                </button>
+              </div>
+            )}
 
             <button
               type="submit"
-              className="w-full py-3.5 bg-accent text-atlantic-900 font-bold text-sm rounded hover:bg-accent-light transition-colors flex items-center justify-center gap-2"
+              disabled={loading}
+              className="w-full py-3.5 bg-accent text-atlantic-900 font-bold text-sm rounded hover:bg-accent-light transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <Lock size={14} />
-              {t.login.submitBtn}
+              {loading
+                ? (mode === 'signin' ? 'Signing in…' : 'Creating account…')
+                : (mode === 'signin' ? t.login.submitBtn : 'Create Institutional Account')
+              }
             </button>
           </form>
 
@@ -146,12 +261,6 @@ const Login = () => {
                 {t.login.accessDisclaimer}
               </p>
             </div>
-            <p className="text-center text-xs text-sand-600 mt-5">
-              Don't have access?{' '}
-              <button className="text-accent hover:text-accent-light transition-colors font-medium">
-                {t.login.requestAccess}
-              </button>
-            </p>
           </div>
         </div>
       </div>

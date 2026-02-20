@@ -1,15 +1,19 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Lock, Globe } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Menu, X, ChevronDown, Lock, Globe, LogOut, User } from 'lucide-react';
 import { useLanguage, LANGUAGES } from '@/i18n/LanguageContext';
+import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
 
 const Navbar = () => {
   const { t, language, setLanguage } = useLanguage();
+  const { user, signOut, loading } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [userOpen, setUserOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -19,6 +23,8 @@ const Navbar = () => {
 
   useEffect(() => {
     setMobileOpen(false);
+    setLangOpen(false);
+    setUserOpen(false);
   }, [location]);
 
   const navLinks = [
@@ -29,9 +35,15 @@ const Navbar = () => {
     { label: t.nav.partnerships, href: '/partnerships' },
     { label: t.nav.insights, href: '/insights' },
     { label: t.nav.leadership, href: '/leadership' },
+    { label: 'Deal Flow', href: '/deal-flow' },
   ];
 
   const currentLang = LANGUAGES.find(l => l.code === language);
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/');
+  };
 
   return (
     <nav
@@ -75,7 +87,7 @@ const Navbar = () => {
             {/* Language Selector */}
             <div className="relative">
               <button
-                onClick={() => setLangOpen(!langOpen)}
+                onClick={() => { setLangOpen(!langOpen); setUserOpen(false); }}
                 className="flex items-center gap-1.5 px-3 py-1.5 text-sand-300 hover:text-accent transition-colors text-sm font-medium rounded border border-sand-200/20 hover:border-accent/40"
               >
                 <Globe size={13} />
@@ -103,14 +115,60 @@ const Navbar = () => {
               )}
             </div>
 
-            {/* Login */}
-            <Link
-              to="/login"
-              className="flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors"
-            >
-              <Lock size={13} />
-              {t.nav.login}
-            </Link>
+            {/* Auth control */}
+            {!loading && (
+              user ? (
+                <div className="relative">
+                  <button
+                    onClick={() => { setUserOpen(!userOpen); setLangOpen(false); }}
+                    className="flex items-center gap-2 px-3 py-1.5 bg-primary/30 border border-primary/40 text-sand-200 text-sm font-medium rounded hover:bg-primary/50 transition-colors"
+                  >
+                    <User size={13} className="text-accent" />
+                    <span className="max-w-[120px] truncate text-sand-200 text-xs">
+                      {user.email?.split('@')[0]}
+                    </span>
+                    <ChevronDown size={12} className={cn('transition-transform', userOpen && 'rotate-180')} />
+                  </button>
+                  {userOpen && (
+                    <div className="absolute right-0 top-full mt-2 w-52 bg-atlantic-800 border border-sand-200/10 rounded shadow-xl overflow-hidden z-50">
+                      <div className="px-4 py-3 border-b border-sand-200/10">
+                        <p className="label-caps text-accent text-[0.55rem] mb-0.5">Authenticated</p>
+                        <p className="text-sand-300 text-xs truncate">{user.email}</p>
+                      </div>
+                      <Link
+                        to="/deal-flow"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-sand-200 hover:bg-atlantic-700 hover:text-sand-50 transition-colors"
+                      >
+                        Deal Flow Intelligence
+                      </Link>
+                      <Link
+                        to="/report"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-sand-200 hover:bg-atlantic-700 hover:text-sand-50 transition-colors"
+                      >
+                        Premium Reports
+                      </Link>
+                      <div className="border-t border-sand-200/10">
+                        <button
+                          onClick={handleSignOut}
+                          className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-400 hover:bg-red-950/30 transition-colors"
+                        >
+                          <LogOut size={13} />
+                          Sign Out
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  to="/login"
+                  className="flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors"
+                >
+                  <Lock size={13} />
+                  {t.nav.login}
+                </Link>
+              )
+            )}
           </div>
 
           {/* Mobile Toggle */}
@@ -161,13 +219,25 @@ const Navbar = () => {
                 ))}
               </div>
             </div>
-            <Link
-              to="/login"
-              className="mt-3 flex items-center justify-center gap-2 px-4 py-3 bg-accent text-atlantic-900 text-sm font-bold rounded"
-            >
-              <Lock size={14} />
-              {t.nav.login}
-            </Link>
+            {!loading && (
+              user ? (
+                <button
+                  onClick={handleSignOut}
+                  className="mt-3 flex items-center justify-center gap-2 px-4 py-3 border border-red-500/30 text-red-400 text-sm font-medium rounded"
+                >
+                  <LogOut size={14} />
+                  Sign Out
+                </button>
+              ) : (
+                <Link
+                  to="/login"
+                  className="mt-3 flex items-center justify-center gap-2 px-4 py-3 bg-accent text-atlantic-900 text-sm font-bold rounded"
+                >
+                  <Lock size={14} />
+                  {t.nav.login}
+                </Link>
+              )
+            )}
           </div>
         </div>
       )}

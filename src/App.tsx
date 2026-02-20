@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { AuthProvider } from "@/hooks/useAuth";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Index from "./pages/Index";
@@ -14,6 +15,8 @@ import Partnerships from "./pages/Partnerships";
 import Insights from "./pages/Insights";
 import Leadership from "./pages/Leadership";
 import Login from "./pages/Login";
+import DealFlow from "./pages/DealFlow";
+import PremiumReport from "./pages/PremiumReport";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -21,11 +24,12 @@ const queryClient = new QueryClient();
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const isLogin = location.pathname === '/login';
+  const isReport = location.pathname === '/report';
   return (
     <>
       {!isLogin && <Navbar />}
       <main>{children}</main>
-      {!isLogin && <Footer />}
+      {!isLogin && !isReport && <Footer />}
     </>
   );
 };
@@ -33,25 +37,29 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <LanguageProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Layout>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/why-senegal" element={<WhySenegal />} />
-              <Route path="/sectors" element={<Sectors />} />
-              <Route path="/rwa-digital" element={<RWADigital />} />
-              <Route path="/partnerships" element={<Partnerships />} />
-              <Route path="/insights" element={<Insights />} />
-              <Route path="/leadership" element={<Leadership />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Layout>
-        </BrowserRouter>
-      </TooltipProvider>
+      <AuthProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Layout>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/why-senegal" element={<WhySenegal />} />
+                <Route path="/sectors" element={<Sectors />} />
+                <Route path="/rwa-digital" element={<RWADigital />} />
+                <Route path="/partnerships" element={<Partnerships />} />
+                <Route path="/insights" element={<Insights />} />
+                <Route path="/leadership" element={<Leadership />} />
+                <Route path="/deal-flow" element={<DealFlow />} />
+                <Route path="/report" element={<PremiumReport />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Layout>
+          </BrowserRouter>
+        </TooltipProvider>
+      </AuthProvider>
     </LanguageProvider>
   </QueryClientProvider>
 );

@@ -1,6 +1,7 @@
 import { Lock } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useAuth } from '@/hooks/useAuth';
 
 interface AuthGateProps {
   children?: React.ReactNode;
@@ -8,7 +9,24 @@ interface AuthGateProps {
 
 const AuthGate = ({ children }: AuthGateProps) => {
   const { t } = useLanguage();
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
 
+  // If still loading auth state, show nothing to avoid flash
+  if (loading) {
+    return (
+      <div className="h-48 flex items-center justify-center">
+        <div className="w-5 h-5 border-2 border-accent/30 border-t-accent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  // If authenticated, render children directly
+  if (user) {
+    return <>{children}</>;
+  }
+
+  // Otherwise, gate it
   return (
     <div className="relative">
       {/* Blurred preview */}
