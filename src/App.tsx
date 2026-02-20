@@ -19,6 +19,7 @@ import DealFlow from "./pages/DealFlow";
 import PremiumReport from "./pages/PremiumReport";
 import AdminDashboard from "./pages/AdminDashboard";
 import DealReport from "./pages/DealReport";
+import DealDetail from "./pages/DealDetail";
 import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
 
@@ -55,6 +56,7 @@ const App = () => (
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/leadership" element={<Leadership />} />
               <Route path="/deal-flow" element={<DealFlow />} />
+                <Route path="/deals/:id" element={<DealDetail />} />
                 <Route path="/report" element={<PremiumReport />} />
                 <Route path="/report/:dealId" element={<DealReport />} />
                 <Route path="/admin" element={<AdminDashboard />} />

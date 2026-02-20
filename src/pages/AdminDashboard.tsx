@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus } from 'lucide-react';
+import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus, FileText, Upload, Download, CheckCircle2, Clock, XCircle, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -30,12 +30,24 @@ interface Profile {
   full_name: string | null;
   institution: string | null;
   role: string | null;
+  verification_status: 'pending' | 'verified_institutional' | 'rejected';
   created_at: string;
 }
 
 interface UserRole {
   user_id: string;
   role: 'admin' | 'user';
+}
+
+interface DealDocument {
+  id: string;
+  deal_id: string;
+  name: string;
+  description: string | null;
+  file_path: string;
+  file_type: string;
+  file_size: number | null;
+  created_at: string;
 }
 
 const STAGES: Stage[] = ['Origination', 'Structuring', 'Due Diligence', 'Term Sheet', 'Closing'];
@@ -186,6 +198,14 @@ const AdminDashboard = () => {
   const [adminIds, setAdminIds] = useState<Set<string>>(new Set());
   const [usersLoading, setUsersLoading] = useState(false);
   const [roleUpdating, setRoleUpdating] = useState<string | null>(null);
+  const [verifyUpdating, setVerifyUpdating] = useState<string | null>(null);
+
+  // Documents state
+  const [dealDocs, setDealDocs] = useState<Record<string, DealDocument[]>>({});
+  const [docsExpanded, setDocsExpanded] = useState<string | null>(null);
+  const [uploading, setUploading] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [pendingUploadDealId, setPendingUploadDealId] = useState<string | null>(null);
 
   // Redirect if not admin
   useEffect(() => {
@@ -215,6 +235,53 @@ const AdminDashboard = () => {
 
   useEffect(() => { if (user && tab === 'users') fetchUsers(); }, [user, tab]);
 
+  const fetchDocs = async (dealId: string) => {
+    const { data } = await supabase.from('deal_documents').select('*').eq('deal_id', dealId).order('created_at', { ascending: true });
+    setDealDocs(prev => ({ ...prev, [dealId]: (data as DealDocument[]) || [] }));
+  };
+
+  const handleToggleDocs = async (dealId: string) => {
+    const next = docsExpanded === dealId ? null : dealId;
+    setDocsExpanded(next);
+    if (next && !dealDocs[next]) await fetchDocs(next);
+  };
+
+  const handleUploadClick = (dealId: string) => {
+    setPendingUploadDealId(dealId);
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !pendingUploadDealId || !user) return;
+    setUploading(pendingUploadDealId);
+    const ext = file.name.split('.').pop() || 'pdf';
+    const filePath = `${pendingUploadDealId}/${Date.now()}.${ext}`;
+    const { error: uploadErr } = await supabase.storage.from('deal-documents').upload(filePath, file);
+    if (!uploadErr) {
+      await supabase.from('deal_documents').insert({
+        deal_id: pendingUploadDealId,
+        name: file.name.replace(/\.[^.]+$/, ''),
+        file_path: filePath,
+        file_type: file.type || 'application/pdf',
+        file_size: file.size,
+        uploaded_by: user.id,
+      });
+      await fetchDocs(pendingUploadDealId);
+    } else {
+      setError(uploadErr.message);
+    }
+    setUploading(null);
+    setPendingUploadDealId(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const handleDeleteDoc = async (doc: DealDocument) => {
+    await supabase.storage.from('deal-documents').remove([doc.file_path]);
+    await supabase.from('deal_documents').delete().eq('id', doc.id);
+    await fetchDocs(doc.deal_id);
+  };
+
   // Deal CRUD
   const handleCreate = async (formData: Omit<Deal, 'id'>) => {
     setSaving(true);
@@ -238,7 +305,7 @@ const AdminDashboard = () => {
 
   // Role management
   const toggleAdmin = async (userId: string) => {
-    if (userId === user?.id) return; // prevent self-demotion
+    if (userId === user?.id) return;
     setRoleUpdating(userId);
     const isCurrentlyAdmin = adminIds.has(userId);
     if (isCurrentlyAdmin) {
@@ -249,6 +316,14 @@ const AdminDashboard = () => {
       setAdminIds(prev => new Set([...prev, userId]));
     }
     setRoleUpdating(null);
+  };
+
+  // Verification management
+  const updateVerification = async (userId: string, status: 'verified_institutional' | 'pending' | 'rejected') => {
+    setVerifyUpdating(userId);
+    await supabase.from('profiles').update({ verification_status: status }).eq('user_id', userId);
+    setProfiles(prev => prev.map(p => p.user_id === userId ? { ...p, verification_status: status } : p));
+    setVerifyUpdating(null);
   };
 
   if (authLoading || !user) return (
@@ -399,14 +474,15 @@ const AdminDashboard = () => {
         {/* ── Users Tab ── */}
         {tab === 'users' && (
           <div>
+            {/* Hidden file input for doc uploads */}
+            <input ref={fileInputRef} type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" className="hidden" onChange={handleFileChange} />
+
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="font-serif text-foreground text-lg font-semibold">Platform Users</h2>
-                <p className="text-muted-foreground text-sm mt-0.5">Promote or revoke admin access for registered users</p>
+                <p className="text-muted-foreground text-sm mt-0.5">Manage roles and institutional verification</p>
               </div>
-              <button onClick={fetchUsers} className="text-xs text-accent hover:text-accent-light transition-colors">
-                Refresh
-              </button>
+              <button onClick={fetchUsers} className="text-xs text-accent hover:text-accent-light transition-colors">Refresh</button>
             </div>
 
             {usersLoading ? (
@@ -423,66 +499,79 @@ const AdminDashboard = () => {
                 {profiles.map((profile, i) => {
                   const isThisAdmin = adminIds.has(profile.user_id);
                   const isSelf = profile.user_id === user?.id;
-                  const isUpdating = roleUpdating === profile.user_id;
+                  const isRoleUpdating = roleUpdating === profile.user_id;
+                  const isVerifyUpdating = verifyUpdating === profile.user_id;
+                  const vs = profile.verification_status;
 
                   return (
                     <ScrollReveal key={profile.id} variant="fade-up" delay={i * 30}>
-                      <div className="bg-card border border-border rounded p-4 shadow-card flex items-center justify-between gap-4">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
-                            isThisAdmin ? 'bg-accent/20' : 'bg-muted'
-                          }`}>
-                            {isThisAdmin
-                              ? <Crown size={15} className="text-accent" />
-                              : <span className="text-xs font-semibold text-muted-foreground">
-                                  {(profile.full_name || 'U')[0].toUpperCase()}
-                                </span>
-                            }
-                          </div>
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <p className="text-sm font-medium text-foreground truncate">
-                                {profile.full_name || 'Unknown User'}
-                              </p>
-                              {isThisAdmin && (
-                                <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-accent/15 text-accent rounded border border-accent/20">
-                                  Admin
-                                </span>
-                              )}
-                              {isSelf && (
-                                <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-primary/10 text-primary rounded">
-                                  You
-                                </span>
-                              )}
+                      <div className="bg-card border border-border rounded p-4 shadow-card">
+                        <div className="flex items-start justify-between gap-4 flex-wrap">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isThisAdmin ? 'bg-accent/20' : 'bg-muted'}`}>
+                              {isThisAdmin
+                                ? <Crown size={15} className="text-accent" />
+                                : <span className="text-xs font-semibold text-muted-foreground">{(profile.full_name || 'U')[0].toUpperCase()}</span>
+                              }
                             </div>
-                            <p className="text-xs text-muted-foreground truncate">
-                              {profile.institution || 'No institution'} · Joined {new Date(profile.created_at).toLocaleDateString()}
-                            </p>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <p className="text-sm font-medium text-foreground truncate">{profile.full_name || 'Unknown User'}</p>
+                                {isThisAdmin && <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-accent/15 text-accent rounded border border-accent/20">Admin</span>}
+                                {isSelf && <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-primary/10 text-primary rounded">You</span>}
+                                {/* Verification badge */}
+                                {vs === 'verified_institutional' && (
+                                  <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-secondary/10 text-secondary rounded border border-secondary/20 flex items-center gap-1">
+                                    <CheckCircle2 size={9} /> Verified
+                                  </span>
+                                )}
+                                {vs === 'pending' && (
+                                  <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-accent/10 text-accent rounded border border-accent/20 flex items-center gap-1">
+                                    <Clock size={9} /> Pending
+                                  </span>
+                                )}
+                                {vs === 'rejected' && (
+                                  <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-destructive/10 text-destructive rounded border border-destructive/20 flex items-center gap-1">
+                                    <XCircle size={9} /> Rejected
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-xs text-muted-foreground truncate">{profile.institution || 'No institution'} · Joined {new Date(profile.created_at).toLocaleDateString()}</p>
+                            </div>
                           </div>
-                        </div>
 
-                        <div className="shrink-0">
-                          {isSelf ? (
-                            <span className="text-xs text-muted-foreground italic">Cannot change own role</span>
-                          ) : (
-                            <button
-                              onClick={() => toggleAdmin(profile.user_id)}
-                              disabled={isUpdating}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded border transition-colors disabled:opacity-50 ${
-                                isThisAdmin
-                                  ? 'border-destructive/30 text-destructive hover:bg-destructive/10'
-                                  : 'border-accent/40 text-accent hover:bg-accent/10'
-                              }`}
-                            >
-                              {isUpdating ? (
-                                <div className="w-3 h-3 border border-current border-t-transparent rounded-full animate-spin" />
-                              ) : isThisAdmin ? (
-                                <><UserMinus size={11} /> Revoke Admin</>
-                              ) : (
-                                <><Crown size={11} /> Promote to Admin</>
-                              )}
-                            </button>
-                          )}
+                          <div className="flex items-center gap-2 flex-wrap shrink-0">
+                            {/* Verification controls */}
+                            {!isSelf && (
+                              <>
+                                {vs !== 'verified_institutional' && (
+                                  <button onClick={() => updateVerification(profile.user_id, 'verified_institutional')} disabled={isVerifyUpdating}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-secondary/40 text-secondary hover:bg-secondary/10 rounded transition-colors disabled:opacity-50">
+                                    {isVerifyUpdating ? <Loader2 size={10} className="animate-spin" /> : <CheckCircle2 size={10} />} Verify
+                                  </button>
+                                )}
+                                {vs !== 'rejected' && vs !== 'pending' && (
+                                  <button onClick={() => updateVerification(profile.user_id, 'rejected')} disabled={isVerifyUpdating}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-destructive/30 text-destructive hover:bg-destructive/10 rounded transition-colors disabled:opacity-50">
+                                    {isVerifyUpdating ? <Loader2 size={10} className="animate-spin" /> : <XCircle size={10} />} Reject
+                                  </button>
+                                )}
+                                {vs !== 'pending' && (
+                                  <button onClick={() => updateVerification(profile.user_id, 'pending')} disabled={isVerifyUpdating}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-border text-muted-foreground hover:text-foreground rounded transition-colors disabled:opacity-50">
+                                    Reset
+                                  </button>
+                                )}
+                                <div className="w-px h-5 bg-border" />
+                                {/* Role toggle */}
+                                <button onClick={() => toggleAdmin(profile.user_id)} disabled={isRoleUpdating}
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded border transition-colors disabled:opacity-50 ${isThisAdmin ? 'border-destructive/30 text-destructive hover:bg-destructive/10' : 'border-accent/40 text-accent hover:bg-accent/10'}`}>
+                                  {isRoleUpdating ? <Loader2 size={10} className="animate-spin" /> : isThisAdmin ? <><UserMinus size={10} /> Revoke Admin</> : <><Crown size={10} /> Make Admin</>}
+                                </button>
+                              </>
+                            )}
+                            {isSelf && <span className="text-xs text-muted-foreground italic">Your account</span>}
+                          </div>
                         </div>
                       </div>
                     </ScrollReveal>

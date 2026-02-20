@@ -68,6 +68,18 @@ const Login = () => {
       if (error) {
         setError(error.message);
       } else {
+        // Notify admin of new signup (non-blocking)
+        try {
+          const { VITE_SUPABASE_PROJECT_ID } = import.meta.env;
+          await fetch(
+            `https://${VITE_SUPABASE_PROJECT_ID}.supabase.co/functions/v1/notify-admin-signup`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'apikey': import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
+              body: JSON.stringify({ fullName, institution, email }),
+            }
+          ).catch(() => {}); // silent fail — never block signup
+        } catch (_) { /* silent */ }
         setSuccess('Account created. Please check your email to verify your account before signing in.');
         setMode('signin');
         setPassword('');

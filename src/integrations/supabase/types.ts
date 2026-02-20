@@ -14,12 +14,98 @@ export type Database = {
   }
   public: {
     Tables: {
+      deal_documents: {
+        Row: {
+          created_at: string
+          deal_id: string
+          description: string | null
+          file_path: string
+          file_size: number | null
+          file_type: string
+          id: string
+          name: string
+          uploaded_by: string
+        }
+        Insert: {
+          created_at?: string
+          deal_id: string
+          description?: string | null
+          file_path: string
+          file_size?: number | null
+          file_type?: string
+          id?: string
+          name: string
+          uploaded_by: string
+        }
+        Update: {
+          created_at?: string
+          deal_id?: string
+          description?: string | null
+          file_path?: string
+          file_size?: number | null
+          file_type?: string
+          id?: string
+          name?: string
+          uploaded_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deal_documents_deal_id_fkey"
+            columns: ["deal_id"]
+            isOneToOne: false
+            referencedRelation: "deals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      deal_inquiries: {
+        Row: {
+          commitment_range: string | null
+          created_at: string
+          deal_id: string
+          full_name: string
+          id: string
+          institution: string
+          message: string
+          user_id: string
+        }
+        Insert: {
+          commitment_range?: string | null
+          created_at?: string
+          deal_id: string
+          full_name: string
+          id?: string
+          institution: string
+          message: string
+          user_id: string
+        }
+        Update: {
+          commitment_range?: string | null
+          created_at?: string
+          deal_id?: string
+          full_name?: string
+          id?: string
+          institution?: string
+          message?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deal_inquiries_deal_id_fkey"
+            columns: ["deal_id"]
+            isOneToOne: false
+            referencedRelation: "deals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       deals: {
         Row: {
           capital_requirement: string
           country: string
           created_at: string
           id: string
+          institutional_only: boolean
           locked: boolean
           name: string
           sector: string
@@ -37,6 +123,7 @@ export type Database = {
           country: string
           created_at?: string
           id?: string
+          institutional_only?: boolean
           locked?: boolean
           name: string
           sector: string
@@ -54,6 +141,7 @@ export type Database = {
           country?: string
           created_at?: string
           id?: string
+          institutional_only?: boolean
           locked?: boolean
           name?: string
           sector?: string
@@ -77,6 +165,7 @@ export type Database = {
           role: string | null
           updated_at: string
           user_id: string
+          verification_status: string
         }
         Insert: {
           created_at?: string
@@ -86,6 +175,7 @@ export type Database = {
           role?: string | null
           updated_at?: string
           user_id: string
+          verification_status?: string
         }
         Update: {
           created_at?: string
@@ -95,6 +185,7 @@ export type Database = {
           role?: string | null
           updated_at?: string
           user_id?: string
+          verification_status?: string
         }
         Relationships: []
       }

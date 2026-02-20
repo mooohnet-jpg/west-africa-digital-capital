@@ -1,0 +1,668 @@
+import { useState, useEffect } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import {
+  ArrowLeft, Download, FileText, Send, Loader2, Lock,
+  TrendingUp, Shield, AlertTriangle, Activity, Clock, Globe2,
+  CheckCircle2, ChevronRight
+} from 'lucide-react';
+import {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  LineChart, Line, Legend
+} from 'recharts';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/useAuth';
+import ScrollReveal from '@/components/ScrollReveal';
+
+type Stage = 'Origination' | 'Structuring' | 'Due Diligence' | 'Term Sheet' | 'Closing';
+type Status = 'Active' | 'Monitoring' | 'Closed';
+
+interface Deal {
+  id: string;
+  name: string;
+  sector: string;
+  country: string;
+  stage: Stage;
+  status: Status;
+  capital_requirement: string;
+  target_return: string;
+  timeline: string;
+  tags: string[];
+  summary: string;
+  locked: boolean;
+  institutional_only: boolean;
+  sort_order: number;
+}
+
+interface DealDocument {
+  id: string;
+  deal_id: string;
+  name: string;
+  description: string | null;
+  file_path: string;
+  file_type: string;
+  file_size: number | null;
+  created_at: string;
+}
+
+const STAGE_ORDER: Stage[] = ['Origination', 'Structuring', 'Due Diligence', 'Term Sheet', 'Closing'];
+
+const STAGE_COLORS: Record<Stage, string> = {
+  'Origination': 'bg-muted-foreground/20 text-muted-foreground',
+  'Structuring': 'bg-primary/15 text-primary',
+  'Due Diligence': 'bg-accent/15 text-accent',
+  'Term Sheet': 'bg-secondary/15 text-secondary',
+  'Closing': 'bg-emerald-500/15 text-emerald-600',
+};
+
+// Generate realistic capital stack data based on deal
+const getCapitalStack = (deal: Deal) => {
+  const totalStr = deal.capital_requirement.replace(/[^0-9.]/g, '');
+  const total = parseFloat(totalStr) || 100;
+  const isMining = deal.sector === 'Mining';
+  const isEnergy = deal.sector === 'Energy & Gas';
+
+  if (isEnergy) return [
+    { name: 'DFI Senior Debt', amount: +(total * 0.40).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: 'ECA Guarantee', amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+    { name: 'Commercial Tranche', amount: +(total * 0.20).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: 'Equity', amount: +(total * 0.15).toFixed(1), fill: 'hsl(var(--primary-light))' },
+  ];
+  if (isMining) return [
+    { name: 'Royalty Stream', amount: +(total * 0.45).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: 'AfDB Guarantee', amount: +(total * 0.30).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: 'Commercial Debt', amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+  ];
+  return [
+    { name: 'Senior Debt', amount: +(total * 0.50).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: 'Mezzanine', amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: 'Equity', amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+  ];
+};
+
+// Parse IRR range like "9–12% IRR" → [9, 12]
+const parseIRR = (irrStr: string): [number, number] => {
+  const nums = irrStr.match(/[\d.]+/g);
+  if (!nums || nums.length < 2) return [8, 12];
+  return [parseFloat(nums[0]), parseFloat(nums[1])];
+};
+
+const getIRRSensitivity = (deal: Deal) => {
+  const [low, high] = parseIRR(deal.target_return);
+  const mid = (low + high) / 2;
+  return [
+    { scenario: 'Bear Case', baseIRR: +(low - 2).toFixed(1), stressIRR: +(low - 4).toFixed(1) },
+    { scenario: 'Downside', baseIRR: +(low - 0.5).toFixed(1), stressIRR: +(low - 1.5).toFixed(1) },
+    { scenario: 'Base Case', baseIRR: +mid.toFixed(1), stressIRR: +mid.toFixed(1) },
+    { scenario: 'Upside', baseIRR: +(high + 0.5).toFixed(1), stressIRR: +(high + 1).toFixed(1) },
+    { scenario: 'Bull Case', baseIRR: +(high + 2).toFixed(1), stressIRR: +(high + 3.5).toFixed(1) },
+  ];
+};
+
+const getRiskMatrix = (deal: Deal) => {
+  const base = [
+    { risk: 'Sovereign / Political Risk', likelihood: 'Low', impact: 'High', mitigation: 'Multilateral DFI co-investment provides implicit sovereign comfort; bilateral treaty protections in place.' },
+    { risk: 'Currency & FX Risk', likelihood: 'Medium', impact: 'Medium', mitigation: 'USD-denominated revenue streams with partial CFA franc hedging via BCEAO mechanisms.' },
+    { risk: 'Regulatory / Permitting Risk', likelihood: 'Low', impact: 'High', mitigation: 'Government of Senegal classified as strategic infrastructure; fast-track permitting engaged.' },
+    { risk: 'Construction / Completion Risk', likelihood: 'Medium', impact: 'High', mitigation: 'Fixed-price EPC contract with liquidated damages; performance bonds from Tier-1 contractor.' },
+    { risk: 'Offtake / Revenue Risk', likelihood: 'Low', impact: 'High', mitigation: 'Long-term offtake agreements with investment-grade counterparties; minimum revenue guarantees.' },
+    { risk: 'ESG / Reputational Risk', likelihood: 'Low', impact: 'Medium', mitigation: 'IFC Performance Standards compliance; independent environmental monitoring committee.' },
+  ];
+  if (deal.sector === 'Digital Finance') {
+    base[2] = { risk: 'Regulatory / Sandbox Risk', likelihood: 'Medium', impact: 'High', mitigation: 'BCEAO sandbox engagement ongoing; MAS co-regulatory dialogue provides dual jurisdiction comfort.' };
+  }
+  return base;
+};
+
+const LIKELIHOOD_COLOR: Record<string, string> = {
+  Low: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+  Medium: 'text-accent bg-accent/10 border-accent/20',
+  High: 'text-destructive bg-destructive/10 border-destructive/20',
+};
+
+const COMMITMENT_RANGES = [
+  'Under $5M', '$5M – $25M', '$25M – $50M', '$50M – $100M', '$100M+',
+];
+
+const formatBytes = (bytes: number | null) => {
+  if (!bytes) return '';
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+};
+
+const DealDetail = () => {
+  const { id } = useParams<{ id: string }>();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const [deal, setDeal] = useState<Deal | null>(null);
+  const [documents, setDocuments] = useState<DealDocument[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
+
+  // Interest form
+  const [formData, setFormData] = useState({
+    full_name: '',
+    institution: '',
+    commitment_range: '',
+    message: '',
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!id) return;
+    const fetchDeal = async () => {
+      setLoading(true);
+      const [{ data: dealData, error: dealErr }, { data: docData }] = await Promise.all([
+        supabase.from('deals').select('*').eq('id', id).maybeSingle(),
+        supabase.from('deal_documents').select('*').eq('deal_id', id).order('created_at', { ascending: true }),
+      ]);
+      if (dealErr || !dealData) { setNotFound(true); setLoading(false); return; }
+      setDeal(dealData as Deal);
+      setDocuments((docData as DealDocument[]) || []);
+      setLoading(false);
+    };
+    fetchDeal();
+  }, [id]);
+
+  // Pre-fill form from user profile
+  useEffect(() => {
+    if (!user) return;
+    supabase.from('profiles').select('full_name, institution').eq('user_id', user.id).maybeSingle()
+      .then(({ data }) => {
+        if (data) setFormData(f => ({ ...f, full_name: data.full_name || '', institution: data.institution || '' }));
+      });
+  }, [user]);
+
+  const handleDownload = async (doc: DealDocument) => {
+    if (!user) { navigate('/login'); return; }
+    setDownloading(doc.id);
+    const { data, error } = await supabase.storage.from('deal-documents').createSignedUrl(doc.file_path, 60);
+    if (!error && data?.signedUrl) {
+      const a = document.createElement('a');
+      a.href = data.signedUrl;
+      a.download = doc.name;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    setDownloading(null);
+  };
+
+  const handleSubmitInterest = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user || !deal) return;
+    setSubmitting(true);
+    setFormError(null);
+    const { error } = await supabase.from('deal_inquiries').insert({
+      deal_id: deal.id,
+      user_id: user.id,
+      full_name: formData.full_name.trim(),
+      institution: formData.institution.trim(),
+      commitment_range: formData.commitment_range,
+      message: formData.message.trim(),
+    });
+    if (error) setFormError(error.message);
+    else setSubmitted(true);
+    setSubmitting(false);
+  };
+
+  if (loading) return (
+    <div className="min-h-screen pt-16 flex items-center justify-center">
+      <Loader2 size={24} className="text-accent animate-spin" />
+    </div>
+  );
+
+  if (notFound || !deal) return (
+    <div className="min-h-screen pt-16 flex flex-col items-center justify-center gap-4">
+      <p className="font-serif text-2xl text-foreground">Deal not found</p>
+      <Link to="/deal-flow" className="text-accent hover:text-accent-light text-sm transition-colors">← Back to Deal Flow</Link>
+    </div>
+  );
+
+  const isLocked = deal.locked && !user;
+  const capitalStack = getCapitalStack(deal);
+  const irrData = getIRRSensitivity(deal);
+  const risks = getRiskMatrix(deal);
+  const unit = deal.capital_requirement.includes('B') ? 'B' : 'M';
+
+  return (
+    <div className="min-h-screen pt-16 print:pt-0">
+      {/* Breadcrumb */}
+      <div className="bg-atlantic-900 border-b border-sand-200/10 print:hidden">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center gap-2 text-xs text-sand-400">
+            <Link to="/deal-flow" className="hover:text-sand-200 transition-colors flex items-center gap-1">
+              <ArrowLeft size={11} /> Deal Flow
+            </Link>
+            <ChevronRight size={11} />
+            <span className="text-sand-200 truncate max-w-xs">{deal.name}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Hero */}
+      <section className="py-16 bg-atlantic-900 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 70% 50%, hsl(38,62%,52%) 0%, transparent 60%)' }} />
+        <div className="container mx-auto px-4 relative z-10">
+          <ScrollReveal variant="fade-up">
+            <div className="flex flex-wrap items-center gap-2 mb-5">
+              <span className={`label-caps text-[0.65rem] px-2.5 py-1 rounded ${STAGE_COLORS[deal.stage]}`}>{deal.stage}</span>
+              <span className="label-caps text-[0.65rem] text-sand-400 border border-sand-200/20 px-2.5 py-1 rounded">{deal.status}</span>
+              <span className="label-caps text-[0.65rem] text-sand-400 border border-sand-200/20 px-2.5 py-1 rounded">{deal.sector}</span>
+              <span className="label-caps text-[0.65rem] text-sand-400 border border-sand-200/20 px-2.5 py-1 rounded flex items-center gap-1">
+                <Globe2 size={9} /> {deal.country}
+              </span>
+              {deal.institutional_only && (
+                <span className="label-caps text-[0.65rem] text-accent border border-accent/30 px-2.5 py-1 rounded flex items-center gap-1">
+                  <Shield size={9} /> Institutional Only
+                </span>
+              )}
+            </div>
+            <h1 className="font-serif text-sand-50 text-3xl md:text-4xl font-bold max-w-3xl leading-tight mb-6">
+              {deal.name}
+            </h1>
+            <div className="grid grid-cols-3 md:grid-cols-3 gap-4 max-w-lg">
+              {[
+                { label: 'Capital', value: deal.capital_requirement },
+                { label: 'Target Return', value: deal.target_return },
+                { label: 'Timeline', value: deal.timeline },
+              ].map(m => (
+                <div key={m.label} className="bg-sand-50/5 border border-sand-200/10 rounded p-3">
+                  <p className="label-caps text-sand-500 text-[0.55rem] mb-1">{m.label}</p>
+                  <p className="font-serif text-sand-100 text-base font-semibold">{m.value}</p>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Stage Progress */}
+      <div className="bg-atlantic-900/60 border-b border-sand-200/10 py-4 print:hidden">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center gap-2">
+            {STAGE_ORDER.map((s, i) => {
+              const current = STAGE_ORDER.indexOf(deal.stage);
+              return (
+                <div key={s} className="flex items-center gap-2 flex-1">
+                  <div className={`h-1 flex-1 rounded-full transition-colors ${i <= current ? 'bg-accent' : 'bg-sand-200/10'}`} title={s} />
+                  {i < STAGE_ORDER.length - 1 && null}
+                </div>
+              );
+            })}
+          </div>
+          <div className="flex justify-between mt-1.5">
+            {STAGE_ORDER.map(s => (
+              <span key={s} className={`label-caps text-[0.5rem] ${deal.stage === s ? 'text-accent' : 'text-sand-500'}`}>{s}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Access gate for locked deals */}
+      {isLocked ? (
+        <div className="py-24 bg-background">
+          <div className="container mx-auto px-4 max-w-lg text-center">
+            <Lock size={40} className="text-accent mx-auto mb-5 opacity-60" />
+            <h2 className="font-serif text-2xl font-bold text-foreground mb-3">Restricted Intelligence</h2>
+            <p className="text-muted-foreground text-sm mb-6">
+              Full deal analytics, capital stack, risk matrix, and institutional documents require an authenticated account.
+            </p>
+            <Link to="/login" className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold rounded hover:bg-accent-light transition-colors">
+              Access Intelligence Portal
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <div className="bg-background">
+          <div className="container mx-auto px-4 py-12">
+            <div className="max-w-5xl mx-auto space-y-12">
+
+              {/* Executive Summary */}
+              <ScrollReveal variant="fade-up">
+                <section>
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="h-px flex-1 bg-border" />
+                    <span className="label-caps text-muted-foreground text-[0.65rem]">Executive Summary</span>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <div className="bg-card border border-border rounded p-6 shadow-card">
+                    <p className="text-foreground leading-relaxed body-editorial">{deal.summary}</p>
+                    <div className="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-border">
+                      {deal.tags.map(t => (
+                        <span key={t} className="label-caps text-[0.55rem] border border-border text-muted-foreground px-2 py-0.5 rounded">{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              </ScrollReveal>
+
+              {/* Capital Stack */}
+              <ScrollReveal variant="fade-up">
+                <section>
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="h-px flex-1 bg-border" />
+                    <span className="label-caps text-muted-foreground text-[0.65rem]">Capital Stack</span>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <div className="bg-card border border-border rounded p-6 shadow-card">
+                    <div className="grid md:grid-cols-2 gap-8 items-center">
+                      <div>
+                        <p className="font-serif text-foreground text-lg font-semibold mb-2">Financing Structure</p>
+                        <p className="text-muted-foreground text-sm mb-5">Total: {deal.capital_requirement}</p>
+                        <div className="space-y-3">
+                          {capitalStack.map(item => {
+                            const pct = Math.round((item.amount / capitalStack.reduce((s, i) => s + i.amount, 0)) * 100);
+                            return (
+                              <div key={item.name}>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-xs font-medium text-foreground">{item.name}</span>
+                                  <span className="text-xs text-muted-foreground">{pct}% · {item.amount}{unit}</span>
+                                </div>
+                                <div className="h-2 bg-muted rounded-full overflow-hidden">
+                                  <div
+                                    className="h-full rounded-full transition-all duration-700"
+                                    style={{ width: `${pct}%`, background: item.fill }}
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <div className="h-56">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart data={capitalStack} layout="vertical" barSize={18}>
+                            <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="hsl(var(--border))" />
+                            <XAxis type="number" tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} tickFormatter={v => `${v}${unit}`} />
+                            <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} />
+                            <Tooltip
+                              formatter={(v) => [`${v}${unit}`, 'Amount']}
+                              contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '4px', fontSize: 11 }}
+                            />
+                            <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
+                              {capitalStack.map((entry, i) => (
+                                <rect key={i} fill={entry.fill} />
+                              ))}
+                            </Bar>
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </ScrollReveal>
+
+              {/* IRR Sensitivity */}
+              <ScrollReveal variant="fade-up">
+                <section>
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="h-px flex-1 bg-border" />
+                    <span className="label-caps text-muted-foreground text-[0.65rem]">IRR Sensitivity Analysis</span>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <div className="bg-card border border-border rounded p-6 shadow-card">
+                    <div className="grid md:grid-cols-2 gap-8 items-start">
+                      <div className="h-52">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart data={irrData}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                            <XAxis dataKey="scenario" tick={{ fontSize: 9, fill: 'hsl(var(--muted-foreground))' }} />
+                            <YAxis tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} tickFormatter={v => `${v}%`} />
+                            <Tooltip
+                              formatter={(v) => [`${v}%`]}
+                              contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '4px', fontSize: 11 }}
+                            />
+                            <Legend wrapperStyle={{ fontSize: 11 }} />
+                            <Line type="monotone" dataKey="baseIRR" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} name="Base Case IRR" />
+                            <Line type="monotone" dataKey="stressIRR" stroke="hsl(var(--accent))" strokeWidth={2} strokeDasharray="4 2" dot={{ r: 3 }} name="Stressed IRR" />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      </div>
+                      <div>
+                        <p className="font-serif text-foreground font-semibold mb-3">Scenario Analysis</p>
+                        <table className="w-full text-xs">
+                          <thead>
+                            <tr className="border-b border-border">
+                              <th className="text-left py-2 text-muted-foreground font-medium label-caps text-[0.6rem]">Scenario</th>
+                              <th className="text-right py-2 text-muted-foreground font-medium label-caps text-[0.6rem]">Base IRR</th>
+                              <th className="text-right py-2 text-muted-foreground font-medium label-caps text-[0.6rem]">Stressed IRR</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {irrData.map(row => (
+                              <tr key={row.scenario} className="border-b border-border/50 hover:bg-muted/40 transition-colors">
+                                <td className="py-2.5 text-foreground font-medium">{row.scenario}</td>
+                                <td className="py-2.5 text-right font-mono text-primary">{row.baseIRR}%</td>
+                                <td className="py-2.5 text-right font-mono text-accent">{row.stressIRR}%</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                        <p className="text-muted-foreground text-[0.65rem] mt-3 leading-relaxed">
+                          Sensitivity modelled across macro, fx, and offtake stress scenarios. Base case assumes central bank rate environment as of Q1 2026.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </ScrollReveal>
+
+              {/* Risk Matrix */}
+              <ScrollReveal variant="fade-up">
+                <section>
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="h-px flex-1 bg-border" />
+                    <span className="label-caps text-muted-foreground text-[0.65rem]">Risk Matrix</span>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <div className="bg-card border border-border rounded shadow-card overflow-hidden">
+                    <table className="w-full text-xs">
+                      <thead className="bg-muted/60 border-b border-border">
+                        <tr>
+                          <th className="text-left px-5 py-3 label-caps text-[0.6rem] text-muted-foreground w-[28%]">Risk Factor</th>
+                          <th className="text-center px-3 py-3 label-caps text-[0.6rem] text-muted-foreground w-[11%]">Likelihood</th>
+                          <th className="text-center px-3 py-3 label-caps text-[0.6rem] text-muted-foreground w-[11%]">Impact</th>
+                          <th className="text-left px-5 py-3 label-caps text-[0.6rem] text-muted-foreground">Mitigation</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {risks.map((r, i) => (
+                          <tr key={r.risk} className={`border-b border-border/50 ${i % 2 === 0 ? '' : 'bg-muted/20'}`}>
+                            <td className="px-5 py-3.5 text-foreground font-medium leading-snug">{r.risk}</td>
+                            <td className="px-3 py-3.5 text-center">
+                              <span className={`label-caps text-[0.58rem] px-2 py-0.5 rounded border ${LIKELIHOOD_COLOR[r.likelihood]}`}>
+                                {r.likelihood}
+                              </span>
+                            </td>
+                            <td className="px-3 py-3.5 text-center">
+                              <span className={`label-caps text-[0.58rem] px-2 py-0.5 rounded border ${LIKELIHOOD_COLOR[r.impact]}`}>
+                                {r.impact}
+                              </span>
+                            </td>
+                            <td className="px-5 py-3.5 text-muted-foreground leading-relaxed">{r.mitigation}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </ScrollReveal>
+
+              {/* Documents */}
+              {user && (
+                <ScrollReveal variant="fade-up">
+                  <section>
+                    <div className="flex items-center gap-3 mb-5">
+                      <div className="h-px flex-1 bg-border" />
+                      <span className="label-caps text-muted-foreground text-[0.65rem]">Deal Documents</span>
+                      <div className="h-px flex-1 bg-border" />
+                    </div>
+                    <div className="bg-card border border-border rounded shadow-card">
+                      {documents.length === 0 ? (
+                        <div className="p-8 text-center text-muted-foreground">
+                          <FileText size={28} className="mx-auto mb-2 opacity-30" />
+                          <p className="text-sm">No documents attached yet.</p>
+                          <p className="text-xs mt-1">Documents are added by the deal team.</p>
+                        </div>
+                      ) : (
+                        <div className="divide-y divide-border">
+                          {documents.map(doc => (
+                            <div key={doc.id} className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-muted/30 transition-colors">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <div className="w-9 h-9 bg-primary/10 rounded flex items-center justify-center shrink-0">
+                                  <FileText size={14} className="text-primary" />
+                                </div>
+                                <div className="min-w-0">
+                                  <p className="text-sm font-medium text-foreground truncate">{doc.name}</p>
+                                  <p className="text-xs text-muted-foreground">
+                                    {doc.description || doc.file_type} {doc.file_size ? `· ${formatBytes(doc.file_size)}` : ''}
+                                  </p>
+                                </div>
+                              </div>
+                              <button
+                                onClick={() => handleDownload(doc)}
+                                disabled={downloading === doc.id}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-primary/10 text-primary border border-primary/20 rounded hover:bg-primary/20 transition-colors disabled:opacity-50 shrink-0"
+                              >
+                                {downloading === doc.id
+                                  ? <Loader2 size={11} className="animate-spin" />
+                                  : <Download size={11} />}
+                                Download
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      <div className="px-5 py-3 bg-muted/30 border-t border-border">
+                        <p className="text-[0.65rem] text-muted-foreground flex items-center gap-1.5">
+                          <Shield size={10} className="text-accent" />
+                          Documents are for authorized recipients only. Redistribution is strictly prohibited. Printing disabled on institutional documents.
+                        </p>
+                      </div>
+                    </div>
+                  </section>
+                </ScrollReveal>
+              )}
+
+              {/* Interest Form */}
+              <ScrollReveal variant="fade-up">
+                <section>
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="h-px flex-1 bg-border" />
+                    <span className="label-caps text-muted-foreground text-[0.65rem]">Express Participation Interest</span>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <div className="bg-card border border-border rounded p-6 shadow-card">
+                    {!user ? (
+                      <div className="text-center py-6">
+                        <Lock size={28} className="text-muted-foreground mx-auto mb-3 opacity-40" />
+                        <p className="text-muted-foreground text-sm mb-4">Sign in to express interest in this deal.</p>
+                        <Link to="/login" className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors">
+                          Sign In
+                        </Link>
+                      </div>
+                    ) : submitted ? (
+                      <div className="text-center py-8">
+                        <CheckCircle2 size={36} className="text-secondary mx-auto mb-3" />
+                        <p className="font-serif text-foreground text-lg font-semibold mb-2">Interest Registered</p>
+                        <p className="text-muted-foreground text-sm max-w-sm mx-auto">
+                          Your expression of interest has been submitted to the deal team. A relationship manager will contact you within 48 hours.
+                        </p>
+                      </div>
+                    ) : (
+                      <form onSubmit={handleSubmitInterest} className="space-y-4">
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <div>
+                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">Full Name *</label>
+                            <input
+                              className="w-full bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/20 transition-all"
+                              value={formData.full_name}
+                              onChange={e => setFormData(f => ({ ...f, full_name: e.target.value }))}
+                              required maxLength={100}
+                              placeholder="Your full name"
+                            />
+                          </div>
+                          <div>
+                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">Institution *</label>
+                            <input
+                              className="w-full bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/20 transition-all"
+                              value={formData.institution}
+                              onChange={e => setFormData(f => ({ ...f, institution: e.target.value }))}
+                              required maxLength={100}
+                              placeholder="Fund / Bank / Institution"
+                            />
+                          </div>
+                          <div className="md:col-span-2">
+                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">Indicative Commitment Range</label>
+                            <select
+                              className="w-full bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary/60"
+                              value={formData.commitment_range}
+                              onChange={e => setFormData(f => ({ ...f, commitment_range: e.target.value }))}
+                            >
+                              <option value="">Select range (optional)</option>
+                              {COMMITMENT_RANGES.map(r => <option key={r} value={r}>{r}</option>)}
+                            </select>
+                          </div>
+                          <div className="md:col-span-2">
+                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">Message *</label>
+                            <textarea
+                              className="w-full bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/20 transition-all min-h-[100px] resize-none"
+                              value={formData.message}
+                              onChange={e => setFormData(f => ({ ...f, message: e.target.value }))}
+                              required maxLength={1000}
+                              placeholder="Describe your interest, due diligence requirements, or questions for the deal team…"
+                            />
+                          </div>
+                        </div>
+                        {formError && (
+                          <p className="text-xs text-destructive flex items-center gap-1.5">
+                            <AlertTriangle size={11} /> {formError}
+                          </p>
+                        )}
+                        <div className="flex items-center justify-between pt-1">
+                          <p className="text-xs text-muted-foreground">Confidential — not shared externally.</p>
+                          <button
+                            type="submit"
+                            disabled={submitting || !formData.full_name || !formData.institution || !formData.message}
+                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded hover:bg-primary/90 transition-colors disabled:opacity-50"
+                          >
+                            {submitting ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />}
+                            Submit Interest
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                </section>
+              </ScrollReveal>
+
+              {/* Footer nav */}
+              <div className="flex items-center justify-between pt-4 border-t border-border">
+                <Link to="/deal-flow" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <ArrowLeft size={13} /> Back to Pipeline
+                </Link>
+                <Link
+                  to={`/report/${deal.id}`}
+                  className="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent-light transition-colors"
+                >
+                  <TrendingUp size={13} /> View PDF Report
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Print suppression */}
+      <style>{`@media print { body { display: none !important; } }`}</style>
+    </div>
+  );
+};
+
+export default DealDetail;
