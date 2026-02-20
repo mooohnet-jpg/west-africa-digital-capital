@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ChevronDown, Lock, Globe, LogOut, User } from 'lucide-react';
+import { Menu, X, ChevronDown, Lock, Globe, LogOut, User, Shield } from 'lucide-react';
 import { useLanguage, LANGUAGES } from '@/i18n/LanguageContext';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
 
 const Navbar = () => {
   const { t, language, setLanguage } = useLanguage();
-  const { user, signOut, loading } = useAuth();
+  const { user, signOut, loading, isAdmin } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -147,6 +147,15 @@ const Navbar = () => {
                       >
                         Premium Reports
                       </Link>
+                      {isAdmin && (
+                        <Link
+                          to="/admin"
+                          className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-accent hover:bg-accent/10 transition-colors"
+                        >
+                          <Shield size={13} />
+                          Admin Dashboard
+                        </Link>
+                      )}
                       <div className="border-t border-sand-200/10">
                         <button
                           onClick={handleSignOut}
