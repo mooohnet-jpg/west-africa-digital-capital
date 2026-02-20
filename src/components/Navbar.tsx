@@ -48,33 +48,35 @@ const Navbar = () => {
   return (
     <nav
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        scrolled ? 'nav-glass shadow-nav' : 'bg-transparent'
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
+        scrolled
+          ? 'bg-atlantic-900/95 backdrop-blur-md shadow-lg border-b border-sand-200/10'
+          : 'bg-atlantic-900/80 backdrop-blur-sm'
       )}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16 lg:h-18">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex flex-col leading-none group">
-            <span className="label-caps text-accent tracking-widest text-[0.6rem] opacity-80">
+          <Link to="/" className="flex flex-col leading-none group shrink-0">
+            <span className="label-caps text-accent tracking-widest text-[0.58rem] opacity-90">
               SENEGAL CAPITAL
             </span>
-            <span className="font-serif text-sand-50 text-lg font-bold tracking-tight group-hover:text-accent transition-colors">
+            <span className="font-serif text-sand-50 text-base font-bold tracking-tight group-hover:text-accent transition-colors">
               Intelligence
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5">
             {navLinks.map(link => (
               <Link
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  'px-3 py-2 text-[0.8rem] font-medium tracking-wide transition-colors duration-200',
+                  'px-3 py-2 text-[0.78rem] font-medium tracking-wide transition-colors duration-200 rounded',
                   location.pathname === link.href
                     ? 'text-accent'
-                    : 'text-sand-200 hover:text-accent'
+                    : 'text-sand-300 hover:text-sand-50'
                 )}
               >
                 {link.label}
