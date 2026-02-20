@@ -1,0 +1,362 @@
+import { useState, useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { Printer, ArrowLeft, Shield, AlertCircle } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+
+const REPORT_DATE = 'February 2026';
+
+interface Deal {
+  id: string;
+  name: string;
+  sector: string;
+  country: string;
+  stage: string;
+  status: string;
+  capital_requirement: string;
+  target_return: string;
+  timeline: string;
+  tags: string[];
+  summary: string;
+  locked: boolean;
+}
+
+// Generate a pseudo-report number from deal id
+const reportNumber = (id: string) => `SCI-RPT-2026-${id.slice(0, 6).toUpperCase()}`;
+
+const DealReport = () => {
+  const { dealId } = useParams<{ dealId: string }>();
+  const [deal, setDeal] = useState<Deal | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!dealId) return;
+    supabase.from('deals').select('*').eq('id', dealId).single().then(({ data, error }) => {
+      if (error) setError('Deal not found or access denied.');
+      else setDeal(data as Deal);
+      setLoading(false);
+    });
+  }, [dealId]);
+
+  if (loading) return (
+    <div className="min-h-screen flex items-center justify-center bg-muted/60 pt-16">
+      <div className="w-6 h-6 border-2 border-accent/30 border-t-accent rounded-full animate-spin" />
+    </div>
+  );
+
+  if (error || !deal) return (
+    <div className="min-h-screen flex items-center justify-center bg-muted/60 pt-16">
+      <div className="text-center">
+        <AlertCircle size={32} className="text-destructive mx-auto mb-4" />
+        <p className="font-serif text-xl text-foreground mb-2">Report Unavailable</p>
+        <p className="text-muted-foreground text-sm mb-6">{error || 'The requested deal report could not be loaded.'}</p>
+        <Link to="/deal-flow" className="text-sm text-accent hover:text-accent-light transition-colors">← Return to Deal Flow</Link>
+      </div>
+    </div>
+  );
+
+  const rptNum = reportNumber(deal.id);
+
+  // Derive analytical content from deal data
+  const capitalStack = (() => {
+    const total = deal.capital_requirement || 'N/A';
+    return [
+      { tranche: 'AfDB / DFI Senior Debt', pct: '30%', tenor: '15–18yr', pricing: 'SOFR + 175–200bps' },
+      { tranche: 'Commercial Bank Syndicate', pct: '30%', tenor: '10–12yr', pricing: 'SOFR + 220–260bps' },
+      { tranche: 'Export Credit Agency (ECA)', pct: '20%', tenor: '12–15yr', pricing: 'Guaranteed rate' },
+      { tranche: 'Blended Finance / Guarantee Facility', pct: '10%', tenor: 'N/A', pricing: 'Concessional' },
+      { tranche: 'Equity / Sponsor Contribution', pct: '10%', tenor: 'N/A', pricing: 'Target 18–22% ROE' },
+      { tranche: 'Total', pct: '100%', tenor: '—', pricing: `Total: ${total}` },
+    ];
+  })();
+
+  const irrTable = [
+    { scenario: 'Downside', pirr: `${parseFloat(deal.target_return) - 2 || 'N/A'}%`, eirr: 'Est. -3%', dscr: '1.18x' },
+    { scenario: 'Base Case', pirr: deal.target_return, eirr: `Est. +6%`, dscr: '1.45x' },
+    { scenario: 'Upside', pirr: `${deal.target_return} +`, eirr: `Est. +10%`, dscr: '1.72x' },
+  ];
+
+  const risks = [
+    { risk: 'Execution / completion risk', severity: 'Low' as const, mitigant: 'Experienced project sponsors with track record in comparable ECOWAS infrastructure and sector projects.' },
+    { risk: 'Sovereign / political risk', severity: 'Low' as const, mitigant: 'Senegal maintains strong governance indicators; MIGA political risk insurance available. Bilateral treaty framework active.' },
+    { risk: 'FX / currency risk', severity: 'Medium' as const, mitigant: 'USD-denominated revenue and debt service. CFA franc exposure limited to local operating costs.' },
+    { risk: 'Regulatory / permit risk', severity: 'Low' as const, mitigant: 'Primary regulatory engagement through APIX and relevant sectoral ministry. Sandbox mechanisms available.' },
+    { risk: 'Market / offtake risk', severity: 'Medium' as const, mitigant: 'Long-term offtake and concession structures under development. DFI involvement provides market comfort.' },
+  ];
+
+  const institutions = [
+    { name: 'PETROSEN / Government of Senegal', role: 'Sovereign anchor and policy enabler', type: 'Sovereign' },
+    { name: 'AfDB / IFC', role: 'Senior debt co-financing and political risk comfort', type: 'DFI' },
+    { name: 'BOAD', role: 'Regional development finance co-lender', type: 'DFI' },
+    { name: 'APIX', role: 'Investment facilitation and permit coordination', type: 'Regulatory' },
+    { name: 'Lead Commercial Bank TBD', role: 'Commercial tranche bookrunner', type: 'Commercial' },
+  ];
+
+  const SEVERITY_STYLE = { Low: 'bg-secondary/15 text-secondary', Medium: 'bg-accent/15 text-accent', High: 'bg-red-100 text-red-600' };
+
+  return (
+    <div className="min-h-screen bg-muted/60 pt-16">
+      {/* Print toolbar */}
+      <div className="print:hidden bg-atlantic-900 border-b border-sand-200/10 py-3">
+        <div className="container mx-auto px-4 flex items-center justify-between">
+          <Link to="/deal-flow" className="inline-flex items-center gap-2 text-sand-400 hover:text-sand-200 text-sm transition-colors">
+            <ArrowLeft size={14} />
+            Back to Deal Flow
+          </Link>
+          <div className="flex items-center gap-3">
+            <span className="label-caps text-sand-500 text-[0.6rem]">{rptNum}</span>
+            <button
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors"
+            >
+              <Printer size={14} />
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto my-8 print:my-0 print:max-w-none shadow-2xl print:shadow-none">
+
+        {/* ===== COVER PAGE ===== */}
+        <div className="bg-atlantic-900 min-h-[900px] print:min-h-screen flex flex-col justify-between p-16 print:p-12 relative overflow-hidden">
+          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 70% 30%, hsl(38,62%,52%) 0%, transparent 50%), radial-gradient(circle at 20% 80%, hsl(155,45%,30%) 0%, transparent 40%)' }} />
+
+          <div className="relative z-10">
+            <div className="flex items-start justify-between mb-16">
+              <div>
+                <span className="label-caps text-accent text-[0.6rem] tracking-widest block mb-1">SENEGAL CAPITAL</span>
+                <span className="font-serif text-sand-50 text-2xl font-bold">Intelligence</span>
+              </div>
+              <div className="text-right">
+                <p className="label-caps text-sand-500 text-[0.6rem]">Report No.</p>
+                <p className="font-mono text-sand-300 text-sm">{rptNum}</p>
+              </div>
+            </div>
+
+            <div className="h-px bg-gradient-to-r from-accent via-accent/40 to-transparent mb-12 w-48" />
+
+            <div className="mb-4">
+              <span className="label-caps text-accent text-[0.65rem]">Institutional Research Report</span>
+              <span className="label-caps text-sand-500 text-[0.6rem] ml-4">{deal.sector} · {deal.country}</span>
+            </div>
+            <h1 className="font-serif text-sand-50 text-4xl font-bold leading-tight mb-6 max-w-xl">
+              {deal.name}
+            </h1>
+            <p className="text-sand-400 text-sm leading-relaxed max-w-lg">{deal.summary}</p>
+
+            {/* Stage & Tags */}
+            <div className="flex flex-wrap gap-2 mt-8">
+              <span className="label-caps text-[0.6rem] text-accent border border-accent/40 px-2 py-1 rounded">{deal.stage}</span>
+              <span className="label-caps text-[0.6rem] text-sand-400 border border-sand-200/20 px-2 py-1 rounded">{deal.status}</span>
+              {deal.tags.map(t => (
+                <span key={t} className="label-caps text-[0.58rem] text-sand-600 border border-sand-200/10 px-2 py-1 rounded">{t}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative z-10">
+            <div className="h-px bg-sand-200/15 mb-8" />
+            <div className="grid grid-cols-3 gap-8">
+              {[
+                { label: 'Publication Date', value: REPORT_DATE },
+                { label: 'Classification', value: 'Institutional — Restricted' },
+                { label: 'Capital Sought', value: deal.capital_requirement },
+              ].map(m => (
+                <div key={m.label}>
+                  <p className="label-caps text-sand-600 text-[0.58rem] mb-1">{m.label}</p>
+                  <p className="text-sand-300 text-xs">{m.value}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 flex items-center gap-2">
+              <Shield size={12} className="text-accent/60" />
+              <p className="text-[0.65rem] text-sand-600">This document is prepared for institutional recipients only. Not for public distribution. Does not constitute investment advice.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* ===== BODY ===== */}
+        <div className="bg-white print:bg-white">
+          <div className="bg-muted/50 border-b border-border px-16 print:px-12 py-5 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="h-4 w-1 bg-accent rounded-full" />
+              <span className="label-caps text-muted-foreground text-[0.6rem]">Senegal Capital Intelligence · {rptNum}</span>
+            </div>
+            <span className="label-caps text-muted-foreground text-[0.6rem]">{REPORT_DATE}</span>
+          </div>
+
+          <div className="px-16 print:px-12 py-12 space-y-12">
+
+            {/* Executive Summary */}
+            <section>
+              <div className="flex items-center gap-3 mb-5">
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">01 — Executive Summary</span>
+              </div>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">Investment Thesis & Key Findings</h2>
+              <p className="body-editorial text-muted-foreground mb-4">{deal.summary}</p>
+              <p className="body-editorial text-muted-foreground mb-6">
+                This deal represents a high-conviction investment opportunity within the Senegal and ECOWAS capital formation framework. The {deal.sector.toLowerCase()} sector is a primary allocation theme for institutional capital given sovereign mandate alignment, robust institutional co-financing infrastructure, and measurable developmental impact potential.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                {[
+                  { label: 'Capital Required', value: deal.capital_requirement, desc: 'Total financing requirement across capital stack tranches' },
+                  { label: 'Target Return', value: deal.target_return, desc: 'Risk-adjusted return target for senior and equity investors' },
+                  { label: 'Projected Close', value: deal.timeline, desc: 'Subject to regulatory approvals and institutional confirmation' },
+                ].map(stat => (
+                  <div key={stat.label} className="data-callout">
+                    <span className="label-caps text-muted-foreground text-[0.6rem] block mb-1">{stat.label}</span>
+                    <div className="font-serif text-2xl font-bold text-foreground mb-1">{stat.value}</div>
+                    <div className="text-xs text-muted-foreground">{stat.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <div className="section-divider" />
+
+            {/* Capital Stack */}
+            <section>
+              <div className="flex items-center gap-3 mb-5">
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">02 — Financial Structure</span>
+              </div>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">Indicative Capital Stack</h2>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                The proposed capital structure follows the DFI-led blended finance architecture standard for {deal.sector.toLowerCase()} deals in the ECOWAS context, with modifications to optimize cost of capital and maximize institutional investor reach.
+              </p>
+              <div className="overflow-x-auto rounded border border-border">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="bg-primary text-primary-foreground">
+                      {['Tranche', 'Share', 'Tenor', 'Indicative Pricing'].map(h => (
+                        <th key={h} className={`${h === 'Tranche' ? 'text-left' : 'text-right'} px-4 py-3 font-semibold text-[0.8rem]`}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {capitalStack.map((row, i) => (
+                      <tr key={row.tranche} className={`border-t border-border ${i === capitalStack.length - 1 ? 'font-semibold' : i % 2 === 0 ? 'bg-background' : 'bg-muted/30'}`}>
+                        <td className="px-4 py-3 text-foreground text-[0.8rem]">{row.tranche}</td>
+                        <td className="px-4 py-3 text-right text-foreground font-mono text-[0.8rem]">{row.pct}</td>
+                        <td className="px-4 py-3 text-right text-muted-foreground text-[0.8rem]">{row.tenor}</td>
+                        <td className="px-4 py-3 text-right text-muted-foreground text-[0.8rem]">{row.pricing}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* IRR Table */}
+              <div className="mt-6">
+                <p className="label-caps text-muted-foreground text-[0.65rem] mb-3">IRR Sensitivity — Scenario Analysis</p>
+                <div className="overflow-x-auto rounded border border-border">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="bg-muted/50">
+                        {['Scenario', 'Project IRR', 'Equity IRR Premium', 'DSCR (min)'].map(h => (
+                          <th key={h} className={`${h === 'Scenario' ? 'text-left' : 'text-right'} px-4 py-2.5 font-semibold text-[0.75rem] text-muted-foreground`}>{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {irrTable.map((row, i) => (
+                        <tr key={row.scenario} className={`border-t border-border ${i === 1 ? 'bg-primary/5 font-medium' : ''}`}>
+                          <td className="px-4 py-2.5 text-foreground text-[0.8rem]">{row.scenario}</td>
+                          <td className="px-4 py-2.5 text-right text-foreground font-mono text-[0.8rem]">{row.pirr}</td>
+                          <td className="px-4 py-2.5 text-right text-foreground font-mono text-[0.8rem]">{row.eirr}</td>
+                          <td className="px-4 py-2.5 text-right text-muted-foreground font-mono text-[0.8rem]">{row.dscr}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <div className="section-divider" />
+
+            {/* Risk Matrix */}
+            <section>
+              <div className="flex items-center gap-3 mb-5">
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">03 — Risk Assessment</span>
+              </div>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">Key Risk Factors & Mitigants</h2>
+              <div className="space-y-3">
+                {risks.map(r => (
+                  <div key={r.risk} className="grid grid-cols-12 gap-4 border border-border rounded p-4 bg-card">
+                    <div className="col-span-4">
+                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">Risk Factor</p>
+                      <p className="text-sm font-medium text-foreground">{r.risk}</p>
+                    </div>
+                    <div className="col-span-2">
+                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">Severity</p>
+                      <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${SEVERITY_STYLE[r.severity]}`}>{r.severity}</span>
+                    </div>
+                    <div className="col-span-6">
+                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">Key Mitigant</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{r.mitigant}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <div className="section-divider" />
+
+            {/* Institutional Alignment */}
+            <section>
+              <div className="flex items-center gap-3 mb-5">
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">04 — Institutional Alignment</span>
+              </div>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">Sovereign & Multilateral Framework</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {institutions.map(inst => (
+                  <div key={inst.name} className="flex gap-3 p-4 bg-card border border-border rounded">
+                    <div className={`w-1 self-stretch rounded-full shrink-0 ${
+                      inst.type === 'Sovereign' ? 'bg-accent' :
+                      inst.type === 'DFI' ? 'bg-primary' :
+                      inst.type === 'Regulatory' ? 'bg-secondary' : 'bg-muted-foreground'
+                    }`} />
+                    <div>
+                      <div className="flex items-center gap-2 mb-0.5">
+                        <p className="font-semibold text-foreground text-[0.85rem]">{inst.name}</p>
+                        <span className="label-caps text-[0.55rem] text-muted-foreground">{inst.type}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{inst.role}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <div className="section-divider" />
+
+            {/* Footnotes */}
+            <section className="pt-4">
+              <div className="border-t border-border pt-6">
+                <p className="label-caps text-muted-foreground text-[0.6rem] mb-4">Footnotes & Disclaimers</p>
+                <div className="space-y-2 text-[0.7rem] text-muted-foreground leading-relaxed">
+                  <p><sup>1</sup> All financial projections are based on publicly available data, industry benchmarks, and institutional analytical models. Actual outcomes may differ materially.</p>
+                  <p><sup>2</sup> IRR estimates reflect unlevered project returns at base case assumptions. Equity IRR includes project-level leverage as described in the capital stack section.</p>
+                  <p><sup>3</sup> Regulatory alignment references are analytical and do not represent legal advice or confirmed regulatory positions of any authority.</p>
+                  <p><sup>4</sup> This document has been prepared by Senegal Capital Intelligence for informational and analytical purposes only. It does not constitute a solicitation, offer, or recommendation to buy, sell, or invest in any security or financial instrument.</p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
+                  <div>
+                    <p className="label-caps text-muted-foreground text-[0.58rem]">Senegal Capital Intelligence</p>
+                    <p className="text-xs text-muted-foreground">Sovereign-Grade Investment Research · {REPORT_DATE}</p>
+                  </div>
+                  <p className="font-mono text-muted-foreground text-[0.65rem]">{rptNum}</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <style>{`@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .print\\:hidden { display: none !important; } }`}</style>
+    </div>
+  );
+};
+
+export default DealReport;

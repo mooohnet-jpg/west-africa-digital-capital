@@ -17,6 +17,8 @@ import Leadership from "./pages/Leadership";
 import Login from "./pages/Login";
 import DealFlow from "./pages/DealFlow";
 import PremiumReport from "./pages/PremiumReport";
+import AdminDashboard from "./pages/AdminDashboard";
+import DealReport from "./pages/DealReport";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -51,8 +53,10 @@ const App = () => (
                 <Route path="/partnerships" element={<Partnerships />} />
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/leadership" element={<Leadership />} />
-                <Route path="/deal-flow" element={<DealFlow />} />
+              <Route path="/deal-flow" element={<DealFlow />} />
                 <Route path="/report" element={<PremiumReport />} />
+                <Route path="/report/:dealId" element={<DealReport />} />
+                <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
