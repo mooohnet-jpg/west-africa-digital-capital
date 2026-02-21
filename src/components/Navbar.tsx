@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ChevronDown, Lock, Globe, LogOut, User, Shield } from 'lucide-react';
+import { Menu, X, ChevronDown, Lock, Globe, LogOut, User, Shield, Bell } from 'lucide-react';
 import { useLanguage, LANGUAGES } from '@/i18n/LanguageContext';
 import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 
 const Navbar = () => {
@@ -12,6 +13,7 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
+  const [pendingCount, setPendingCount] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -26,6 +28,35 @@ const Navbar = () => {
     setLangOpen(false);
     setUserOpen(false);
   }, [location]);
+
+  // Real-time pending verifications for admins
+  useEffect(() => {
+    if (!isAdmin || !user) { setPendingCount(0); return; }
+
+    // Initial fetch
+    const fetchPending = async () => {
+      const { count } = await supabase
+        .from('profiles')
+        .select('*', { count: 'exact', head: true })
+        .eq('verification_status', 'pending');
+      setPendingCount(count || 0);
+    };
+    fetchPending();
+
+    // Realtime subscription
+    const channel = supabase
+      .channel('admin-pending-verifications')
+      .on('postgres_changes', {
+        event: '*',
+        schema: 'public',
+        table: 'profiles',
+      }, () => {
+        fetchPending();
+      })
+      .subscribe();
+
+    return () => { supabase.removeChannel(channel); };
+  }, [isAdmin, user]);
 
   const navLinks = [
     { label: t.nav.home, href: '/' },
@@ -86,6 +117,18 @@ const Navbar = () => {
 
           {/* Right Controls */}
           <div className="hidden lg:flex items-center gap-3">
+            {/* Admin notification bell */}
+            {isAdmin && (
+              <Link to="/admin" className="relative p-2 text-sand-300 hover:text-accent transition-colors">
+                <Bell size={16} />
+                {pendingCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 flex items-center justify-center bg-destructive text-destructive-foreground text-[0.6rem] font-bold rounded-full px-1">
+                    {pendingCount}
+                  </span>
+                )}
+              </Link>
+            )}
+
             {/* Language Selector */}
             <div className="relative">
               <button
@@ -138,6 +181,12 @@ const Navbar = () => {
                         <p className="text-sand-300 text-xs truncate">{user.email}</p>
                       </div>
                       <Link
+                        to="/portal"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-sand-200 hover:bg-atlantic-700 hover:text-sand-50 transition-colors"
+                      >
+                        My Portal
+                      </Link>
+                      <Link
                         to="/deal-flow"
                         className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-sand-200 hover:bg-atlantic-700 hover:text-sand-50 transition-colors"
                       >
@@ -156,6 +205,11 @@ const Navbar = () => {
                         >
                           <Shield size={13} />
                           Admin Dashboard
+                          {pendingCount > 0 && (
+                            <span className="ml-auto min-w-[16px] h-4 flex items-center justify-center bg-destructive text-destructive-foreground text-[0.55rem] font-bold rounded-full px-1">
+                              {pendingCount}
+                            </span>
+                          )}
                         </Link>
                       )}
                       <div className="border-t border-sand-200/10">
@@ -232,13 +286,24 @@ const Navbar = () => {
             </div>
             {!loading && (
               user ? (
-                <button
-                  onClick={handleSignOut}
-                  className="mt-3 flex items-center justify-center gap-2 px-4 py-3 border border-red-500/30 text-red-400 text-sm font-medium rounded"
-                >
-                  <LogOut size={14} />
-                  Sign Out
-                </button>
+                <div className="space-y-2 mt-3">
+                  <Link to="/portal" className="flex items-center justify-center gap-2 px-4 py-3 border border-primary/30 text-sand-200 text-sm font-medium rounded">
+                    My Portal
+                  </Link>
+                  {isAdmin && (
+                    <Link to="/admin" className="flex items-center justify-center gap-2 px-4 py-3 border border-accent/30 text-accent text-sm font-medium rounded">
+                      <Shield size={14} />
+                      Admin {pendingCount > 0 && `(${pendingCount})`}
+                    </Link>
+                  )}
+                  <button
+                    onClick={handleSignOut}
+                    className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-red-500/30 text-red-400 text-sm font-medium rounded"
+                  >
+                    <LogOut size={14} />
+                    Sign Out
+                  </button>
+                </div>
               ) : (
                 <Link
                   to="/login"

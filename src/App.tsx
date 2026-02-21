@@ -22,6 +22,7 @@ import DealReport from "./pages/DealReport";
 import DealDetail from "./pages/DealDetail";
 import AccessRequest from "./pages/AccessRequest";
 import ResetPassword from "./pages/ResetPassword";
+import Portal from "./pages/Portal";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -56,11 +57,12 @@ const App = () => (
                 <Route path="/partnerships" element={<Partnerships />} />
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/leadership" element={<Leadership />} />
-              <Route path="/deal-flow" element={<DealFlow />} />
+                <Route path="/deal-flow" element={<DealFlow />} />
                 <Route path="/deals/:id" element={<DealDetail />} />
                 <Route path="/report" element={<PremiumReport />} />
                 <Route path="/report/:dealId" element={<DealReport />} />
                 <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/portal" element={<Portal />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/access-request" element={<AccessRequest />} />
                 <Route path="/reset-password" element={<ResetPassword />} />
