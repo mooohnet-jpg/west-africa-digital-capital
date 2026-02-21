@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus, FileText, Upload, Download, CheckCircle2, Clock, XCircle, Loader2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus, FileText, Upload, Download, CheckCircle2, Clock, XCircle, Loader2, MessageSquare, ChevronDown, ChevronUp } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -48,6 +48,18 @@ interface DealDocument {
   file_type: string;
   file_size: number | null;
   created_at: string;
+}
+
+interface DealInquiry {
+  id: string;
+  deal_id: string;
+  user_id: string;
+  full_name: string;
+  institution: string;
+  message: string;
+  commitment_range: string | null;
+  created_at: string;
+  deal_name?: string;
 }
 
 const STAGES: Stage[] = ['Origination', 'Structuring', 'Due Diligence', 'Term Sheet', 'Closing'];
@@ -176,8 +188,83 @@ const DealForm = ({ initial, onSave, onCancel, saving }: DealFormProps) => {
   );
 };
 
+// ──────────── Document Section for Deal Card ────────────
+const DealDocSection = ({ dealId, userId }: { dealId: string; userId: string }) => {
+  const [docs, setDocs] = useState<DealDocument[]>([]);
+  const [expanded, setExpanded] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const fetchDocs = async () => {
+    const { data } = await supabase.from('deal_documents').select('*').eq('deal_id', dealId).order('created_at', { ascending: true });
+    setDocs((data as DealDocument[]) || []);
+  };
+
+  useEffect(() => { if (expanded) fetchDocs(); }, [expanded]);
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    const ext = file.name.split('.').pop() || 'pdf';
+    const filePath = `${dealId}/${Date.now()}.${ext}`;
+    const { error: uploadErr } = await supabase.storage.from('deal-documents').upload(filePath, file);
+    if (!uploadErr) {
+      await supabase.from('deal_documents').insert({
+        deal_id: dealId, name: file.name.replace(/\.[^.]+$/, ''),
+        file_path: filePath, file_type: file.type || 'application/pdf',
+        file_size: file.size, uploaded_by: userId,
+      });
+      await fetchDocs();
+    }
+    setUploading(false);
+    if (fileRef.current) fileRef.current.value = '';
+  };
+
+  const handleDelete = async (doc: DealDocument) => {
+    await supabase.storage.from('deal-documents').remove([doc.file_path]);
+    await supabase.from('deal_documents').delete().eq('id', doc.id);
+    await fetchDocs();
+  };
+
+  const handleDownload = async (doc: DealDocument) => {
+    const { data } = await supabase.storage.from('deal-documents').createSignedUrl(doc.file_path, 60);
+    if (data?.signedUrl) window.open(data.signedUrl, '_blank');
+  };
+
+  return (
+    <div className="border-t border-border">
+      <button onClick={() => setExpanded(!expanded)} className="w-full flex items-center gap-2 px-5 py-3 text-xs text-muted-foreground hover:text-foreground transition-colors">
+        <FileText size={12} />
+        <span className="font-medium">Documents</span>
+        <span className="label-caps text-[0.55rem] ml-1">{docs.length > 0 ? `(${docs.length})` : ''}</span>
+        <span className="ml-auto">{expanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}</span>
+      </button>
+      {expanded && (
+        <div className="px-5 pb-4 space-y-2">
+          <input ref={fileRef} type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" className="hidden" onChange={handleUpload} />
+          {docs.map(doc => (
+            <div key={doc.id} className="flex items-center gap-2 p-2 bg-muted/50 rounded text-xs">
+              <FileText size={12} className="text-primary shrink-0" />
+              <span className="truncate flex-1 text-foreground">{doc.name}</span>
+              <span className="text-muted-foreground shrink-0">{doc.file_size ? `${(doc.file_size / 1024).toFixed(0)}KB` : ''}</span>
+              <button onClick={() => handleDownload(doc)} className="p-1 text-accent hover:text-accent-light"><Download size={11} /></button>
+              <button onClick={() => handleDelete(doc)} className="p-1 text-destructive/60 hover:text-destructive"><Trash2 size={11} /></button>
+            </div>
+          ))}
+          <button onClick={() => fileRef.current?.click()} disabled={uploading}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-dashed border-border text-muted-foreground hover:text-foreground hover:border-primary/40 rounded transition-colors disabled:opacity-50">
+            {uploading ? <Loader2 size={11} className="animate-spin" /> : <Upload size={11} />}
+            {uploading ? 'Uploading…' : 'Upload Document'}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
 // ──────────── Main Dashboard ────────────
-type Tab = 'deals' | 'users';
+type Tab = 'deals' | 'users' | 'inquiries';
 
 const AdminDashboard = () => {
   const { user, loading: authLoading, isAdmin } = useAuth();
@@ -200,12 +287,9 @@ const AdminDashboard = () => {
   const [roleUpdating, setRoleUpdating] = useState<string | null>(null);
   const [verifyUpdating, setVerifyUpdating] = useState<string | null>(null);
 
-  // Documents state
-  const [dealDocs, setDealDocs] = useState<Record<string, DealDocument[]>>({});
-  const [docsExpanded, setDocsExpanded] = useState<string | null>(null);
-  const [uploading, setUploading] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [pendingUploadDealId, setPendingUploadDealId] = useState<string | null>(null);
+  // Inquiries state
+  const [inquiries, setInquiries] = useState<DealInquiry[]>([]);
+  const [inquiriesLoading, setInquiriesLoading] = useState(false);
 
   // Redirect if not admin
   useEffect(() => {
@@ -235,52 +319,21 @@ const AdminDashboard = () => {
 
   useEffect(() => { if (user && tab === 'users') fetchUsers(); }, [user, tab]);
 
-  const fetchDocs = async (dealId: string) => {
-    const { data } = await supabase.from('deal_documents').select('*').eq('deal_id', dealId).order('created_at', { ascending: true });
-    setDealDocs(prev => ({ ...prev, [dealId]: (data as DealDocument[]) || [] }));
-  };
-
-  const handleToggleDocs = async (dealId: string) => {
-    const next = docsExpanded === dealId ? null : dealId;
-    setDocsExpanded(next);
-    if (next && !dealDocs[next]) await fetchDocs(next);
-  };
-
-  const handleUploadClick = (dealId: string) => {
-    setPendingUploadDealId(dealId);
-    fileInputRef.current?.click();
-  };
-
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !pendingUploadDealId || !user) return;
-    setUploading(pendingUploadDealId);
-    const ext = file.name.split('.').pop() || 'pdf';
-    const filePath = `${pendingUploadDealId}/${Date.now()}.${ext}`;
-    const { error: uploadErr } = await supabase.storage.from('deal-documents').upload(filePath, file);
-    if (!uploadErr) {
-      await supabase.from('deal_documents').insert({
-        deal_id: pendingUploadDealId,
-        name: file.name.replace(/\.[^.]+$/, ''),
-        file_path: filePath,
-        file_type: file.type || 'application/pdf',
-        file_size: file.size,
-        uploaded_by: user.id,
-      });
-      await fetchDocs(pendingUploadDealId);
-    } else {
-      setError(uploadErr.message);
+  const fetchInquiries = async () => {
+    setInquiriesLoading(true);
+    const { data } = await supabase.from('deal_inquiries').select('*').order('created_at', { ascending: false });
+    const inqs = (data || []) as DealInquiry[];
+    if (inqs.length > 0) {
+      const dealIds = [...new Set(inqs.map(i => i.deal_id))];
+      const { data: dealData } = await supabase.from('deals').select('id, name').in('id', dealIds);
+      const dealMap = new Map((dealData || []).map(d => [d.id, d.name]));
+      inqs.forEach(i => { i.deal_name = dealMap.get(i.deal_id) || 'Unknown'; });
     }
-    setUploading(null);
-    setPendingUploadDealId(null);
-    if (fileInputRef.current) fileInputRef.current.value = '';
+    setInquiries(inqs);
+    setInquiriesLoading(false);
   };
 
-  const handleDeleteDoc = async (doc: DealDocument) => {
-    await supabase.storage.from('deal-documents').remove([doc.file_path]);
-    await supabase.from('deal_documents').delete().eq('id', doc.id);
-    await fetchDocs(doc.deal_id);
-  };
+  useEffect(() => { if (user && tab === 'inquiries') fetchInquiries(); }, [user, tab]);
 
   // Deal CRUD
   const handleCreate = async (formData: Omit<Deal, 'id'>) => {
@@ -332,6 +385,12 @@ const AdminDashboard = () => {
     </div>
   );
 
+  const tabs: { key: Tab; label: string; icon: React.ElementType; count?: number }[] = [
+    { key: 'deals', label: 'Deals', icon: Shield, count: deals.length },
+    { key: 'users', label: 'User Roles', icon: Users },
+    { key: 'inquiries', label: 'Inquiries', icon: MessageSquare, count: inquiries.length || undefined },
+  ];
+
   return (
     <div className="min-h-screen pt-16 bg-muted/40">
       {/* Header */}
@@ -349,7 +408,7 @@ const AdminDashboard = () => {
                 <Shield size={18} className="text-accent" />
                 <h1 className="font-serif text-sand-50 text-2xl font-bold">Super Admin Dashboard</h1>
               </div>
-              <p className="text-sand-400 text-sm mt-1">Manage deals and user permissions</p>
+              <p className="text-sand-400 text-sm mt-1">Manage deals, users, and inquiries</p>
             </div>
             {tab === 'deals' && (
               <button
@@ -364,18 +423,18 @@ const AdminDashboard = () => {
 
           {/* Tabs */}
           <div className="flex gap-1 mt-6">
-            {(['deals', 'users'] as Tab[]).map(t => (
+            {tabs.map(t => (
               <button
-                key={t}
-                onClick={() => setTab(t)}
+                key={t.key}
+                onClick={() => setTab(t.key)}
                 className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-t transition-colors ${
-                  tab === t
+                  tab === t.key
                     ? 'bg-background text-foreground'
                     : 'text-sand-400 hover:text-sand-200'
                 }`}
               >
-                {t === 'deals' ? <Shield size={13} /> : <Users size={13} />}
-                {t === 'deals' ? `Deals (${deals.length})` : 'User Roles'}
+                <t.icon size={13} />
+                {t.label}{t.count !== undefined ? ` (${t.count})` : ''}
               </button>
             ))}
           </div>
@@ -418,44 +477,48 @@ const AdminDashboard = () => {
                           <DealForm initial={deal} onSave={(data) => handleUpdate(deal.id, data)} onCancel={() => setEditing(null)} saving={saving} />
                         </div>
                       ) : (
-                        <div className="p-5">
-                          <div className="flex items-start justify-between gap-4">
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 flex-wrap mb-2">
-                                <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${STAGE_COLORS[deal.stage]}`}>{deal.stage}</span>
-                                <span className="label-caps text-[0.6rem] text-muted-foreground border border-border px-2 py-0.5 rounded">{deal.status}</span>
-                                {deal.locked && <span className="label-caps text-[0.58rem] text-accent border border-accent/30 px-2 py-0.5 rounded">Locked</span>}
-                                <span className="label-caps text-[0.58rem] text-muted-foreground">#{deal.sort_order}</span>
-                              </div>
-                              <h3 className="font-serif text-foreground font-semibold leading-snug mb-1">{deal.name}</h3>
-                              <p className="text-xs text-muted-foreground mb-2">{deal.sector} · {deal.country} · {deal.capital_requirement} · {deal.target_return}</p>
-                              <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{deal.summary}</p>
-                              <div className="flex flex-wrap gap-1 mt-2">
-                                {deal.tags.map(t => (
-                                  <span key={t} className="label-caps text-[0.55rem] border border-border text-muted-foreground px-1.5 py-0.5 rounded">{t}</span>
-                                ))}
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2 shrink-0">
-                              <Link to={`/report/${deal.id}`} className="p-2 text-muted-foreground hover:text-primary transition-colors rounded hover:bg-muted" title="View report">
-                                <ArrowLeft size={15} className="rotate-180" />
-                              </Link>
-                              <button onClick={() => setEditing(deal.id)} className="p-2 text-muted-foreground hover:text-primary transition-colors rounded hover:bg-muted">
-                                <Pencil size={15} />
-                              </button>
-                              {deleteConfirm === deal.id ? (
-                                <div className="flex items-center gap-1">
-                                  <button onClick={() => handleDelete(deal.id)} className="p-2 text-destructive hover:bg-destructive/10 rounded transition-colors"><Check size={15} /></button>
-                                  <button onClick={() => setDeleteConfirm(null)} className="p-2 text-muted-foreground hover:bg-muted rounded transition-colors"><X size={15} /></button>
+                        <>
+                          <div className="p-5">
+                            <div className="flex items-start justify-between gap-4">
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center gap-2 flex-wrap mb-2">
+                                  <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${STAGE_COLORS[deal.stage]}`}>{deal.stage}</span>
+                                  <span className="label-caps text-[0.6rem] text-muted-foreground border border-border px-2 py-0.5 rounded">{deal.status}</span>
+                                  {deal.locked && <span className="label-caps text-[0.58rem] text-accent border border-accent/30 px-2 py-0.5 rounded">Locked</span>}
+                                  <span className="label-caps text-[0.58rem] text-muted-foreground">#{deal.sort_order}</span>
                                 </div>
-                              ) : (
-                                <button onClick={() => setDeleteConfirm(deal.id)} className="p-2 text-muted-foreground hover:text-destructive transition-colors rounded hover:bg-muted">
-                                  <Trash2 size={15} />
+                                <h3 className="font-serif text-foreground font-semibold leading-snug mb-1">{deal.name}</h3>
+                                <p className="text-xs text-muted-foreground mb-2">{deal.sector} · {deal.country} · {deal.capital_requirement} · {deal.target_return}</p>
+                                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{deal.summary}</p>
+                                <div className="flex flex-wrap gap-1 mt-2">
+                                  {deal.tags.map(t => (
+                                    <span key={t} className="label-caps text-[0.55rem] border border-border text-muted-foreground px-1.5 py-0.5 rounded">{t}</span>
+                                  ))}
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <Link to={`/report/${deal.id}`} className="p-2 text-muted-foreground hover:text-primary transition-colors rounded hover:bg-muted" title="View report">
+                                  <ArrowLeft size={15} className="rotate-180" />
+                                </Link>
+                                <button onClick={() => setEditing(deal.id)} className="p-2 text-muted-foreground hover:text-primary transition-colors rounded hover:bg-muted">
+                                  <Pencil size={15} />
                                 </button>
-                              )}
+                                {deleteConfirm === deal.id ? (
+                                  <div className="flex items-center gap-1">
+                                    <button onClick={() => handleDelete(deal.id)} className="p-2 text-destructive hover:bg-destructive/10 rounded transition-colors"><Check size={15} /></button>
+                                    <button onClick={() => setDeleteConfirm(null)} className="p-2 text-muted-foreground hover:bg-muted rounded transition-colors"><X size={15} /></button>
+                                  </div>
+                                ) : (
+                                  <button onClick={() => setDeleteConfirm(deal.id)} className="p-2 text-muted-foreground hover:text-destructive transition-colors rounded hover:bg-muted">
+                                    <Trash2 size={15} />
+                                  </button>
+                                )}
+                              </div>
                             </div>
                           </div>
-                        </div>
+                          {/* Inline Document Section */}
+                          <DealDocSection dealId={deal.id} userId={user!.id} />
+                        </>
                       )}
                     </div>
                   </ScrollReveal>
@@ -474,9 +537,6 @@ const AdminDashboard = () => {
         {/* ── Users Tab ── */}
         {tab === 'users' && (
           <div>
-            {/* Hidden file input for doc uploads */}
-            <input ref={fileInputRef} type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" className="hidden" onChange={handleFileChange} />
-
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="font-serif text-foreground text-lg font-semibold">Platform Users</h2>
@@ -519,7 +579,6 @@ const AdminDashboard = () => {
                                 <p className="text-sm font-medium text-foreground truncate">{profile.full_name || 'Unknown User'}</p>
                                 {isThisAdmin && <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-accent/15 text-accent rounded border border-accent/20">Admin</span>}
                                 {isSelf && <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-primary/10 text-primary rounded">You</span>}
-                                {/* Verification badge */}
                                 {vs === 'verified_institutional' && (
                                   <span className="label-caps text-[0.55rem] px-1.5 py-0.5 bg-secondary/10 text-secondary rounded border border-secondary/20 flex items-center gap-1">
                                     <CheckCircle2 size={9} /> Verified
@@ -541,7 +600,6 @@ const AdminDashboard = () => {
                           </div>
 
                           <div className="flex items-center gap-2 flex-wrap shrink-0">
-                            {/* Verification controls */}
                             {!isSelf && (
                               <>
                                 {vs !== 'verified_institutional' && (
@@ -563,7 +621,6 @@ const AdminDashboard = () => {
                                   </button>
                                 )}
                                 <div className="w-px h-5 bg-border" />
-                                {/* Role toggle */}
                                 <button onClick={() => toggleAdmin(profile.user_id)} disabled={isRoleUpdating}
                                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded border transition-colors disabled:opacity-50 ${isThisAdmin ? 'border-destructive/30 text-destructive hover:bg-destructive/10' : 'border-accent/40 text-accent hover:bg-accent/10'}`}>
                                   {isRoleUpdating ? <Loader2 size={10} className="animate-spin" /> : isThisAdmin ? <><UserMinus size={10} /> Revoke Admin</> : <><Crown size={10} /> Make Admin</>}
@@ -577,6 +634,63 @@ const AdminDashboard = () => {
                     </ScrollReveal>
                   );
                 })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── Inquiries Tab ── */}
+        {tab === 'inquiries' && (
+          <div>
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="font-serif text-foreground text-lg font-semibold">Deal Inquiries</h2>
+                <p className="text-muted-foreground text-sm mt-0.5">All interest expressions from platform users</p>
+              </div>
+              <button onClick={fetchInquiries} className="text-xs text-accent hover:text-accent-light transition-colors">Refresh</button>
+            </div>
+
+            {inquiriesLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+              </div>
+            ) : inquiries.length === 0 ? (
+              <div className="text-center py-16 text-muted-foreground">
+                <MessageSquare size={32} className="mx-auto mb-3 opacity-30" />
+                <p className="font-serif text-xl">No deal inquiries yet</p>
+              </div>
+            ) : (
+              <div className="bg-card border border-border rounded shadow-card overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b border-border bg-muted/50">
+                        <th className="text-left px-4 py-3 label-caps text-[0.6rem] text-muted-foreground">Deal</th>
+                        <th className="text-left px-4 py-3 label-caps text-[0.6rem] text-muted-foreground">Name</th>
+                        <th className="text-left px-4 py-3 label-caps text-[0.6rem] text-muted-foreground">Institution</th>
+                        <th className="text-left px-4 py-3 label-caps text-[0.6rem] text-muted-foreground">Commitment</th>
+                        <th className="text-left px-4 py-3 label-caps text-[0.6rem] text-muted-foreground">Message</th>
+                        <th className="text-left px-4 py-3 label-caps text-[0.6rem] text-muted-foreground">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {inquiries.map(inq => (
+                        <tr key={inq.id} className="hover:bg-muted/30 transition-colors">
+                          <td className="px-4 py-3 font-medium text-foreground whitespace-nowrap">{inq.deal_name}</td>
+                          <td className="px-4 py-3 text-foreground">{inq.full_name}</td>
+                          <td className="px-4 py-3 text-muted-foreground">{inq.institution}</td>
+                          <td className="px-4 py-3">
+                            {inq.commitment_range ? (
+                              <span className="label-caps text-[0.55rem] text-accent border border-accent/20 px-2 py-0.5 rounded">{inq.commitment_range}</span>
+                            ) : <span className="text-muted-foreground">—</span>}
+                          </td>
+                          <td className="px-4 py-3 text-muted-foreground max-w-[250px] truncate">{inq.message}</td>
+                          <td className="px-4 py-3 text-muted-foreground whitespace-nowrap text-xs">{new Date(inq.created_at).toLocaleDateString()}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             )}
           </div>
