@@ -1,5 +1,6 @@
 import { Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '@/i18n/LanguageContext';
 import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -13,6 +14,9 @@ const stablecoinSections = [
 ];
 
 const Insights = () => {
+  const { t } = useLanguage();
+  const ip = t.insightsPage;
+
   return (
     <div className="min-h-screen pt-16">
       {/* Header */}
@@ -21,13 +25,11 @@ const Insights = () => {
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">Analytical Intelligence</span>
+              <span className="label-caps text-accent text-[0.65rem]">{ip.headerLabel}</span>
             </div>
             <div className="max-w-2xl">
-              <h1 className="display-lg text-sand-50 mb-5">Stablecoin & Cross-Border Settlement Framework</h1>
-              <p className="text-sand-300 body-editorial">
-                Analytical examination of digital settlement architectures for West African trade, remittances, and institutional finance — structured for compliance-conscious institutional engagement.
-              </p>
+              <h1 className="display-lg text-sand-50 mb-5">{ip.headerTitle}</h1>
+              <p className="text-sand-300 body-editorial">{ip.headerBody}</p>
             </div>
           </ScrollReveal>
         </div>
@@ -38,9 +40,9 @@ const Insights = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
-              { v: 'gold' as const, l: 'Annual Remittances', val: '$2.7B', d: 'Senegal remittance inflows — key stablecoin use case', delay: 0 },
-              { v: 'blue' as const, l: 'Settlement Friction Cost', val: '7–9%', d: 'Average transaction fee — traditional remittance corridors', delay: 80 },
-              { v: 'green' as const, l: 'ECOWAS Trade Potential', val: '3×', d: 'Estimated intra-regional trade growth potential with frictionless settlement', delay: 160 },
+              { v: 'gold' as const, l: ip.remittancesLabel, val: ip.remittancesValue, d: ip.remittancesDesc, delay: 0 },
+              { v: 'blue' as const, l: ip.frictionLabel, val: ip.frictionValue, d: ip.frictionDesc, delay: 80 },
+              { v: 'green' as const, l: ip.tradeLabel, val: ip.tradeValue, d: ip.tradeDesc, delay: 160 },
             ].map(s => (
               <ScrollReveal key={s.l} variant="fade-up" delay={s.delay}>
                 <DataCallout variant={s.v} label={s.l} value={s.val} description={s.d} />
@@ -72,12 +74,10 @@ const Insights = () => {
                 </div>
                 <ScrollReveal variant="fade-up" delay={200}>
                   <div className="bg-atlantic-900 rounded p-6 sticky top-24">
-                    <p className="label-caps text-accent text-[0.6rem] mb-4">Institutional Note</p>
-                    <p className="text-sand-300 text-xs leading-relaxed mb-4">
-                      This analysis is conceptual and analytical in nature. It does not constitute investment advice, regulatory guidance, or endorsement of specific digital asset instruments.
-                    </p>
+                    <p className="label-caps text-accent text-[0.6rem] mb-4">{ip.institutionalNote}</p>
+                    <p className="text-sand-300 text-xs leading-relaxed mb-4">{ip.institutionalNoteBody}</p>
                     <div className="h-px bg-sand-200/10 mb-4" />
-                    <p className="label-caps text-sand-500 text-[0.6rem] mb-2">Alignment Framework</p>
+                    <p className="label-caps text-sand-500 text-[0.6rem] mb-2">{ip.alignmentFramework}</p>
                     <div className="space-y-1.5">
                       {['BCEAO Digital Currency Research', 'ECOWAS Payment Interoperability', 'GIABA AML Standards', 'UEMOA Financial Inclusion'].map(item => (
                         <div key={item} className="flex items-center gap-2">
@@ -99,16 +99,11 @@ const Insights = () => {
         <div className="container mx-auto px-4 text-center">
           <ScrollReveal variant="scale">
             <Lock className="text-accent mx-auto mb-5" size={28} />
-            <h2 className="font-serif text-sand-50 text-2xl font-bold mb-3">Full Framework Papers</h2>
-            <p className="text-sand-400 text-sm max-w-md mx-auto mb-7">
-              Complete analytical papers on digital settlement architecture, including regulatory mapping and institutional structuring models, are available in the premium research portal.
-            </p>
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors"
-            >
+            <h2 className="font-serif text-sand-50 text-2xl font-bold mb-3">{ip.premiumTitle}</h2>
+            <p className="text-sand-400 text-sm max-w-md mx-auto mb-7">{ip.premiumBody}</p>
+            <Link to="/login" className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors">
               <Lock size={14} />
-              Access Framework Papers
+              {ip.premiumBtn}
             </Link>
           </ScrollReveal>
         </div>

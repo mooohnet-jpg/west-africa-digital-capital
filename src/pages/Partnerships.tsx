@@ -1,8 +1,8 @@
 import { Building2, Coins, Globe2, Handshake, LineChart, Scale } from 'lucide-react';
+import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 
-/* ── Institutional Partners ─────────────────────── */
 const ministries = [
   {
     icon: Building2,
@@ -54,35 +54,13 @@ const ministries = [
   },
 ];
 
-/* ── Investment Structures ──────────────────────── */
 const structures = [
-  {
-    type: 'PPP',
-    full: 'Public-Private Partnership',
-    description: 'Government concession model used for ports, roads, energy infrastructure, and digital parks. APIX manages the procurement framework aligned to IFC performance standards.',
-    suitable: ['Energy grid expansion', 'Port logistics', 'Digital park concessions'],
-  },
-  {
-    type: 'JV',
-    full: 'Joint Venture',
-    description: 'Direct equity co-investment with Senegalese public or private partners. Common in industrial manufacturing, agri-processing, and hotel development in tourism zones.',
-    suitable: ['Manufacturing', 'Agricultural processing', 'Hospitality'],
-  },
-  {
-    type: 'Sukuk',
-    full: 'Islamic Finance Instruments',
-    description: 'Sharia-compliant sovereign and corporate bonds increasingly used for infrastructure financing. Senegal issued its first Sukuk in 2014 — a model now replicated regionally.',
-    suitable: ['Sovereign infrastructure bonds', 'Real estate development', 'Trade finance'],
-  },
-  {
-    type: 'BF',
-    full: 'Blended Finance',
-    description: 'Concessional capital from DFIs (IFC, AfDB, USAID) de-risks private investment through first-loss tranches and guarantees. Standard structure for climate infrastructure.',
-    suitable: ['Renewable energy', 'Eco-tourism', 'Agri-finance'],
-  },
+  { type: 'PPP', full: 'Public-Private Partnership', description: 'Government concession model used for ports, roads, energy infrastructure, and digital parks. APIX manages the procurement framework aligned to IFC performance standards.', suitable: ['Energy grid expansion', 'Port logistics', 'Digital park concessions'] },
+  { type: 'JV', full: 'Joint Venture', description: 'Direct equity co-investment with Senegalese public or private partners. Common in industrial manufacturing, agri-processing, and hotel development in tourism zones.', suitable: ['Manufacturing', 'Agricultural processing', 'Hospitality'] },
+  { type: 'Sukuk', full: 'Islamic Finance Instruments', description: 'Sharia-compliant sovereign and corporate bonds increasingly used for infrastructure financing. Senegal issued its first Sukuk in 2014 — a model now replicated regionally.', suitable: ['Sovereign infrastructure bonds', 'Real estate development', 'Trade finance'] },
+  { type: 'BF', full: 'Blended Finance', description: 'Concessional capital from DFIs (IFC, AfDB, USAID) de-risks private investment through first-loss tranches and guarantees. Standard structure for climate infrastructure.', suitable: ['Renewable energy', 'Eco-tourism', 'Agri-finance'] },
 ];
 
-/* ── Legacy partner data ────────────────────────── */
 const legacyInstitutions = [
   {
     category: 'Regional & Continental Bodies',
@@ -95,27 +73,15 @@ const legacyInstitutions = [
 ];
 
 const colorMap = {
-  primary: {
-    bar: 'bg-gradient-primary',
-    icon: 'bg-primary/10 text-primary',
-    role: 'text-primary',
-    dot: 'bg-primary',
-  },
-  secondary: {
-    bar: 'bg-gradient-to-r from-secondary to-secondary-light',
-    icon: 'bg-secondary/10 text-secondary',
-    role: 'text-secondary',
-    dot: 'bg-secondary',
-  },
-  accent: {
-    bar: 'bg-gradient-gold',
-    icon: 'bg-accent/10 text-accent',
-    role: 'text-accent',
-    dot: 'bg-accent',
-  },
+  primary: { bar: 'bg-gradient-primary', icon: 'bg-primary/10 text-primary', role: 'text-primary', dot: 'bg-primary' },
+  secondary: { bar: 'bg-gradient-to-r from-secondary to-secondary-light', icon: 'bg-secondary/10 text-secondary', role: 'text-secondary', dot: 'bg-secondary' },
+  accent: { bar: 'bg-gradient-gold', icon: 'bg-accent/10 text-accent', role: 'text-accent', dot: 'bg-accent' },
 };
 
 const Partnerships = () => {
+  const { t } = useLanguage();
+  const pp = t.partnershipsPage;
+
   return (
     <div className="min-h-screen pt-16">
       {/* Header */}
@@ -124,29 +90,26 @@ const Partnerships = () => {
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">Institutional Ecosystem</span>
+              <span className="label-caps text-accent text-[0.65rem]">{pp.headerLabel}</span>
             </div>
             <div className="max-w-2xl">
-              <h1 className="display-lg text-sand-50 mb-5">Institutional Architecture Supporting Investment</h1>
-              <p className="text-sand-300 body-editorial">
-                Senegal's investability is underpinned by a sophisticated institutional ecosystem spanning government ministries, multilateral development banks, and regional financial authorities.
-              </p>
+              <h1 className="display-lg text-sand-50 mb-5">{pp.headerTitle}</h1>
+              <p className="text-sand-300 body-editorial">{pp.headerBody}</p>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* ── Key Institutional Partners (New) ─────────── */}
+      {/* Key Institutional Partners */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-4">
               <div className="h-px w-8 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">Ministries & Institutions</span>
+              <span className="label-caps text-accent text-[0.65rem]">{pp.ministriesLabel}</span>
             </div>
-            <h2 className="display-md text-foreground mb-14">Key Institutional Partners</h2>
+            <h2 className="display-md text-foreground mb-14">{pp.ministriesTitle}</h2>
           </ScrollReveal>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {ministries.map((inst, i) => {
               const c = colorMap[inst.color];
@@ -162,7 +125,7 @@ const Partnerships = () => {
                       <p className={`text-xs font-semibold uppercase tracking-wider mb-4 ${c.role}`}>{inst.role}</p>
                       <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">{inst.description}</p>
                       <div className="border-t border-border pt-4">
-                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">Core Mandates</p>
+                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{pp.coreMandates}</p>
                         <ul className="space-y-1">
                           {inst.mandate.map(m => (
                             <li key={m} className="text-xs text-foreground/70 flex items-center gap-2">
@@ -181,20 +144,17 @@ const Partnerships = () => {
         </div>
       </section>
 
-      {/* ── Investment Structures (New) ──────────────── */}
+      {/* Investment Structures */}
       <section className="py-20 bg-gradient-section">
         <div className="container mx-auto px-4">
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-4">
               <div className="h-px w-8 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">Deal Structuring</span>
+              <span className="label-caps text-accent text-[0.65rem]">{pp.dealStructuringLabel}</span>
             </div>
-            <h2 className="display-md text-foreground mb-4 max-w-lg">Investment Structures Available in Senegal</h2>
-            <p className="text-sm text-muted-foreground max-w-xl mb-14">
-              From PPP concessions to Sukuk issuance and blended finance, Senegal offers one of West Africa's most sophisticated investment structuring menus.
-            </p>
+            <h2 className="display-md text-foreground mb-4 max-w-lg">{pp.dealStructuringTitle}</h2>
+            <p className="text-sm text-muted-foreground max-w-xl mb-14">{pp.dealStructuringBody}</p>
           </ScrollReveal>
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {structures.map((s, i) => (
               <ScrollReveal key={s.type} variant="fade-up" delay={i * 100}>
@@ -209,12 +169,10 @@ const Partnerships = () => {
                       <h3 className="font-serif font-semibold text-lg text-foreground mb-1">{s.full}</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed mb-4">{s.description}</p>
                       <div>
-                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">Suitable for</p>
+                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{pp.suitableFor}</p>
                         <div className="flex flex-wrap gap-2">
                           {s.suitable.map(tag => (
-                            <span key={tag} className="text-xs bg-primary/10 text-primary px-2.5 py-1 rounded">
-                              {tag}
-                            </span>
+                            <span key={tag} className="text-xs bg-primary/10 text-primary px-2.5 py-1 rounded">{tag}</span>
                           ))}
                         </div>
                       </div>
@@ -227,15 +185,15 @@ const Partnerships = () => {
         </div>
       </section>
 
-      {/* ── Regional & Continental Bodies (Legacy) ──── */}
-      {legacyInstitutions.map((group, groupIndex) => (
+      {/* Regional & Continental Bodies */}
+      {legacyInstitutions.map((group) => (
         <section key={group.category} className="py-16 bg-background">
           <div className="container mx-auto px-4">
             <div className="section-divider mb-16" />
             <ScrollReveal variant="fade-up">
               <div className="flex items-center gap-3 mb-10">
                 <div className="h-px w-8 bg-accent" />
-                <span className="label-caps text-accent text-[0.65rem]">{group.category}</span>
+                <span className="label-caps text-accent text-[0.65rem]">{pp.regionalLabel}</span>
               </div>
             </ScrollReveal>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -251,7 +209,7 @@ const Partnerships = () => {
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-5">{partner.role}</p>
                     <div className="data-callout">
-                      <p className="label-caps text-muted-foreground text-[0.6rem] mb-1">Platform Alignment</p>
+                      <p className="label-caps text-muted-foreground text-[0.6rem] mb-1">{pp.platformAlignment}</p>
                       <p className="text-xs text-foreground">{partner.alignment}</p>
                     </div>
                   </article>
@@ -267,10 +225,10 @@ const Partnerships = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { val: '15+', label: 'Institutional Partners Mapped' },
-              { val: '5', label: 'Multilateral DFIs Active in Senegal' },
-              { val: 'UEMOA', label: 'Monetary Union Framework' },
-              { val: 'AfCFTA', label: 'Continental Free Trade Context' },
+              { val: pp.stat1, label: pp.stat1Label },
+              { val: pp.stat2, label: pp.stat2Label },
+              { val: pp.stat3, label: pp.stat3Label },
+              { val: pp.stat4, label: pp.stat4Label },
             ].map((s, i) => (
               <ScrollReveal key={s.label} variant="fade-up" delay={i * 80}>
                 <div className="text-center">
