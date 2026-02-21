@@ -1,5 +1,6 @@
 import { Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '@/i18n/LanguageContext';
 import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -57,6 +58,9 @@ const subsections = [
 ];
 
 const RWADigital = () => {
+  const { t } = useLanguage();
+  const rp = t.rwaPage;
+
   return (
     <div className="min-h-screen pt-16">
       {/* Header */}
@@ -69,13 +73,11 @@ const RWADigital = () => {
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">Digital Capital Formation</span>
+              <span className="label-caps text-accent text-[0.65rem]">{rp.headerLabel}</span>
             </div>
             <div className="max-w-2xl">
-              <h1 className="display-lg text-sand-50 mb-5">Real World Assets & Digital Capital Formation</h1>
-              <p className="text-sand-300 body-editorial">
-                Analytical frameworks for the tokenization of West African infrastructure, commodities, real estate, and agricultural value chains — structured for institutional engagement.
-              </p>
+              <h1 className="display-lg text-sand-50 mb-5">{rp.headerTitle}</h1>
+              <p className="text-sand-300 body-editorial">{rp.headerBody}</p>
             </div>
           </ScrollReveal>
         </div>
@@ -86,9 +88,9 @@ const RWADigital = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { v: 'gold' as const, l: 'Asset Class', val: 'RWA', d: 'Real World Asset tokenization frameworks applicable to West African market context', delay: 0 },
-              { v: 'blue' as const, l: 'Regulatory Status', val: 'Conceptual', d: 'All regulatory references are analytical and do not constitute legal guidance', delay: 80 },
-              { v: 'green' as const, l: 'Institutional Scope', val: 'BCEAO–BOAD', d: 'Primary institutional alignment across UEMOA and ECOWAS regulatory architecture', delay: 160 },
+              { v: 'gold' as const, l: rp.assetClassLabel, val: rp.assetClassValue, d: rp.assetClassDesc, delay: 0 },
+              { v: 'blue' as const, l: rp.regStatusLabel, val: rp.regStatusValue, d: rp.regStatusDesc, delay: 80 },
+              { v: 'green' as const, l: rp.instScopeLabel, val: rp.instScopeValue, d: rp.instScopeDesc, delay: 160 },
             ].map(s => (
               <ScrollReveal key={s.l} variant="fade-up" delay={s.delay}>
                 <DataCallout variant={s.v} label={s.l} value={s.val} description={s.d} />
@@ -103,7 +105,6 @@ const RWADigital = () => {
         <section key={sub.id} className={`py-16 ${index % 2 === 0 ? 'bg-background' : 'bg-gradient-section'}`}>
           <div className="container mx-auto px-4">
             {index > 0 && <div className="section-divider mb-16" />}
-
             {sub.locked ? (
               <ScrollReveal variant="fade-up">
                 <AuthGate>
@@ -123,30 +124,29 @@ const RWADigital = () => {
                     <ScrollReveal variant="slide-left">
                       <h2 className="display-sm text-foreground">{sub.title}</h2>
                       <div className="mt-4">
-                        <p className="label-caps text-primary text-[0.6rem] mb-2 border-l-2 border-primary pl-3">Strategic Opportunity</p>
+                        <p className="label-caps text-primary text-[0.6rem] mb-2 border-l-2 border-primary pl-3">{rp.strategicOpp}</p>
                         <p className="text-sm text-muted-foreground leading-relaxed">{sub.opportunity}</p>
                       </div>
                       <div className="data-callout mt-4">
-                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">Capital Market Impact</p>
+                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{rp.capitalMarketImpact}</p>
                         <p className="text-sm text-foreground leading-relaxed">{sub.capitalImpact}</p>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                         <div className="data-callout data-callout-primary">
-                          <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">Regulatory Considerations</p>
+                          <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{rp.regConsiderations}</p>
                           <p className="text-xs text-foreground leading-relaxed">{sub.regulatory}</p>
                         </div>
                         <div className="data-callout data-callout-green">
-                          <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">Institutional Alignment</p>
+                          <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{rp.instAlignment}</p>
                           <p className="text-xs text-foreground leading-relaxed">{sub.institutional}</p>
                         </div>
                       </div>
                       <div className="bg-atlantic-900 rounded p-5 mt-4">
-                        <p className="label-caps text-accent text-[0.6rem] mb-2">🌏 Asian Partnership Angle</p>
+                        <p className="label-caps text-accent text-[0.6rem] mb-2">{rp.asianPartnerAngle}</p>
                         <p className="text-sm text-sand-300 leading-relaxed">{sub.asian}</p>
                       </div>
                     </ScrollReveal>
                   </div>
-
                   <div className="space-y-4">
                     {sub.stats.map((stat, i) => (
                       <ScrollReveal key={stat.label} variant="fade-up" delay={i * 100 + 150}>
@@ -155,9 +155,9 @@ const RWADigital = () => {
                     ))}
                     <ScrollReveal variant="fade-up" delay={350}>
                       <div className="bg-card border border-border rounded p-5 shadow-card">
-                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-3">Framework Status</p>
+                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-3">{rp.frameworkStatus}</p>
                         <div className="space-y-2">
-                          {['Structural Analysis', 'Regulatory Mapping', 'Institutional Outreach', 'Deal Structuring'].map((step, i) => (
+                          {[rp.structuralAnalysis, rp.regulatoryMapping, rp.institutionalOutreach, rp.dealStructuring].map((step, i) => (
                             <div key={step} className="flex items-center gap-2">
                               <div className={`w-2 h-2 rounded-full ${i < 2 ? 'bg-secondary' : 'bg-muted-foreground/30'}`} />
                               <span className="text-xs text-muted-foreground">{step}</span>
@@ -181,21 +181,14 @@ const RWADigital = () => {
             <ScrollReveal variant="scale">
               <div className="flex items-center justify-center gap-3 mb-5">
                 <div className="h-px w-8 bg-accent" />
-                <span className="label-caps text-accent text-[0.65rem]">Digital Settlement</span>
+                <span className="label-caps text-accent text-[0.65rem]">{rp.stablecoinLabel}</span>
                 <div className="h-px w-8 bg-accent" />
               </div>
-              <h2 className="font-serif text-sand-50 text-2xl font-bold mb-4">
-                Stablecoin & Cross-Border Settlement Framework Analysis
-              </h2>
-              <p className="text-sand-400 text-sm leading-relaxed mb-7">
-                A dedicated analytical framework covering stablecoin remittance structures, intra-ECOWAS trade settlement rails, USD-backed vs commodity-backed settlement concepts, and BCEAO compliance alignment.
-              </p>
-              <Link
-                to="/insights"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors"
-              >
+              <h2 className="font-serif text-sand-50 text-2xl font-bold mb-4">{rp.stablecoinTitle}</h2>
+              <p className="text-sand-400 text-sm leading-relaxed mb-7">{rp.stablecoinBody}</p>
+              <Link to="/insights" className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors">
                 <Lock size={14} />
-                Read Settlement Framework Analysis
+                {rp.stablecoinBtn}
               </Link>
             </ScrollReveal>
           </div>

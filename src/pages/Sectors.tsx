@@ -1,5 +1,6 @@
 import { ArrowRight, Zap, Anchor, Building2, Wheat, BarChart3, Globe2, Lock, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '@/i18n/LanguageContext';
 import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -28,6 +29,9 @@ const sectors: SectorBlock[] = [
 ];
 
 const Sectors = () => {
+  const { t } = useLanguage();
+  const sp = t.sectorsPage;
+
   return (
     <div className="min-h-screen pt-16">
       {/* Header */}
@@ -37,13 +41,11 @@ const Sectors = () => {
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">Strategic Analysis</span>
+              <span className="label-caps text-accent text-[0.65rem]">{sp.headerLabel}</span>
             </div>
             <div className="max-w-2xl">
-              <h1 className="display-lg text-sand-50 mb-5">Priority Investment Sectors</h1>
-              <p className="text-sand-300 body-editorial">
-                Structured analysis of Senegal and ECOWAS's highest-conviction investment themes, with capital market context, institutional alignment, and risk frameworks.
-              </p>
+              <h1 className="display-lg text-sand-50 mb-5">{sp.headerTitle}</h1>
+              <p className="text-sand-300 body-editorial">{sp.headerBody}</p>
             </div>
           </ScrollReveal>
         </div>
@@ -55,7 +57,6 @@ const Sectors = () => {
           <section key={sector.id} className={`py-16 ${index % 2 === 1 ? 'bg-background' : ''}`}>
             <div className="container mx-auto px-4">
               {index > 0 && <div className="section-divider mb-16" />}
-
               {sector.locked ? (
                 <ScrollReveal variant="fade-up">
                   <AuthGate>
@@ -78,35 +79,31 @@ const Sectors = () => {
                       </div>
                       <h2 className="display-sm text-foreground mb-5">{sector.title}</h2>
                       <p className="body-editorial text-muted-foreground mb-8">{sector.body}</p>
-
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="data-callout">
-                          <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">Capital Market Opportunity</p>
+                          <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{sp.capitalMarketOpp}</p>
                           <p className="text-sm text-foreground leading-relaxed">{sector.opportunity}</p>
                         </div>
                         <div className="data-callout data-callout-primary">
-                          <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">Institutional Alignment</p>
+                          <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{sp.institutionalAlignment}</p>
                           <p className="text-sm text-foreground leading-relaxed">{sector.alignment}</p>
                         </div>
                       </div>
                       <div className="mt-4 data-callout data-callout-green">
-                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">Risk Considerations</p>
+                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{sp.riskConsiderations}</p>
                         <p className="text-sm text-muted-foreground leading-relaxed">{sector.risk}</p>
                       </div>
                     </ScrollReveal>
                   </div>
-
                   <div className="space-y-4">
                     <ScrollReveal variant="fade-up" delay={150}>
-                      <DataCallout variant="gold" label="Key Metric" value={sector.stat} description={sector.statLabel} />
+                      <DataCallout variant="gold" label={sp.keyMetric} value={sector.stat} description={sector.statLabel} />
                     </ScrollReveal>
                     <ScrollReveal variant="fade-up" delay={230}>
                       <div className="bg-card border border-border rounded p-5 shadow-card">
-                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-3">Asian Partnership Angle</p>
-                        <p className="text-sm text-foreground font-medium mb-2">China · Singapore · Hong Kong</p>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          Asian development finance institutions and sovereign-linked capital vehicles have demonstrated increasing interest in this sector as part of broader South–South investment frameworks.
-                        </p>
+                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-3">{sp.asianPartnerAngle}</p>
+                        <p className="text-sm text-foreground font-medium mb-2">{sp.asianPartnerCountries}</p>
+                        <p className="text-xs text-muted-foreground leading-relaxed">{sp.asianPartnerBody}</p>
                       </div>
                     </ScrollReveal>
                   </div>
@@ -124,16 +121,11 @@ const Sectors = () => {
             <div className="w-12 h-12 bg-accent/10 border border-accent/30 rounded-full flex items-center justify-center mx-auto mb-5">
               <Lock className="text-accent" size={18} />
             </div>
-            <h2 className="font-serif text-sand-50 text-2xl font-bold mb-3">Deal Flow Intelligence</h2>
-            <p className="text-sand-400 text-sm max-w-md mx-auto mb-7">
-              Active deal pipeline, term sheet structures, and co-investment opportunities are available exclusively to verified institutional partners.
-            </p>
-            <Link
-              to="/deal-flow"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors"
-            >
+            <h2 className="font-serif text-sand-50 text-2xl font-bold mb-3">{sp.dealFlowTitle}</h2>
+            <p className="text-sand-400 text-sm max-w-md mx-auto mb-7">{sp.dealFlowBody}</p>
+            <Link to="/deal-flow" className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors">
               <ArrowRight size={14} />
-              Access Deal Flow Portal
+              {sp.dealFlowBtn}
             </Link>
           </ScrollReveal>
         </div>
