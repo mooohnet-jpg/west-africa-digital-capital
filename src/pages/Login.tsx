@@ -141,7 +141,7 @@ const Login = () => {
           {mode !== 'forgot' && (
             <div className="flex bg-atlantic-800 border border-sand-200/10 rounded p-1 mb-8">
               <button onClick={() => resetState('signin')} className={`flex-1 py-2 text-sm font-medium rounded transition-colors ${mode === 'signin' ? 'bg-accent text-atlantic-900' : 'text-sand-400 hover:text-sand-200'}`}>Sign In</button>
-              <button onClick={() => resetState('signup')} className={`flex-1 py-2 text-sm font-medium rounded transition-colors ${mode === 'signup' ? 'bg-accent text-atlantic-900' : 'text-sand-400 hover:text-sand-200'}`}>Request Access</button>
+              <Link to="/access-request" className="flex-1 py-2 text-sm font-medium rounded transition-colors text-sand-400 hover:text-sand-200 text-center">Request Access</Link>
             </div>
           )}
 

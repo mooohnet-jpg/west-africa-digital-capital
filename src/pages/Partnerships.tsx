@@ -1,37 +1,119 @@
+import { Building2, Coins, Globe2, Handshake, LineChart, Scale } from 'lucide-react';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 
-const institutions = [
+/* ── Institutional Partners ─────────────────────── */
+const ministries = [
   {
-    category: 'Monetary & Financial Regulation',
-    partners: [
-      { name: 'BCEAO', fullName: 'Banque Centrale des États de l\'Afrique de l\'Ouest', role: 'Regional central bank governing monetary policy, banking regulation, and electronic money frameworks across the UEMOA zone. Primary regulatory interlocutor for digital finance and stablecoin framework development.', alignment: 'Digital currency research, financial inclusion mandate, payment system oversight' },
-      { name: 'BOAD', fullName: 'Banque Ouest-Africaine de Développement', role: 'Regional development bank providing long-term financing for public and private development projects across UEMOA member states. Key co-financing partner for infrastructure and agri-value chain projects.', alignment: 'Infrastructure co-financing, blended finance guarantees, agricultural development lending' },
-    ],
+    icon: Building2,
+    name: 'Ministry of Finance & Budget',
+    role: 'Fiscal Framework Authority',
+    description: 'Controls tax incentive frameworks within PSE, oversees PPP procurement processes, and signs off on blended finance structures with multilateral co-investors. Key interface for tax holidays in SEZs.',
+    mandate: ['PPP procurement', 'Tax incentive codes', 'Budget allocation for infrastructure'],
+    color: 'primary' as const,
   },
   {
-    category: 'National Ministries & Government Bodies',
-    partners: [
-      { name: 'APIX', fullName: 'Agence de Promotion des Investissements et des Grands Travaux', role: 'Senegal\'s primary investment promotion agency, responsible for facilitating foreign direct investment, processing investor approvals, and coordinating major public infrastructure development.', alignment: 'FDI facilitation, one-stop investment window, PPP coordination' },
-      { name: 'Ministère des Finances', fullName: 'Ministère des Finances et du Budget', role: 'Fiscal policy, sovereign debt management, bilateral investment treaty administration, and coordination of multilateral development finance relationships.', alignment: 'Eurobond issuance, bilateral investment treaties, tax framework for investment' },
-      { name: 'Ministère des Mines', fullName: 'Ministère des Mines et de la Géologie', role: 'Mineral resource licensing, mining code administration, and environmental compliance frameworks for extractive industry investment.', alignment: 'Mining code, critical mineral strategy, environmental impact assessment' },
-    ],
+    icon: Globe2,
+    name: 'APIX — Investment Promotion Agency',
+    role: 'First Point of Entry for FDI',
+    description: 'The principal government body handling investment facilitation. APIX manages the one-stop-shop platform, SEZ concessions at Diamniadio, and investor aftercare. ISO-certified processes.',
+    mandate: ['SEZ concession management', 'One-stop-shop portal', 'Investor aftercare'],
+    color: 'secondary' as const,
   },
   {
-    category: 'Multilateral Development Partners',
-    partners: [
-      { name: 'AfDB', fullName: 'African Development Bank', role: 'Africa\'s primary multilateral development finance institution, providing project finance, policy lending, and technical assistance across infrastructure, energy, and agricultural development in Senegal and ECOWAS.', alignment: 'Energy transition finance, infrastructure guarantees, climate finance' },
-      { name: 'IFC', fullName: 'International Finance Corporation (World Bank Group)', role: 'Private sector arm of the World Bank Group, providing equity, loans, and guarantees for private sector projects. Active in financial services, infrastructure, and manufacturing in Senegal.', alignment: 'Private sector co-investment, de-risking instruments, ESG frameworks' },
-    ],
+    icon: Coins,
+    name: 'BCEAO — West African Central Bank',
+    role: 'Monetary & Currency Authority',
+    description: 'The Franc CFA\'s stability under BCEAO provides currency predictability rare in Sub-Saharan Africa. BCEAO also regulates fintech licensing across WAEMU\'s eight member states.',
+    mandate: ['CFA Franc stability', 'Fintech licensing (WAEMU)', 'Cross-border payment rails'],
+    color: 'accent' as const,
   },
+  {
+    icon: LineChart,
+    name: 'AfDB — African Development Bank',
+    role: 'Multilateral Development Finance',
+    description: 'The continent\'s largest MDB co-invests in energy, transport, and agri-infrastructure with risk-mitigation instruments including guarantees and first-loss tranches for private investors.',
+    mandate: ['First-loss guarantees', 'Infrastructure co-financing', 'Capacity building grants'],
+    color: 'primary' as const,
+  },
+  {
+    icon: Handshake,
+    name: 'IFC — World Bank Group',
+    role: 'Private Sector Development Arm',
+    description: 'IFC\'s Senegal portfolio covers financial inclusion, agri-business, and renewable energy. Its investment creates a bankability signal that unlocks institutional co-investors.',
+    mandate: ['Direct equity investments', 'Loan guarantees', 'ESG technical assistance'],
+    color: 'secondary' as const,
+  },
+  {
+    icon: Scale,
+    name: 'Afreximbank',
+    role: 'Pan-African Export Finance',
+    description: 'Provides trade finance, revolving credit facilities, and structured export finance for manufacturers targeting intra-African and global markets. Key enabler for SEZ export corridors.',
+    mandate: ['Export credit facilities', 'Trade insurance', 'Intra-Africa trade support'],
+    color: 'accent' as const,
+  },
+];
+
+/* ── Investment Structures ──────────────────────── */
+const structures = [
+  {
+    type: 'PPP',
+    full: 'Public-Private Partnership',
+    description: 'Government concession model used for ports, roads, energy infrastructure, and digital parks. APIX manages the procurement framework aligned to IFC performance standards.',
+    suitable: ['Energy grid expansion', 'Port logistics', 'Digital park concessions'],
+  },
+  {
+    type: 'JV',
+    full: 'Joint Venture',
+    description: 'Direct equity co-investment with Senegalese public or private partners. Common in industrial manufacturing, agri-processing, and hotel development in tourism zones.',
+    suitable: ['Manufacturing', 'Agricultural processing', 'Hospitality'],
+  },
+  {
+    type: 'Sukuk',
+    full: 'Islamic Finance Instruments',
+    description: 'Sharia-compliant sovereign and corporate bonds increasingly used for infrastructure financing. Senegal issued its first Sukuk in 2014 — a model now replicated regionally.',
+    suitable: ['Sovereign infrastructure bonds', 'Real estate development', 'Trade finance'],
+  },
+  {
+    type: 'BF',
+    full: 'Blended Finance',
+    description: 'Concessional capital from DFIs (IFC, AfDB, USAID) de-risks private investment through first-loss tranches and guarantees. Standard structure for climate infrastructure.',
+    suitable: ['Renewable energy', 'Eco-tourism', 'Agri-finance'],
+  },
+];
+
+/* ── Legacy partner data ────────────────────────── */
+const legacyInstitutions = [
   {
     category: 'Regional & Continental Bodies',
     partners: [
+      { name: 'BOAD', fullName: 'Banque Ouest-Africaine de Développement', role: 'Regional development bank providing long-term financing for public and private development projects across UEMOA member states. Key co-financing partner for infrastructure and agri-value chain projects.', alignment: 'Infrastructure co-financing, blended finance guarantees, agricultural development lending' },
       { name: 'ECOWAS Commission', fullName: 'Economic Community of West African States', role: 'Regional integration body setting trade, investment, and infrastructure policy across 15 West African nations. The ECOWAS Trade Liberalization Scheme and investment policy frameworks define the regulatory architecture for regional capital flows.', alignment: 'Trade liberalization, investment protocols, cross-border infrastructure' },
       { name: 'AU & AfCFTA', fullName: 'African Union & African Continental Free Trade Area', role: 'The AfCFTA, as the world\'s largest free trade area by participating countries, creates the continental policy context within which ECOWAS integration gains amplified investment relevance.', alignment: 'Continental free trade, investment facilitation, intellectual property frameworks' },
     ],
   },
 ];
+
+const colorMap = {
+  primary: {
+    bar: 'bg-gradient-primary',
+    icon: 'bg-primary/10 text-primary',
+    role: 'text-primary',
+    dot: 'bg-primary',
+  },
+  secondary: {
+    bar: 'bg-gradient-to-r from-secondary to-secondary-light',
+    icon: 'bg-secondary/10 text-secondary',
+    role: 'text-secondary',
+    dot: 'bg-secondary',
+  },
+  accent: {
+    bar: 'bg-gradient-gold',
+    icon: 'bg-accent/10 text-accent',
+    role: 'text-accent',
+    dot: 'bg-accent',
+  },
+};
 
 const Partnerships = () => {
   return (
@@ -45,27 +127,118 @@ const Partnerships = () => {
               <span className="label-caps text-accent text-[0.65rem]">Institutional Ecosystem</span>
             </div>
             <div className="max-w-2xl">
-              <h1 className="display-lg text-sand-50 mb-5">Institutional Partnerships & Alignment</h1>
+              <h1 className="display-lg text-sand-50 mb-5">Institutional Architecture Supporting Investment</h1>
               <p className="text-sand-300 body-editorial">
-                The sovereign and institutional architecture that underwrites investment confidence in the Senegal and ECOWAS capital formation framework.
+                Senegal's investability is underpinned by a sophisticated institutional ecosystem spanning government ministries, multilateral development banks, and regional financial authorities.
               </p>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* Partnership Cards */}
-      {institutions.map((group, groupIndex) => (
-        <section key={group.category} className={`py-16 ${groupIndex % 2 === 0 ? 'bg-background' : 'bg-gradient-section'}`}>
+      {/* ── Key Institutional Partners (New) ─────────── */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <ScrollReveal variant="fade-up">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-px w-8 bg-accent" />
+              <span className="label-caps text-accent text-[0.65rem]">Ministries & Institutions</span>
+            </div>
+            <h2 className="display-md text-foreground mb-14">Key Institutional Partners</h2>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {ministries.map((inst, i) => {
+              const c = colorMap[inst.color];
+              return (
+                <ScrollReveal key={inst.name} variant="fade-up" delay={i * 80}>
+                  <div className="bg-card border border-border rounded shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col h-full overflow-hidden">
+                    <div className={`h-1 ${c.bar}`} />
+                    <div className="p-7 flex flex-col flex-1">
+                      <div className={`w-10 h-10 rounded flex items-center justify-center mb-5 ${c.icon}`}>
+                        <inst.icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="font-serif font-semibold text-lg text-foreground mb-1">{inst.name}</h3>
+                      <p className={`text-xs font-semibold uppercase tracking-wider mb-4 ${c.role}`}>{inst.role}</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">{inst.description}</p>
+                      <div className="border-t border-border pt-4">
+                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">Core Mandates</p>
+                        <ul className="space-y-1">
+                          {inst.mandate.map(m => (
+                            <li key={m} className="text-xs text-foreground/70 flex items-center gap-2">
+                              <span className={`w-1 h-1 rounded-full shrink-0 ${c.dot}`} />
+                              {m}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Investment Structures (New) ──────────────── */}
+      <section className="py-20 bg-gradient-section">
+        <div className="container mx-auto px-4">
+          <ScrollReveal variant="fade-up">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-px w-8 bg-accent" />
+              <span className="label-caps text-accent text-[0.65rem]">Deal Structuring</span>
+            </div>
+            <h2 className="display-md text-foreground mb-4 max-w-lg">Investment Structures Available in Senegal</h2>
+            <p className="text-sm text-muted-foreground max-w-xl mb-14">
+              From PPP concessions to Sukuk issuance and blended finance, Senegal offers one of West Africa's most sophisticated investment structuring menus.
+            </p>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {structures.map((s, i) => (
+              <ScrollReveal key={s.type} variant="fade-up" delay={i * 100}>
+                <div className="bg-card border border-border rounded p-8 shadow-card hover:shadow-card-hover transition-all duration-300">
+                  <div className="flex items-start gap-5">
+                    <div className="shrink-0">
+                      <div className="w-14 h-14 rounded bg-atlantic-900 flex items-center justify-center">
+                        <span className="font-serif font-bold text-sm text-accent">{s.type}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="font-serif font-semibold text-lg text-foreground mb-1">{s.full}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-4">{s.description}</p>
+                      <div>
+                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">Suitable for</p>
+                        <div className="flex flex-wrap gap-2">
+                          {s.suitable.map(tag => (
+                            <span key={tag} className="text-xs bg-primary/10 text-primary px-2.5 py-1 rounded">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Regional & Continental Bodies (Legacy) ──── */}
+      {legacyInstitutions.map((group, groupIndex) => (
+        <section key={group.category} className="py-16 bg-background">
           <div className="container mx-auto px-4">
-            {groupIndex > 0 && <div className="section-divider mb-16" />}
+            <div className="section-divider mb-16" />
             <ScrollReveal variant="fade-up">
               <div className="flex items-center gap-3 mb-10">
                 <div className="h-px w-8 bg-accent" />
                 <span className="label-caps text-accent text-[0.65rem]">{group.category}</span>
               </div>
             </ScrollReveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {group.partners.map((partner, i) => (
                 <ScrollReveal key={partner.name} variant="fade-up" delay={i * 120}>
                   <article className="bg-card border border-border rounded p-7 shadow-card hover:shadow-card-hover transition-all duration-300 h-full">
