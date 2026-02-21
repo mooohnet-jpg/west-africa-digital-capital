@@ -20,6 +20,7 @@ import PremiumReport from "./pages/PremiumReport";
 import AdminDashboard from "./pages/AdminDashboard";
 import DealReport from "./pages/DealReport";
 import DealDetail from "./pages/DealDetail";
+import AccessRequest from "./pages/AccessRequest";
 import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
 
@@ -27,7 +28,7 @@ const queryClient = new QueryClient();
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
-  const isAuthPage = location.pathname === '/login' || location.pathname === '/reset-password';
+  const isAuthPage = location.pathname === '/login' || location.pathname === '/reset-password' || location.pathname === '/access-request';
   const isReport = location.pathname === '/report';
   return (
     <>
@@ -61,6 +62,7 @@ const App = () => (
                 <Route path="/report/:dealId" element={<DealReport />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/access-request" element={<AccessRequest />} />
                 <Route path="/reset-password" element={<ResetPassword />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
