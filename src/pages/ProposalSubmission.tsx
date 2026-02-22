@@ -97,7 +97,7 @@ const ProposalSubmission = () => {
     }
     setSubmitting(true);
     try {
-      const { error } = await supabase.from('proposals').insert({
+      const insertData: any = {
         user_id: user.id,
         title: form.title,
         sector: form.sector || 'General',
@@ -113,7 +113,8 @@ const ProposalSubmission = () => {
         ai_analysis: aiAnalysis || {},
         risk_assessment: aiAnalysis?.risk_assessment || {},
         financial_projections: aiAnalysis?.financial_projections || {},
-      });
+      };
+      const { error } = await supabase.from('proposals').insert(insertData);
       if (error) throw error;
       toast.success(status === 'submitted' ? p.successSubmit : p.successDraft);
       navigate('/portal');

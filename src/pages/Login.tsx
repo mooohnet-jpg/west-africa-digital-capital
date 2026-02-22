@@ -126,7 +126,7 @@ const Login = () => {
         </div>
         <div className="relative z-10 flex gap-2">
           {['ECOWAS', 'INSTITUTIONAL', 'SOVEREIGN'].map(tag => (
-            <span key={tag} className="label-caps text-[0.55rem] text-sand-400 border border-sand-200/20 px-2 py-1 rounded">{tag}</span>
+            <span key={tag} className="label-caps text-[0.55rem] text-sand-200 border border-sand-200/30 px-2 py-1 rounded">{tag}</span>
           ))}
         </div>
       </div>
@@ -142,7 +142,7 @@ const Login = () => {
           {mode !== 'forgot' && (
             <div className="flex bg-atlantic-800 border border-sand-200/10 rounded p-1 mb-8">
               <button onClick={() => resetState('signin')} className={`flex-1 py-2 text-sm font-medium rounded transition-colors ${mode === 'signin' ? 'bg-accent text-atlantic-900' : 'text-sand-400 hover:text-sand-200'}`}>{l.signInTab}</button>
-              <Link to="/access-request" className="flex-1 py-2 text-sm font-medium rounded transition-colors text-sand-400 hover:text-sand-200 text-center">{l.requestAccess}</Link>
+              <Link to="/access-request" className="flex-1 py-2 text-sm font-medium rounded transition-colors text-sand-300 hover:text-sand-100 text-center">{l.requestAccess}</Link>
             </div>
           )}
 
