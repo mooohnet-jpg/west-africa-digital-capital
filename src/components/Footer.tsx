@@ -59,15 +59,15 @@ const Footer = () => {
             <h4 className="label-caps text-accent text-[0.65rem] mb-4">{f.intelligenceLabel}</h4>
             <ul className="space-y-2.5 text-sm">
               {[
-                f.intelDealFlow,
-                f.intelRwaModels,
-                f.intelDigitalSettlement,
-                f.intelDossiers,
-                f.intelPremiumReports,
+                { label: f.intelDealFlow, href: user ? '/deal-flow' : '/login' },
+                { label: f.intelRwaModels, href: user ? '/portal/rwa-models' : '/login' },
+                { label: f.intelDigitalSettlement, href: user ? '/portal/digital-settlement' : '/login' },
+                { label: f.intelDossiers, href: user ? '/portal/investor-dossiers' : '/login' },
+                { label: f.intelPremiumReports, href: user ? '/portal/premium-reports' : '/login' },
               ].map(item => (
-                <li key={item}>
-                  <Link to={intelHref} className="text-sand-400 hover:text-sand-200 transition-colors flex items-center gap-1.5">
-                    {!user && <span className="text-accent/60">🔒</span>} {item}
+                <li key={item.label}>
+                  <Link to={item.href} className="text-sand-400 hover:text-sand-200 transition-colors flex items-center gap-1.5">
+                    {!user && <span className="text-accent/60">🔒</span>} {item.label}
                   </Link>
                 </li>
               ))}
