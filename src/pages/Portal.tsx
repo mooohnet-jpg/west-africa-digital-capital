@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CheckCircle2, Clock, XCircle, FileText, MessageSquare, Sparkles, ArrowRight, Loader2, Shield, Download } from 'lucide-react';
+import { CheckCircle2, Clock, XCircle, FileText, MessageSquare, Sparkles, ArrowRight, Loader2, Shield, Download, Layers, Globe, BookOpen } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -290,11 +290,20 @@ const Portal = () => {
                     <Link to="/deal-flow" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
                       <Shield size={12} /> Deal Flow Intelligence
                     </Link>
-                    <Link to="/insights" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
-                      <FileText size={12} /> Market Insights
+                    <Link to="/portal/rwa-models" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
+                      <Layers size={12} /> RWA Structuring Models
                     </Link>
-                    <Link to="/leadership" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
-                      <ArrowRight size={12} /> Leadership Context
+                    <Link to="/portal/digital-settlement" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
+                      <Globe size={12} /> Digital Settlement Framework
+                    </Link>
+                    <Link to="/portal/investor-dossiers" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
+                      <BookOpen size={12} /> Investor Dossiers
+                    </Link>
+                    <Link to="/portal/premium-reports" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
+                      <FileText size={12} /> Premium Reports
+                    </Link>
+                    <Link to="/insights" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
+                      <ArrowRight size={12} /> Market Insights
                     </Link>
                   </div>
                 </div>

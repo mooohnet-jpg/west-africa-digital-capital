@@ -189,6 +189,110 @@ export type Database = {
         }
         Relationships: []
       }
+      proposal_documents: {
+        Row: {
+          created_at: string
+          file_path: string
+          file_size: number | null
+          file_type: string
+          id: string
+          name: string
+          proposal_id: string
+          uploaded_by: string
+        }
+        Insert: {
+          created_at?: string
+          file_path: string
+          file_size?: number | null
+          file_type?: string
+          id?: string
+          name: string
+          proposal_id: string
+          uploaded_by: string
+        }
+        Update: {
+          created_at?: string
+          file_path?: string
+          file_size?: number | null
+          file_type?: string
+          id?: string
+          name?: string
+          proposal_id?: string
+          uploaded_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proposal_documents_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "proposals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      proposals: {
+        Row: {
+          ai_analysis: Json | null
+          capital_requirement: string | null
+          country: string
+          created_at: string
+          detailed_description: string | null
+          financial_projections: Json | null
+          id: string
+          proposal_type: Database["public"]["Enums"]["proposal_type"]
+          risk_assessment: Json | null
+          sector: string
+          status: Database["public"]["Enums"]["proposal_status"]
+          summary: string
+          tags: string[] | null
+          target_return: string | null
+          timeline: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_analysis?: Json | null
+          capital_requirement?: string | null
+          country?: string
+          created_at?: string
+          detailed_description?: string | null
+          financial_projections?: Json | null
+          id?: string
+          proposal_type?: Database["public"]["Enums"]["proposal_type"]
+          risk_assessment?: Json | null
+          sector: string
+          status?: Database["public"]["Enums"]["proposal_status"]
+          summary: string
+          tags?: string[] | null
+          target_return?: string | null
+          timeline?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_analysis?: Json | null
+          capital_requirement?: string | null
+          country?: string
+          created_at?: string
+          detailed_description?: string | null
+          financial_projections?: Json | null
+          id?: string
+          proposal_type?: Database["public"]["Enums"]["proposal_type"]
+          risk_assessment?: Json | null
+          sector?: string
+          status?: Database["public"]["Enums"]["proposal_status"]
+          summary?: string
+          tags?: string[] | null
+          target_return?: string | null
+          timeline?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -224,7 +328,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "user"
+      app_role: "admin" | "user" | "government"
       deal_stage:
         | "Origination"
         | "Structuring"
@@ -232,6 +336,14 @@ export type Database = {
         | "Term Sheet"
         | "Closing"
       deal_status: "Active" | "Monitoring" | "Closed"
+      proposal_status:
+        | "draft"
+        | "submitted"
+        | "under_review"
+        | "approved"
+        | "rejected"
+        | "archived"
+      proposal_type: "deal" | "tender" | "partnership" | "infrastructure"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -359,7 +471,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "user"],
+      app_role: ["admin", "user", "government"],
       deal_stage: [
         "Origination",
         "Structuring",
@@ -368,6 +480,15 @@ export const Constants = {
         "Closing",
       ],
       deal_status: ["Active", "Monitoring", "Closed"],
+      proposal_status: [
+        "draft",
+        "submitted",
+        "under_review",
+        "approved",
+        "rejected",
+        "archived",
+      ],
+      proposal_type: ["deal", "tender", "partnership", "infrastructure"],
     },
   },
 } as const

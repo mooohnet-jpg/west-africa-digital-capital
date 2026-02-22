@@ -23,6 +23,10 @@ import DealDetail from "./pages/DealDetail";
 import AccessRequest from "./pages/AccessRequest";
 import ResetPassword from "./pages/ResetPassword";
 import Portal from "./pages/Portal";
+import RWAModels from "./pages/RWAModels";
+import DigitalSettlement from "./pages/DigitalSettlement";
+import InvestorDossiers from "./pages/InvestorDossiers";
+import PremiumReportsPage from "./pages/PremiumReports";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -63,6 +67,10 @@ const App = () => (
                 <Route path="/report/:dealId" element={<DealReport />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/portal" element={<Portal />} />
+                <Route path="/portal/rwa-models" element={<RWAModels />} />
+                <Route path="/portal/digital-settlement" element={<DigitalSettlement />} />
+                <Route path="/portal/investor-dossiers" element={<InvestorDossiers />} />
+                <Route path="/portal/premium-reports" element={<PremiumReportsPage />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/access-request" element={<AccessRequest />} />
                 <Route path="/reset-password" element={<ResetPassword />} />
