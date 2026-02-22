@@ -66,8 +66,8 @@ const PendingGate = ({ deal, dp }: { deal: Deal; dp: any }) => (
   </article>
 );
 
-const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp }: {
-  deal: Deal; index: number; verificationStatus: VerificationStatus | null; isAuthenticated: boolean; dp: any;
+const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageDisplay }: {
+  deal: Deal; index: number; verificationStatus: VerificationStatus | null; isAuthenticated: boolean; dp: any; stageDisplay: (s: string) => string;
 }) => {
   const Icon = SECTOR_ICONS[deal.sector] ?? Globe2;
   const isInstitutionalOnly = deal.institutional_only;
@@ -156,7 +156,7 @@ const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp }: {
           </div>
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${STAGE_COLORS[deal.stage]}`}>{deal.stage}</span>
+              <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${STAGE_COLORS[deal.stage]}`}>{stageDisplay(deal.stage)}</span>
               <span className="text-[0.65rem] text-muted-foreground">Stage {STAGE_ORDER.indexOf(deal.stage) + 1}/{STAGE_ORDER.length}</span>
             </div>
             <StageBar stage={deal.stage} />
@@ -189,6 +189,15 @@ const DealFlow = () => {
   const [verificationStatus, setVerificationStatus] = useState<VerificationStatus | null>(null);
   const [filterSector, setFilterSector] = useState<string>('All');
   const [filterStage, setFilterStage] = useState<string>('All');
+
+  const stageDisplayMap: Record<string, string> = {
+    'Origination': dp.stageOrigination,
+    'Structuring': dp.stageStructuring,
+    'Due Diligence': dp.stageDueDiligence,
+    'Term Sheet': dp.stageTermSheet,
+    'Closing': dp.stageClosing,
+  };
+  const stageDisplay = (s: string) => stageDisplayMap[s] || s;
 
   useEffect(() => {
     const fetchDeals = async () => {
@@ -318,7 +327,7 @@ const DealFlow = () => {
               <div className="w-px bg-border self-stretch hidden sm:block" />
               <select value={filterStage} onChange={e => setFilterStage(e.target.value)}
                 className="px-3 py-1 text-xs bg-background border border-border rounded text-foreground focus:outline-none focus:border-accent/60">
-                {stages.map(s => <option key={s} value={s}>{s === 'All' ? dp.allStages : s}</option>)}
+                {stages.map(s => <option key={s} value={s}>{s === 'All' ? dp.allStages : stageDisplay(s)}</option>)}
               </select>
             </div>
           </div>
@@ -338,7 +347,7 @@ const DealFlow = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {visibleDeals.map((deal, i) => (
-                <DealCard key={deal.id} deal={deal} index={i} verificationStatus={verificationStatus} isAuthenticated={!!user} dp={dp} />
+                <DealCard key={deal.id} deal={deal} index={i} verificationStatus={verificationStatus} isAuthenticated={!!user} dp={dp} stageDisplay={stageDisplay} />
               ))}
             </div>
           )}

@@ -3,75 +3,6 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 
-const ministries = [
-  {
-    icon: Building2,
-    name: 'Ministry of Finance & Budget',
-    role: 'Fiscal Framework Authority',
-    description: 'Controls tax incentive frameworks within PSE, oversees PPP procurement processes, and signs off on blended finance structures with multilateral co-investors. Key interface for tax holidays in SEZs.',
-    mandate: ['PPP procurement', 'Tax incentive codes', 'Budget allocation for infrastructure'],
-    color: 'primary' as const,
-  },
-  {
-    icon: Globe2,
-    name: 'APIX — Investment Promotion Agency',
-    role: 'First Point of Entry for FDI',
-    description: 'The principal government body handling investment facilitation. APIX manages the one-stop-shop platform, SEZ concessions at Diamniadio, and investor aftercare. ISO-certified processes.',
-    mandate: ['SEZ concession management', 'One-stop-shop portal', 'Investor aftercare'],
-    color: 'secondary' as const,
-  },
-  {
-    icon: Coins,
-    name: 'BCEAO — West African Central Bank',
-    role: 'Monetary & Currency Authority',
-    description: 'The Franc CFA\'s stability under BCEAO provides currency predictability rare in Sub-Saharan Africa. BCEAO also regulates fintech licensing across WAEMU\'s eight member states.',
-    mandate: ['CFA Franc stability', 'Fintech licensing (WAEMU)', 'Cross-border payment rails'],
-    color: 'accent' as const,
-  },
-  {
-    icon: LineChart,
-    name: 'AfDB — African Development Bank',
-    role: 'Multilateral Development Finance',
-    description: 'The continent\'s largest MDB co-invests in energy, transport, and agri-infrastructure with risk-mitigation instruments including guarantees and first-loss tranches for private investors.',
-    mandate: ['First-loss guarantees', 'Infrastructure co-financing', 'Capacity building grants'],
-    color: 'primary' as const,
-  },
-  {
-    icon: Handshake,
-    name: 'IFC — World Bank Group',
-    role: 'Private Sector Development Arm',
-    description: 'IFC\'s Senegal portfolio covers financial inclusion, agri-business, and renewable energy. Its investment creates a bankability signal that unlocks institutional co-investors.',
-    mandate: ['Direct equity investments', 'Loan guarantees', 'ESG technical assistance'],
-    color: 'secondary' as const,
-  },
-  {
-    icon: Scale,
-    name: 'Afreximbank',
-    role: 'Pan-African Export Finance',
-    description: 'Provides trade finance, revolving credit facilities, and structured export finance for manufacturers targeting intra-African and global markets. Key enabler for SEZ export corridors.',
-    mandate: ['Export credit facilities', 'Trade insurance', 'Intra-Africa trade support'],
-    color: 'accent' as const,
-  },
-];
-
-const structures = [
-  { type: 'PPP', full: 'Public-Private Partnership', description: 'Government concession model used for ports, roads, energy infrastructure, and digital parks. APIX manages the procurement framework aligned to IFC performance standards.', suitable: ['Energy grid expansion', 'Port logistics', 'Digital park concessions'] },
-  { type: 'JV', full: 'Joint Venture', description: 'Direct equity co-investment with Senegalese public or private partners. Common in industrial manufacturing, agri-processing, and hotel development in tourism zones.', suitable: ['Manufacturing', 'Agricultural processing', 'Hospitality'] },
-  { type: 'Sukuk', full: 'Islamic Finance Instruments', description: 'Sharia-compliant sovereign and corporate bonds increasingly used for infrastructure financing. Senegal issued its first Sukuk in 2014 — a model now replicated regionally.', suitable: ['Sovereign infrastructure bonds', 'Real estate development', 'Trade finance'] },
-  { type: 'BF', full: 'Blended Finance', description: 'Concessional capital from DFIs (IFC, AfDB, USAID) de-risks private investment through first-loss tranches and guarantees. Standard structure for climate infrastructure.', suitable: ['Renewable energy', 'Eco-tourism', 'Agri-finance'] },
-];
-
-const legacyInstitutions = [
-  {
-    category: 'Regional & Continental Bodies',
-    partners: [
-      { name: 'BOAD', fullName: 'Banque Ouest-Africaine de Développement', role: 'Regional development bank providing long-term financing for public and private development projects across UEMOA member states. Key co-financing partner for infrastructure and agri-value chain projects.', alignment: 'Infrastructure co-financing, blended finance guarantees, agricultural development lending' },
-      { name: 'ECOWAS Commission', fullName: 'Economic Community of West African States', role: 'Regional integration body setting trade, investment, and infrastructure policy across 15 West African nations. The ECOWAS Trade Liberalization Scheme and investment policy frameworks define the regulatory architecture for regional capital flows.', alignment: 'Trade liberalization, investment protocols, cross-border infrastructure' },
-      { name: 'AU & AfCFTA', fullName: 'African Union & African Continental Free Trade Area', role: 'The AfCFTA, as the world\'s largest free trade area by participating countries, creates the continental policy context within which ECOWAS integration gains amplified investment relevance.', alignment: 'Continental free trade, investment facilitation, intellectual property frameworks' },
-    ],
-  },
-];
-
 const colorMap = {
   primary: { bar: 'bg-gradient-primary', icon: 'bg-primary/10 text-primary', role: 'text-primary', dot: 'bg-primary' },
   secondary: { bar: 'bg-gradient-to-r from-secondary to-secondary-light', icon: 'bg-secondary/10 text-secondary', role: 'text-secondary', dot: 'bg-secondary' },
@@ -81,6 +12,33 @@ const colorMap = {
 const Partnerships = () => {
   const { t } = useLanguage();
   const pp = t.partnershipsPage;
+
+  const ministries = [
+    { icon: Building2, name: pp.min1Name, role: pp.min1Role, description: pp.min1Desc, mandate: [pp.min1M1, pp.min1M2, pp.min1M3], color: 'primary' as const },
+    { icon: Globe2, name: pp.min2Name, role: pp.min2Role, description: pp.min2Desc, mandate: [pp.min2M1, pp.min2M2, pp.min2M3], color: 'secondary' as const },
+    { icon: Coins, name: pp.min3Name, role: pp.min3Role, description: pp.min3Desc, mandate: [pp.min3M1, pp.min3M2, pp.min3M3], color: 'accent' as const },
+    { icon: LineChart, name: pp.min4Name, role: pp.min4Role, description: pp.min4Desc, mandate: [pp.min4M1, pp.min4M2, pp.min4M3], color: 'primary' as const },
+    { icon: Handshake, name: pp.min5Name, role: pp.min5Role, description: pp.min5Desc, mandate: [pp.min5M1, pp.min5M2, pp.min5M3], color: 'secondary' as const },
+    { icon: Scale, name: pp.min6Name, role: pp.min6Role, description: pp.min6Desc, mandate: [pp.min6M1, pp.min6M2, pp.min6M3], color: 'accent' as const },
+  ];
+
+  const structures = [
+    { type: 'PPP', full: pp.struct1Full, description: pp.struct1Desc, suitable: [pp.struct1S1, pp.struct1S2, pp.struct1S3] },
+    { type: 'JV', full: pp.struct2Full, description: pp.struct2Desc, suitable: [pp.struct2S1, pp.struct2S2, pp.struct2S3] },
+    { type: 'Sukuk', full: pp.struct3Full, description: pp.struct3Desc, suitable: [pp.struct3S1, pp.struct3S2, pp.struct3S3] },
+    { type: 'BF', full: pp.struct4Full, description: pp.struct4Desc, suitable: [pp.struct4S1, pp.struct4S2, pp.struct4S3] },
+  ];
+
+  const legacyInstitutions = [
+    {
+      category: pp.legCategory,
+      partners: [
+        { name: pp.leg1Name, fullName: pp.leg1FullName, role: pp.leg1Role, alignment: pp.leg1Alignment },
+        { name: pp.leg2Name, fullName: pp.leg2FullName, role: pp.leg2Role, alignment: pp.leg2Alignment },
+        { name: pp.leg3Name, fullName: pp.leg3FullName, role: pp.leg3Role, alignment: pp.leg3Alignment },
+      ],
+    },
+  ];
 
   return (
     <div className="min-h-screen pt-16">
