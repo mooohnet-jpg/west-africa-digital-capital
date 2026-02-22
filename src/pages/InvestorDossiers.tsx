@@ -4,79 +4,13 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { ArrowLeft, MapPin, TrendingUp, Users, Building2, Wheat, Zap } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
-
-const countryProfiles = [
-  {
-    country: 'Senegal',
-    gdp: '$28.4B (2024)',
-    growth: '8.3% (2024e)',
-    population: '18.1M',
-    creditRating: 'Ba3 (Moody\'s) / B+ (S&P)',
-    keySectors: ['Oil & Gas (Sangomar)', 'Agriculture', 'Digital Services', 'Tourism', 'Mining'],
-    institutionalHighlights: [
-      'Sangomar oil field — first production expected mid-2024, 100,000 bpd capacity',
-      'SEZ program: Diamniadio, Sandiara — tax incentives for 15+ years',
-      'BCEAO regional financial hub status — Dakar as gateway to WAEMU',
-    ],
-    icon: MapPin,
-  },
-  {
-    country: 'Côte d\'Ivoire',
-    gdp: '$70.0B (2024)',
-    growth: '6.5% (2024e)',
-    population: '28.9M',
-    creditRating: 'Ba2 (Moody\'s) / BB- (Fitch)',
-    keySectors: ['Cocoa processing', 'Construction', 'Financial services', 'Energy'],
-    institutionalHighlights: [
-      'Largest WAEMU economy — 40% of regional GDP',
-      'Abidjan metro construction — $1.7B Alstom/Bouygues contract',
-      'Eurobond issuance track record — strong institutional investor appetite',
-    ],
-    icon: Building2,
-  },
-  {
-    country: 'Ghana',
-    gdp: '$72.8B (2024)',
-    growth: '4.7% (2024e)',
-    population: '33.5M',
-    creditRating: 'Ca (Moody\'s) — restructuring',
-    keySectors: ['Gold mining', 'Oil & Gas', 'Cocoa', 'Fintech', 'Real estate'],
-    institutionalHighlights: [
-      'Post-debt restructuring opportunities — distressed asset plays',
-      'Ghana Stock Exchange digital transformation underway',
-      'Mobile money penetration 67% — largest fintech ecosystem in West Africa',
-    ],
-    icon: TrendingUp,
-  },
-];
-
-const sectorBriefs = [
-  {
-    sector: 'Energy & Hydrocarbons',
-    icon: Zap,
-    overview: 'Senegal\'s emerging oil and gas sector (Greater Tortue Ahmeyim LNG, Sangomar FPSO) transforms the investment landscape. Combined with 350+ MW solar capacity and regional interconnection plans, the energy sector offers diversified exposure from upstream production to renewable infrastructure.',
-    capitalOpportunity: '$12B+ pipeline through 2030',
-    keyPlayers: 'Woodside Energy, BP, Fortesa, PETROSEN',
-  },
-  {
-    sector: 'Agriculture & Agribusiness',
-    icon: Wheat,
-    overview: 'West Africa\'s agricultural value chains — groundnuts, rice, horticulture, fisheries — represent CFA 2.5 trillion in annual output for Senegal alone. Tokenization of agricultural assets (warehouse receipts, commodity futures) enables fractional institutional participation.',
-    capitalOpportunity: '$4.2B agri-finance gap (IFC estimate)',
-    keyPlayers: 'SODAGRI, CNCAS, Compagnie Sucrière',
-  },
-  {
-    sector: 'Financial Services & Fintech',
-    icon: Users,
-    overview: 'The WAEMU fintech ecosystem is the fastest-growing in francophone Africa. Mobile money (Orange Money, Wave, Free Money) processes CFA 18 trillion annually. Digital banking licenses, insurance tech, and crypto-adjacent services present institutional entry points.',
-    capitalOpportunity: '$2.1B addressable market (2025)',
-    keyPlayers: 'Wave, Orange Money, NSIA, Oragroup',
-  },
-];
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const InvestorDossiers = () => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const { t } = useLanguage();
+  const p = t.investorDossiersPage;
 
   useEffect(() => {
     if (!loading && !user) navigate('/login');
@@ -84,32 +18,56 @@ const InvestorDossiers = () => {
 
   if (loading || !user) return null;
 
+  const countryProfiles = [
+    {
+      country: p.senegalName, gdp: p.senegalGDP, growth: p.senegalGrowth, population: p.senegalPop, creditRating: p.senegalRating,
+      keySectors: p.senegalSectors.split(','),
+      institutionalHighlights: [p.senegalH1, p.senegalH2, p.senegalH3],
+      icon: MapPin,
+    },
+    {
+      country: p.civName, gdp: p.civGDP, growth: p.civGrowth, population: p.civPop, creditRating: p.civRating,
+      keySectors: p.civSectors.split(','),
+      institutionalHighlights: [p.civH1, p.civH2, p.civH3],
+      icon: Building2,
+    },
+    {
+      country: p.ghanaName, gdp: p.ghanaGDP, growth: p.ghanaGrowth, population: p.ghanaPop, creditRating: p.ghanaRating,
+      keySectors: p.ghanaSectors.split(','),
+      institutionalHighlights: [p.ghanaH1, p.ghanaH2, p.ghanaH3],
+      icon: TrendingUp,
+    },
+  ];
+
+  const sectorBriefs = [
+    { sector: p.energySector, icon: Zap, overview: p.energyOverview, capitalOpportunity: p.energyCapOpp, keyPlayers: p.energyPlayers },
+    { sector: p.agriSector, icon: Wheat, overview: p.agriOverview, capitalOpportunity: p.agriCapOpp, keyPlayers: p.agriPlayers },
+    { sector: p.fintechSector, icon: Users, overview: p.fintechOverview, capitalOpportunity: p.fintechCapOpp, keyPlayers: p.fintechPlayers },
+  ];
+
   return (
     <div className="min-h-screen pt-16">
       <section className="py-16 bg-atlantic-900">
         <div className="container mx-auto px-4">
           <ScrollReveal variant="fade-up">
             <Link to="/portal" className="inline-flex items-center gap-1.5 text-accent text-xs mb-6 hover:text-accent-light transition-colors">
-              <ArrowLeft size={12} /> Back to Portal
+              <ArrowLeft size={12} /> {p.backToPortal}
             </Link>
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">PREMIUM INTELLIGENCE</span>
+              <span className="label-caps text-accent text-[0.65rem]">{p.headerLabel}</span>
             </div>
-            <h1 className="display-lg text-sand-50 mb-3">Investor Dossiers</h1>
-            <p className="text-sand-300 text-sm max-w-2xl leading-relaxed">
-              Institutional-grade country profiles, sector analysis, and mandate mapping for investment decision-making across Senegal and ECOWAS.
-            </p>
+            <h1 className="display-lg text-sand-50 mb-3">{p.headerTitle}</h1>
+            <p className="text-sand-300 text-sm max-w-2xl leading-relaxed">{p.headerDesc}</p>
           </ScrollReveal>
         </div>
       </section>
 
       <div className="container mx-auto px-4 py-12 max-w-4xl">
-        {/* Country Profiles */}
         <ScrollReveal variant="fade-up">
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px w-8 bg-accent" />
-            <h2 className="label-caps text-accent text-[0.65rem]">COUNTRY PROFILES</h2>
+            <h2 className="label-caps text-accent text-[0.65rem]">{p.countryProfilesLabel}</h2>
           </div>
         </ScrollReveal>
 
@@ -127,10 +85,10 @@ const InvestorDossiers = () => {
                       <h3 className="font-serif text-foreground text-lg font-semibold mb-3">{cp.country}</h3>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                         {[
-                          { label: 'GDP', value: cp.gdp },
-                          { label: 'Growth', value: cp.growth },
-                          { label: 'Population', value: cp.population },
-                          { label: 'Rating', value: cp.creditRating },
+                          { label: p.gdpLabel, value: cp.gdp },
+                          { label: p.growthLabel, value: cp.growth },
+                          { label: p.populationLabel, value: cp.population },
+                          { label: p.ratingLabel, value: cp.creditRating },
                         ].map(stat => (
                           <div key={stat.label} className="bg-muted/50 rounded px-3 py-2">
                             <p className="text-[0.6rem] label-caps text-muted-foreground">{stat.label}</p>
@@ -158,11 +116,10 @@ const InvestorDossiers = () => {
           })}
         </div>
 
-        {/* Sector Briefs */}
         <ScrollReveal variant="fade-up">
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px w-8 bg-accent" />
-            <h2 className="label-caps text-accent text-[0.65rem]">SECTOR INTELLIGENCE BRIEFS</h2>
+            <h2 className="label-caps text-accent text-[0.65rem]">{p.sectorBriefsLabel}</h2>
           </div>
         </ScrollReveal>
 
@@ -181,11 +138,11 @@ const InvestorDossiers = () => {
                       <p className="text-sm text-muted-foreground leading-relaxed mb-4">{sb.overview}</p>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div className="bg-muted/50 border border-border rounded px-4 py-3">
-                          <p className="text-[0.6rem] label-caps text-muted-foreground mb-1">Capital Opportunity</p>
+                          <p className="text-[0.6rem] label-caps text-muted-foreground mb-1">{p.capitalOppLabel}</p>
                           <p className="text-sm font-semibold text-foreground">{sb.capitalOpportunity}</p>
                         </div>
                         <div className="bg-muted/50 border border-border rounded px-4 py-3">
-                          <p className="text-[0.6rem] label-caps text-muted-foreground mb-1">Key Players</p>
+                          <p className="text-[0.6rem] label-caps text-muted-foreground mb-1">{p.keyPlayersLabel}</p>
                           <p className="text-sm text-foreground">{sb.keyPlayers}</p>
                         </div>
                       </div>

@@ -4,48 +4,13 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { ArrowLeft, Layers, Shield, TrendingUp, Globe, FileText } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
-
-const models = [
-  {
-    title: 'Sukuk (Islamic Bond) Structures',
-    description: 'Sharia-compliant asset-backed securities enabling infrastructure and real estate financing across WAEMU markets. Senegal issued West Africa\'s first sovereign Sukuk in 2014 (CFA 100 billion), establishing precedent for institutional Islamic finance.',
-    suitableFor: ['Sovereign issuers', 'Infrastructure SPVs', 'Islamic institutional investors'],
-    keyMetrics: { label: 'Total Sukuk Issuance (Senegal)', value: 'CFA 500B+' },
-    icon: Layers,
-  },
-  {
-    title: 'Joint Venture (JV) Frameworks',
-    description: 'Structured co-investment vehicles pairing international capital with local operating partners. JV structures address local content requirements under Senegalese investment code while providing foreign investors with operational expertise and regulatory navigation.',
-    suitableFor: ['DFIs & bilateral agencies', 'Private equity funds', 'Strategic corporate investors'],
-    keyMetrics: { label: 'Avg. JV Equity Split', value: '60/40' },
-    icon: Globe,
-  },
-  {
-    title: 'Blended Finance Vehicles',
-    description: 'Catalytic capital structures combining concessional DFI funding with commercial returns. IFC and AfDB blended facilities de-risk Senegalese infrastructure projects, enabling institutional investors to participate at target returns of 12-18% IRR.',
-    suitableFor: ['Pension funds', 'Insurance companies', 'Sovereign wealth funds'],
-    keyMetrics: { label: 'Leverage Ratio (Concessional:Commercial)', value: '1:4' },
-    icon: TrendingUp,
-  },
-  {
-    title: 'Tokenized Real World Asset (RWA) Structures',
-    description: 'Digital securities representing fractional ownership of physical assets — real estate, mining concessions, agricultural land. Tokenization enables 24/7 secondary market liquidity, programmable dividend distribution, and cross-border settlement via blockchain rails.',
-    suitableFor: ['Digital asset funds', 'Family offices', 'Retail institutional platforms'],
-    keyMetrics: { label: 'Projected RWA Market (Africa, 2030)', value: '$50B+' },
-    icon: Shield,
-  },
-  {
-    title: 'Infrastructure Revenue Bonds',
-    description: 'Project finance instruments backed by toll road, port, or energy revenue streams. Senegal\'s toll highway concessions (Autoroute de l\'Avenir) and AIBD airport generate predictable cash flows suitable for bond structuring with credit enhancement from MIGA/AfDB guarantees.',
-    suitableFor: ['Fixed-income institutional investors', 'Infrastructure funds', 'Central banks'],
-    keyMetrics: { label: 'Avg. Coupon Range', value: '6.5–9.2%' },
-    icon: FileText,
-  },
-];
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const RWAModels = () => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const { t } = useLanguage();
+  const p = t.rwaModelsPage;
 
   useEffect(() => {
     if (!loading && !user) navigate('/login');
@@ -53,22 +18,53 @@ const RWAModels = () => {
 
   if (loading || !user) return null;
 
+  const models = [
+    {
+      title: p.sukukTitle, description: p.sukukDesc,
+      suitableFor: [p.suitSovereign, p.suitInfraSPV, p.suitIslamicInst],
+      keyMetrics: { label: p.sukukMetricLabel, value: p.sukukMetricValue },
+      icon: Layers,
+    },
+    {
+      title: p.jvTitle, description: p.jvDesc,
+      suitableFor: [p.suitDFI, p.suitPE, p.suitStrategic],
+      keyMetrics: { label: p.jvMetricLabel, value: p.jvMetricValue },
+      icon: Globe,
+    },
+    {
+      title: p.blendedTitle, description: p.blendedDesc,
+      suitableFor: [p.suitPension, p.suitInsurance, p.suitSWF],
+      keyMetrics: { label: p.blendedMetricLabel, value: p.blendedMetricValue },
+      icon: TrendingUp,
+    },
+    {
+      title: p.tokenizedTitle, description: p.tokenizedDesc,
+      suitableFor: [p.suitDigitalFund, p.suitFamilyOffice, p.suitRetail],
+      keyMetrics: { label: p.tokenizedMetricLabel, value: p.tokenizedMetricValue },
+      icon: Shield,
+    },
+    {
+      title: p.revBondTitle, description: p.revBondDesc,
+      suitableFor: [p.suitFixedIncome, p.suitInfraFund, p.suitCentralBank],
+      keyMetrics: { label: p.revBondMetricLabel, value: p.revBondMetricValue },
+      icon: FileText,
+    },
+  ];
+
   return (
     <div className="min-h-screen pt-16">
       <section className="py-16 bg-atlantic-900">
         <div className="container mx-auto px-4">
           <ScrollReveal variant="fade-up">
             <Link to="/portal" className="inline-flex items-center gap-1.5 text-accent text-xs mb-6 hover:text-accent-light transition-colors">
-              <ArrowLeft size={12} /> Back to Portal
+              <ArrowLeft size={12} /> {p.backToPortal}
             </Link>
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">PREMIUM INTELLIGENCE</span>
+              <span className="label-caps text-accent text-[0.65rem]">{p.headerLabel}</span>
             </div>
-            <h1 className="display-lg text-sand-50 mb-3">RWA Structuring Models</h1>
-            <p className="text-sand-300 text-sm max-w-2xl leading-relaxed">
-              Institutional-grade structuring frameworks for Real World Asset investment across Senegal and ECOWAS. Each model includes regulatory mapping, capital stack analysis, and Asian partnership alignment.
-            </p>
+            <h1 className="display-lg text-sand-50 mb-3">{p.headerTitle}</h1>
+            <p className="text-sand-300 text-sm max-w-2xl leading-relaxed">{p.headerDesc}</p>
           </ScrollReveal>
         </div>
       </section>
@@ -87,13 +83,11 @@ const RWAModels = () => {
                     <div className="flex-1">
                       <h2 className="font-serif text-foreground text-lg font-semibold mb-2">{m.title}</h2>
                       <p className="text-sm text-muted-foreground leading-relaxed mb-4">{m.description}</p>
-
                       <div className="flex flex-wrap gap-2 mb-4">
                         {m.suitableFor.map(s => (
                           <span key={s} className="label-caps text-[0.6rem] text-accent border border-accent/20 px-2 py-0.5 rounded">{s}</span>
                         ))}
                       </div>
-
                       <div className="bg-muted/50 border border-border rounded px-4 py-3 flex items-center justify-between">
                         <span className="text-xs text-muted-foreground">{m.keyMetrics.label}</span>
                         <span className="font-serif text-foreground font-semibold">{m.keyMetrics.value}</span>

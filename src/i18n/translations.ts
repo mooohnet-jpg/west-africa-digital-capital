@@ -270,6 +270,79 @@ export interface TranslationSet {
     premiumTitle: string; premiumBody: string; viewSampleReport: string;
     stageOrigination: string; stageStructuring: string; stageDueDiligence: string; stageTermSheet: string; stageClosing: string;
   };
+  // Premium Pages
+  rwaModelsPage: {
+    headerLabel: string; headerTitle: string; headerDesc: string;
+    backToPortal: string;
+    sukukTitle: string; sukukDesc: string; sukukMetricLabel: string; sukukMetricValue: string;
+    jvTitle: string; jvDesc: string; jvMetricLabel: string; jvMetricValue: string;
+    blendedTitle: string; blendedDesc: string; blendedMetricLabel: string; blendedMetricValue: string;
+    tokenizedTitle: string; tokenizedDesc: string; tokenizedMetricLabel: string; tokenizedMetricValue: string;
+    revBondTitle: string; revBondDesc: string; revBondMetricLabel: string; revBondMetricValue: string;
+    suitSovereign: string; suitInfraSPV: string; suitIslamicInst: string;
+    suitDFI: string; suitPE: string; suitStrategic: string;
+    suitPension: string; suitInsurance: string; suitSWF: string;
+    suitDigitalFund: string; suitFamilyOffice: string; suitRetail: string;
+    suitFixedIncome: string; suitInfraFund: string; suitCentralBank: string;
+  };
+  digitalSettlementPage: {
+    headerLabel: string; headerTitle: string; headerDesc: string;
+    backToPortal: string; institutionalImplications: string;
+    cbdcTitle: string; cbdcBody: string; cbdcStatus: string;
+    cbdcImp1: string; cbdcImp2: string; cbdcImp3: string;
+    stablecoinTitle: string; stablecoinBody: string; stablecoinStatus: string;
+    stableImp1: string; stableImp2: string; stableImp3: string;
+    crossBorderTitle: string; crossBorderBody: string; crossBorderStatus: string;
+    crossImp1: string; crossImp2: string; crossImp3: string;
+    smartTitle: string; smartBody: string; smartStatus: string;
+    smartImp1: string; smartImp2: string; smartImp3: string;
+    regTitle: string; regBody: string; regStatus: string;
+    regImp1: string; regImp2: string; regImp3: string;
+  };
+  investorDossiersPage: {
+    headerLabel: string; headerTitle: string; headerDesc: string;
+    backToPortal: string; countryProfilesLabel: string; sectorBriefsLabel: string;
+    gdpLabel: string; growthLabel: string; populationLabel: string; ratingLabel: string;
+    capitalOppLabel: string; keyPlayersLabel: string;
+    senegalName: string; senegalGDP: string; senegalGrowth: string; senegalPop: string; senegalRating: string;
+    senegalSectors: string; senegalH1: string; senegalH2: string; senegalH3: string;
+    civName: string; civGDP: string; civGrowth: string; civPop: string; civRating: string;
+    civSectors: string; civH1: string; civH2: string; civH3: string;
+    ghanaName: string; ghanaGDP: string; ghanaGrowth: string; ghanaPop: string; ghanaRating: string;
+    ghanaSectors: string; ghanaH1: string; ghanaH2: string; ghanaH3: string;
+    energySector: string; energyOverview: string; energyCapOpp: string; energyPlayers: string;
+    agriSector: string; agriOverview: string; agriCapOpp: string; agriPlayers: string;
+    fintechSector: string; fintechOverview: string; fintechCapOpp: string; fintechPlayers: string;
+  };
+  premiumReportsPage: {
+    headerLabel: string; headerTitle: string; headerDesc: string;
+    backToPortal: string; verificationRequired: string; verificationBody: string;
+    completeVerification: string; noReports: string; noReportsBody: string;
+  };
+  // Proposals
+  proposalPage: {
+    headerLabel: string; headerTitle: string; headerDesc: string;
+    backToPortal: string;
+    titleLabel: string; titlePlaceholder: string;
+    sectorLabel: string; sectorPlaceholder: string;
+    typeLabel: string; typePlaceholder: string;
+    countryLabel: string; countryPlaceholder: string;
+    summaryLabel: string; summaryPlaceholder: string;
+    detailLabel: string; detailPlaceholder: string;
+    capitalLabel: string; capitalPlaceholder: string;
+    returnLabel: string; returnPlaceholder: string;
+    timelineLabel: string; timelinePlaceholder: string;
+    tagsLabel: string; tagsPlaceholder: string;
+    submitBtn: string; submittingBtn: string; saveDraft: string;
+    aiAnalysis: string; aiAnalyzing: string;
+    enrichData: string; enriching: string;
+    riskAssessment: string; financialForecast: string;
+    irrLabel: string; npvLabel: string; paybackLabel: string;
+    lowRisk: string; medRisk: string; highRisk: string;
+    successSubmit: string; successDraft: string;
+    worldBankData: string; imfData: string;
+    typeDeal: string; typeTender: string; typePartnership: string; typeInfrastructure: string;
+  };
   accessRequestPage: {
     title: string; subtitle: string; returnToPlat: string;
     submittedTitle: string; submittedBody: string; submittedVerify: string; submittedGoToSignIn: string;
@@ -699,6 +772,80 @@ const translations: Record<Language, TranslationSet> = {
       premiumBody: 'Access PDF-ready institutional research documents for each active deal opportunity.',
       viewSampleReport: 'View Sample Report',
       stageOrigination: 'Origination', stageStructuring: 'Structuring', stageDueDiligence: 'Due Diligence', stageTermSheet: 'Term Sheet', stageClosing: 'Closing',
+    },
+    rwaModelsPage: {
+      headerLabel: 'PREMIUM INTELLIGENCE', headerTitle: 'RWA Structuring Models', headerDesc: 'Institutional-grade structuring frameworks for Real World Asset investment across Senegal and ECOWAS. Each model includes regulatory mapping, capital stack analysis, and Asian partnership alignment.',
+      backToPortal: 'Back to Portal',
+      sukukTitle: 'Sukuk (Islamic Bond) Structures', sukukDesc: 'Sharia-compliant asset-backed securities enabling infrastructure and real estate financing across WAEMU markets. Senegal issued West Africa\'s first sovereign Sukuk in 2014 (CFA 100 billion), establishing precedent for institutional Islamic finance.', sukukMetricLabel: 'Total Sukuk Issuance (Senegal)', sukukMetricValue: 'CFA 500B+',
+      jvTitle: 'Joint Venture (JV) Frameworks', jvDesc: 'Structured co-investment vehicles pairing international capital with local operating partners. JV structures address local content requirements under Senegalese investment code while providing foreign investors with operational expertise and regulatory navigation.', jvMetricLabel: 'Avg. JV Equity Split', jvMetricValue: '60/40',
+      blendedTitle: 'Blended Finance Vehicles', blendedDesc: 'Catalytic capital structures combining concessional DFI funding with commercial returns. IFC and AfDB blended facilities de-risk Senegalese infrastructure projects, enabling institutional investors to participate at target returns of 12-18% IRR.', blendedMetricLabel: 'Leverage Ratio (Concessional:Commercial)', blendedMetricValue: '1:4',
+      tokenizedTitle: 'Tokenized Real World Asset (RWA) Structures', tokenizedDesc: 'Digital securities representing fractional ownership of physical assets — real estate, mining concessions, agricultural land. Tokenization enables 24/7 secondary market liquidity, programmable dividend distribution, and cross-border settlement via blockchain rails.', tokenizedMetricLabel: 'Projected RWA Market (Africa, 2030)', tokenizedMetricValue: '$50B+',
+      revBondTitle: 'Infrastructure Revenue Bonds', revBondDesc: 'Project finance instruments backed by toll road, port, or energy revenue streams. Senegal\'s toll highway concessions (Autoroute de l\'Avenir) and AIBD airport generate predictable cash flows suitable for bond structuring with credit enhancement from MIGA/AfDB guarantees.', revBondMetricLabel: 'Avg. Coupon Range', revBondMetricValue: '6.5–9.2%',
+      suitSovereign: 'Sovereign issuers', suitInfraSPV: 'Infrastructure SPVs', suitIslamicInst: 'Islamic institutional investors',
+      suitDFI: 'DFIs & bilateral agencies', suitPE: 'Private equity funds', suitStrategic: 'Strategic corporate investors',
+      suitPension: 'Pension funds', suitInsurance: 'Insurance companies', suitSWF: 'Sovereign wealth funds',
+      suitDigitalFund: 'Digital asset funds', suitFamilyOffice: 'Family offices', suitRetail: 'Retail institutional platforms',
+      suitFixedIncome: 'Fixed-income institutional investors', suitInfraFund: 'Infrastructure funds', suitCentralBank: 'Central banks',
+    },
+    digitalSettlementPage: {
+      headerLabel: 'PREMIUM INTELLIGENCE', headerTitle: 'Digital Settlement Framework', headerDesc: 'Comprehensive mapping of digital payment rails, CBDC integration, and blockchain settlement infrastructure for institutional investment across Senegal and WAEMU.',
+      backToPortal: 'Back to Portal', institutionalImplications: 'INSTITUTIONAL IMPLICATIONS',
+      cbdcTitle: 'CBDC Integration — BCEAO Digital CFA Franc', cbdcBody: 'The BCEAO (Central Bank of West African States) is piloting a digital CFA Franc (e-CFA) as part of its 2025 monetary modernization strategy. The e-CFA would enable programmable settlement, real-time cross-border clearing within WAEMU, and direct central bank settlement for tokenized securities.', cbdcStatus: 'Pilot Phase — Regulatory sandbox active',
+      cbdcImp1: 'Programmable money enables automated dividend distribution for tokenized assets', cbdcImp2: 'Reduces T+3 settlement to near-instant for interbank transfers', cbdcImp3: 'Aligns with BIS Project mBridge for cross-border CBDC interoperability',
+      stablecoinTitle: 'Stablecoin Settlement Rails', stablecoinBody: 'USD-backed and commodity-backed stablecoins offer institutional-grade settlement alternatives where CBDC infrastructure is still developing. USDC/USDT rails enable 24/7 settlement with on-chain transparency, while CFA-pegged stablecoins (proposed by regional fintechs) could reduce forex friction for intra-ECOWAS trade.', stablecoinStatus: 'Active — Multiple pilots in Senegal, Côte d\'Ivoire',
+      stableImp1: 'Remittance cost reduction from 7-9% to under 1% on-chain', stableImp2: 'Institutional custody solutions via Fireblocks, Copper, and Anchorage', stableImp3: 'Regulatory clarity evolving under BCEAO Instruction N°008-2024',
+      crossBorderTitle: 'Cross-Border Settlement Architecture', crossBorderBody: 'Pan-African Payment and Settlement System (PAPSS) enables instant cross-border payments in local currencies across 54 African countries. Combined with blockchain-based settlement layers, PAPSS creates the infrastructure for tokenized asset trading across ECOWAS without USD intermediation.', crossBorderStatus: 'Live — 54 countries connected',
+      crossImp1: 'Eliminates correspondent banking friction for intra-African investment flows', crossImp2: 'Enables local-currency settlement for tokenized RWA secondary markets', crossImp3: 'Reduces settlement risk through AFREXIMBANK guarantee framework',
+      smartTitle: 'Smart Contract Settlement Protocols', smartBody: 'Ethereum L2s (Polygon, Arbitrum) and purpose-built African chains (e.g., Mara Chain) provide programmable settlement infrastructure. Institutional-grade smart contracts automate escrow, milestone-based disbursement, and compliance checks for Senegalese infrastructure deals.', smartStatus: 'Development — Institutional adoption accelerating',
+      smartImp1: 'Automated compliance with OHADA business law via on-chain rules', smartImp2: 'Multi-signature governance for JV structures and blended finance vehicles', smartImp3: 'Oracle-integrated cash flow verification for revenue-backed instruments',
+      regTitle: 'Regulatory & Compliance Framework', regBody: 'The WAEMU regulatory environment is actively evolving to accommodate digital settlement. BCEAO Instruction N°008-2024 establishes the framework for digital payment services, while the CREPMF (Regional Council for Public Savings and Financial Markets) is developing guidelines for tokenized securities issuance and trading.', regStatus: 'In Progress — Key directives expected 2025-2026',
+      regImp1: 'KYC/AML integration with regional identity systems (ECOWAS biometric ID)', regImp2: 'Custody requirements for digital assets held by institutional investors', regImp3: 'Tax treatment clarity for tokenized security dividends and capital gains',
+    },
+    investorDossiersPage: {
+      headerLabel: 'PREMIUM INTELLIGENCE', headerTitle: 'Investor Dossiers', headerDesc: 'Institutional-grade country profiles, sector analysis, and mandate mapping for investment decision-making across Senegal and ECOWAS.',
+      backToPortal: 'Back to Portal', countryProfilesLabel: 'COUNTRY PROFILES', sectorBriefsLabel: 'SECTOR INTELLIGENCE BRIEFS',
+      gdpLabel: 'GDP', growthLabel: 'Growth', populationLabel: 'Population', ratingLabel: 'Rating',
+      capitalOppLabel: 'Capital Opportunity', keyPlayersLabel: 'Key Players',
+      senegalName: 'Senegal', senegalGDP: '$28.4B (2024)', senegalGrowth: '8.3% (2024e)', senegalPop: '18.1M', senegalRating: 'Ba3 (Moody\'s) / B+ (S&P)',
+      senegalSectors: 'Oil & Gas (Sangomar),Agriculture,Digital Services,Tourism,Mining',
+      senegalH1: 'Sangomar oil field — first production expected mid-2024, 100,000 bpd capacity', senegalH2: 'SEZ program: Diamniadio, Sandiara — tax incentives for 15+ years', senegalH3: 'BCEAO regional financial hub status — Dakar as gateway to WAEMU',
+      civName: 'Côte d\'Ivoire', civGDP: '$70.0B (2024)', civGrowth: '6.5% (2024e)', civPop: '28.9M', civRating: 'Ba2 (Moody\'s) / BB- (Fitch)',
+      civSectors: 'Cocoa processing,Construction,Financial services,Energy',
+      civH1: 'Largest WAEMU economy — 40% of regional GDP', civH2: 'Abidjan metro construction — $1.7B Alstom/Bouygues contract', civH3: 'Eurobond issuance track record — strong institutional investor appetite',
+      ghanaName: 'Ghana', ghanaGDP: '$72.8B (2024)', ghanaGrowth: '4.7% (2024e)', ghanaPop: '33.5M', ghanaRating: 'Ca (Moody\'s) — restructuring',
+      ghanaSectors: 'Gold mining,Oil & Gas,Cocoa,Fintech,Real estate',
+      ghanaH1: 'Post-debt restructuring opportunities — distressed asset plays', ghanaH2: 'Ghana Stock Exchange digital transformation underway', ghanaH3: 'Mobile money penetration 67% — largest fintech ecosystem in West Africa',
+      energySector: 'Energy & Hydrocarbons', energyOverview: 'Senegal\'s emerging oil and gas sector (Greater Tortue Ahmeyim LNG, Sangomar FPSO) transforms the investment landscape. Combined with 350+ MW solar capacity and regional interconnection plans, the energy sector offers diversified exposure from upstream production to renewable infrastructure.', energyCapOpp: '$12B+ pipeline through 2030', energyPlayers: 'Woodside Energy, BP, Fortesa, PETROSEN',
+      agriSector: 'Agriculture & Agribusiness', agriOverview: 'West Africa\'s agricultural value chains — groundnuts, rice, horticulture, fisheries — represent CFA 2.5 trillion in annual output for Senegal alone. Tokenization of agricultural assets (warehouse receipts, commodity futures) enables fractional institutional participation.', agriCapOpp: '$4.2B agri-finance gap (IFC estimate)', agriPlayers: 'SODAGRI, CNCAS, Compagnie Sucrière',
+      fintechSector: 'Financial Services & Fintech', fintechOverview: 'The WAEMU fintech ecosystem is the fastest-growing in francophone Africa. Mobile money (Orange Money, Wave, Free Money) processes CFA 18 trillion annually. Digital banking licenses, insurance tech, and crypto-adjacent services present institutional entry points.', fintechCapOpp: '$2.1B addressable market (2025)', fintechPlayers: 'Wave, Orange Money, NSIA, Oragroup',
+    },
+    premiumReportsPage: {
+      headerLabel: 'PREMIUM INTELLIGENCE', headerTitle: 'Premium Reports', headerDesc: 'Institutional research reports, deal teasers, term sheets, and sector analysis documents. Access requires verified institutional status.',
+      backToPortal: 'Back to Portal', verificationRequired: 'Verification Required', verificationBody: 'Document downloads are available to verified institutional investors. Your verification status is currently:',
+      completeVerification: 'Complete verification →', noReports: 'No reports available yet.', noReportsBody: 'Check back soon.',
+    },
+    proposalPage: {
+      headerLabel: 'PROPOSAL SUBMISSION', headerTitle: 'Submit Investment Proposal', headerDesc: 'Submit deal, tender, partnership, or infrastructure proposals for AI-powered analysis with financial forecasting, risk assessment, and contextual intelligence.',
+      backToPortal: 'Back to Portal',
+      titleLabel: 'Proposal Title', titlePlaceholder: 'e.g. Sangomar Downstream Processing Facility',
+      sectorLabel: 'Sector', sectorPlaceholder: 'Select sector',
+      typeLabel: 'Proposal Type', typePlaceholder: 'Select type',
+      countryLabel: 'Target Country', countryPlaceholder: 'e.g. Senegal',
+      summaryLabel: 'Executive Summary', summaryPlaceholder: 'Brief overview of the investment opportunity (2-3 sentences)',
+      detailLabel: 'Detailed Description', detailPlaceholder: 'Full description including market context, competitive landscape, and value proposition',
+      capitalLabel: 'Capital Requirement', capitalPlaceholder: 'e.g. $15M–25M',
+      returnLabel: 'Target Return', returnPlaceholder: 'e.g. 14-18% IRR',
+      timelineLabel: 'Timeline', timelinePlaceholder: 'e.g. 24-36 months',
+      tagsLabel: 'Tags (comma-separated)', tagsPlaceholder: 'e.g. infrastructure, PPP, energy',
+      submitBtn: 'Submit Proposal', submittingBtn: 'Submitting…', saveDraft: 'Save as Draft',
+      aiAnalysis: 'AI Analysis', aiAnalyzing: 'Analyzing proposal…',
+      enrichData: 'Enrich with Economic Data', enriching: 'Fetching data…',
+      riskAssessment: 'Risk Assessment', financialForecast: 'Financial Forecast',
+      irrLabel: 'Estimated IRR', npvLabel: 'Estimated NPV', paybackLabel: 'Payback Period',
+      lowRisk: 'Low', medRisk: 'Medium', highRisk: 'High',
+      successSubmit: 'Proposal submitted successfully!', successDraft: 'Draft saved successfully!',
+      worldBankData: 'World Bank Data', imfData: 'IMF Forecast',
+      typeDeal: 'Deal', typeTender: 'Tender', typePartnership: 'Partnership', typeInfrastructure: 'Infrastructure',
     },
     accessRequestPage: {
       title: 'Institutional Access Request',
@@ -1149,6 +1296,80 @@ const translations: Record<Language, TranslationSet> = {
       viewSampleReport: 'Voir un Rapport Exemple',
       stageOrigination: 'Origination', stageStructuring: 'Structuration', stageDueDiligence: 'Due Diligence', stageTermSheet: 'Feuille de Conditions', stageClosing: 'Clôture',
     },
+    rwaModelsPage: {
+      headerLabel: 'INTELLIGENCE PREMIUM', headerTitle: 'Modèles de Structuration ARR', headerDesc: 'Cadres de structuration de qualité institutionnelle pour l\'investissement en Actifs du Monde Réel au Sénégal et dans la CEDEAO. Chaque modèle comprend la cartographie réglementaire, l\'analyse de la pile de capital et l\'alignement des partenariats asiatiques.',
+      backToPortal: 'Retour au Portail',
+      sukukTitle: 'Structures Sukuk (Obligations Islamiques)', sukukDesc: 'Titres adossés à des actifs conformes à la charia permettant le financement d\'infrastructures et immobilier sur les marchés UEMOA. Le Sénégal a émis le premier Sukuk souverain d\'Afrique de l\'Ouest en 2014 (100 milliards FCFA).', sukukMetricLabel: 'Émission Totale Sukuk (Sénégal)', sukukMetricValue: '500Md FCFA+',
+      jvTitle: 'Cadres de Coentreprise (JV)', jvDesc: 'Véhicules de co-investissement structurés associant le capital international aux partenaires opérationnels locaux. Les structures JV répondent aux exigences de contenu local du code d\'investissement sénégalais.', jvMetricLabel: 'Répartition Moyenne du Capital JV', jvMetricValue: '60/40',
+      blendedTitle: 'Véhicules de Finance Mixte', blendedDesc: 'Structures de capital catalytique combinant le financement concessionnel des IFD avec des rendements commerciaux. Les facilités de finance mixte de l\'IFC et de la BAD réduisent les risques des projets d\'infrastructure sénégalais.', blendedMetricLabel: 'Ratio d\'Effet de Levier (Concessionnel:Commercial)', blendedMetricValue: '1:4',
+      tokenizedTitle: 'Structures ARR Tokenisées', tokenizedDesc: 'Titres numériques représentant la propriété fractionnée d\'actifs physiques — immobilier, concessions minières, terres agricoles. La tokenisation permet une liquidité 24/7 sur le marché secondaire et la distribution programmable de dividendes.', tokenizedMetricLabel: 'Marché ARR Projeté (Afrique, 2030)', tokenizedMetricValue: '50Md$+',
+      revBondTitle: 'Obligations de Revenus d\'Infrastructure', revBondDesc: 'Instruments de financement de projets adossés aux flux de revenus des routes à péage, ports ou énergie. Les concessions d\'autoroutes du Sénégal et l\'aéroport AIBD génèrent des flux de trésorerie prévisibles.', revBondMetricLabel: 'Fourchette Moyenne de Coupon', revBondMetricValue: '6,5–9,2%',
+      suitSovereign: 'Émetteurs souverains', suitInfraSPV: 'SPV d\'infrastructure', suitIslamicInst: 'Investisseurs institutionnels islamiques',
+      suitDFI: 'IFD & agences bilatérales', suitPE: 'Fonds de capital-investissement', suitStrategic: 'Investisseurs corporatifs stratégiques',
+      suitPension: 'Fonds de pension', suitInsurance: 'Compagnies d\'assurance', suitSWF: 'Fonds souverains',
+      suitDigitalFund: 'Fonds d\'actifs numériques', suitFamilyOffice: 'Family offices', suitRetail: 'Plateformes institutionnelles de détail',
+      suitFixedIncome: 'Investisseurs institutionnels obligataires', suitInfraFund: 'Fonds d\'infrastructure', suitCentralBank: 'Banques centrales',
+    },
+    digitalSettlementPage: {
+      headerLabel: 'INTELLIGENCE PREMIUM', headerTitle: 'Cadre de Règlement Numérique', headerDesc: 'Cartographie complète des rails de paiement numérique, de l\'intégration CBDC et de l\'infrastructure de règlement blockchain pour l\'investissement institutionnel au Sénégal et dans l\'UEMOA.',
+      backToPortal: 'Retour au Portail', institutionalImplications: 'IMPLICATIONS INSTITUTIONNELLES',
+      cbdcTitle: 'Intégration CBDC — Franc CFA Numérique BCEAO', cbdcBody: 'La BCEAO pilote un Franc CFA numérique (e-CFA) dans le cadre de sa stratégie de modernisation monétaire 2025. L\'e-CFA permettrait le règlement programmable, la compensation transfrontalière en temps réel au sein de l\'UEMOA.', cbdcStatus: 'Phase Pilote — Bac à sable réglementaire actif',
+      cbdcImp1: 'La monnaie programmable permet la distribution automatique de dividendes pour les actifs tokenisés', cbdcImp2: 'Réduit le règlement T+3 à quasi-instantané pour les transferts interbancaires', cbdcImp3: 'S\'aligne avec le Projet mBridge de la BRI pour l\'interopérabilité CBDC transfrontalière',
+      stablecoinTitle: 'Rails de Règlement Stablecoin', stablecoinBody: 'Les stablecoins adossés à l\'USD et aux matières premières offrent des alternatives de règlement de qualité institutionnelle où l\'infrastructure CBDC est encore en développement.', stablecoinStatus: 'Actif — Plusieurs pilotes au Sénégal, Côte d\'Ivoire',
+      stableImp1: 'Réduction des coûts de transfert de 7-9% à moins de 1% on-chain', stableImp2: 'Solutions de custody institutionnelles via Fireblocks, Copper et Anchorage', stableImp3: 'Clarté réglementaire évoluant sous l\'Instruction N°008-2024 de la BCEAO',
+      crossBorderTitle: 'Architecture de Règlement Transfrontalier', crossBorderBody: 'Le Système de Paiement et de Règlement Panafricain (PAPSS) permet des paiements transfrontaliers instantanés en monnaies locales dans 54 pays africains.', crossBorderStatus: 'En Service — 54 pays connectés',
+      crossImp1: 'Élimine la friction bancaire correspondante pour les flux d\'investissement intra-africains', crossImp2: 'Permet le règlement en monnaie locale pour les marchés secondaires ARR tokenisés', crossImp3: 'Réduit le risque de règlement par le cadre de garantie AFREXIMBANK',
+      smartTitle: 'Protocoles de Règlement par Contrats Intelligents', smartBody: 'Les L2 Ethereum (Polygon, Arbitrum) et les chaînes africaines dédiées fournissent une infrastructure de règlement programmable pour les transactions d\'infrastructure sénégalaises.', smartStatus: 'Développement — Adoption institutionnelle en accélération',
+      smartImp1: 'Conformité automatisée au droit des affaires OHADA via règles on-chain', smartImp2: 'Gouvernance multi-signatures pour les structures JV et véhicules de finance mixte', smartImp3: 'Vérification de flux de trésorerie intégrée aux oracles pour les instruments adossés aux revenus',
+      regTitle: 'Cadre Réglementaire & de Conformité', regBody: 'L\'environnement réglementaire UEMOA évolue activement pour accommoder le règlement numérique. L\'Instruction N°008-2024 de la BCEAO établit le cadre pour les services de paiement numériques.', regStatus: 'En Cours — Directives clés attendues 2025-2026',
+      regImp1: 'Intégration KYC/LBC avec les systèmes d\'identité régionaux (ID biométrique CEDEAO)', regImp2: 'Exigences de custody pour les actifs numériques détenus par les investisseurs institutionnels', regImp3: 'Clarté du traitement fiscal pour les dividendes et plus-values de titres tokenisés',
+    },
+    investorDossiersPage: {
+      headerLabel: 'INTELLIGENCE PREMIUM', headerTitle: 'Dossiers Investisseurs', headerDesc: 'Profils pays de qualité institutionnelle, analyse sectorielle et cartographie des mandats pour la prise de décision d\'investissement au Sénégal et dans la CEDEAO.',
+      backToPortal: 'Retour au Portail', countryProfilesLabel: 'PROFILS PAYS', sectorBriefsLabel: 'NOTES D\'INTELLIGENCE SECTORIELLE',
+      gdpLabel: 'PIB', growthLabel: 'Croissance', populationLabel: 'Population', ratingLabel: 'Notation',
+      capitalOppLabel: 'Opportunité de Capital', keyPlayersLabel: 'Acteurs Clés',
+      senegalName: 'Sénégal', senegalGDP: '28,4Md$ (2024)', senegalGrowth: '8,3% (2024e)', senegalPop: '18,1M', senegalRating: 'Ba3 (Moody\'s) / B+ (S&P)',
+      senegalSectors: 'Pétrole & Gaz (Sangomar),Agriculture,Services Numériques,Tourisme,Mines',
+      senegalH1: 'Champ pétrolier de Sangomar — première production attendue mi-2024, capacité de 100 000 b/j', senegalH2: 'Programme ZES : Diamniadio, Sandiara — incitations fiscales pour 15+ ans', senegalH3: 'Statut de hub financier régional BCEAO — Dakar comme porte d\'entrée vers l\'UEMOA',
+      civName: 'Côte d\'Ivoire', civGDP: '70,0Md$ (2024)', civGrowth: '6,5% (2024e)', civPop: '28,9M', civRating: 'Ba2 (Moody\'s) / BB- (Fitch)',
+      civSectors: 'Transformation du cacao,Construction,Services financiers,Énergie',
+      civH1: 'Plus grande économie UEMOA — 40% du PIB régional', civH2: 'Construction du métro d\'Abidjan — contrat Alstom/Bouygues de 1,7Md$', civH3: 'Historique d\'émission d\'Eurobonds — fort appétit des investisseurs institutionnels',
+      ghanaName: 'Ghana', ghanaGDP: '72,8Md$ (2024)', ghanaGrowth: '4,7% (2024e)', ghanaPop: '33,5M', ghanaRating: 'Ca (Moody\'s) — restructuration',
+      ghanaSectors: 'Mines d\'or,Pétrole & Gaz,Cacao,Fintech,Immobilier',
+      ghanaH1: 'Opportunités post-restructuration de dette — jeux d\'actifs en difficulté', ghanaH2: 'Transformation numérique de la Bourse du Ghana en cours', ghanaH3: 'Pénétration du mobile money 67% — plus grand écosystème fintech d\'Afrique de l\'Ouest',
+      energySector: 'Énergie & Hydrocarbures', energyOverview: 'Le secteur pétrolier et gazier émergent du Sénégal (GNL Greater Tortue Ahmeyim, FPSO Sangomar) transforme le paysage d\'investissement. Combiné avec plus de 350 MW de capacité solaire et des plans d\'interconnexion régionale.', energyCapOpp: 'Pipeline de 12Md$+ jusqu\'en 2030', energyPlayers: 'Woodside Energy, BP, Fortesa, PETROSEN',
+      agriSector: 'Agriculture & Agro-industrie', agriOverview: 'Les chaînes de valeur agricoles d\'Afrique de l\'Ouest — arachides, riz, horticulture, pêche — représentent 2 500 milliards FCFA de production annuelle pour le Sénégal seul.', agriCapOpp: 'Déficit de financement agricole de 4,2Md$ (estimation IFC)', agriPlayers: 'SODAGRI, CNCAS, Compagnie Sucrière',
+      fintechSector: 'Services Financiers & Fintech', fintechOverview: 'L\'écosystème fintech UEMOA est le plus dynamique de l\'Afrique francophone. Le mobile money (Orange Money, Wave, Free Money) traite 18 000 milliards FCFA par an.', fintechCapOpp: 'Marché adressable de 2,1Md$ (2025)', fintechPlayers: 'Wave, Orange Money, NSIA, Oragroup',
+    },
+    premiumReportsPage: {
+      headerLabel: 'INTELLIGENCE PREMIUM', headerTitle: 'Rapports Premium', headerDesc: 'Rapports de recherche institutionnelle, teasers de transactions, feuilles de conditions et documents d\'analyse sectorielle. L\'accès nécessite un statut institutionnel vérifié.',
+      backToPortal: 'Retour au Portail', verificationRequired: 'Vérification Requise', verificationBody: 'Le téléchargement de documents est disponible pour les investisseurs institutionnels vérifiés. Votre statut de vérification est actuellement :',
+      completeVerification: 'Compléter la vérification →', noReports: 'Aucun rapport disponible pour le moment.', noReportsBody: 'Revenez bientôt.',
+    },
+    proposalPage: {
+      headerLabel: 'SOUMISSION DE PROPOSITION', headerTitle: 'Soumettre une Proposition d\'Investissement', headerDesc: 'Soumettez des propositions de transactions, d\'appels d\'offres, de partenariats ou d\'infrastructure pour une analyse alimentée par l\'IA avec prévisions financières, évaluation des risques et intelligence contextuelle.',
+      backToPortal: 'Retour au Portail',
+      titleLabel: 'Titre de la Proposition', titlePlaceholder: 'ex. Installation de Transformation en Aval de Sangomar',
+      sectorLabel: 'Secteur', sectorPlaceholder: 'Sélectionnez un secteur',
+      typeLabel: 'Type de Proposition', typePlaceholder: 'Sélectionnez un type',
+      countryLabel: 'Pays Cible', countryPlaceholder: 'ex. Sénégal',
+      summaryLabel: 'Résumé Exécutif', summaryPlaceholder: 'Aperçu bref de l\'opportunité d\'investissement (2-3 phrases)',
+      detailLabel: 'Description Détaillée', detailPlaceholder: 'Description complète incluant le contexte de marché et la proposition de valeur',
+      capitalLabel: 'Besoin en Capital', capitalPlaceholder: 'ex. 15M$–25M$',
+      returnLabel: 'Rendement Cible', returnPlaceholder: 'ex. 14-18% TRI',
+      timelineLabel: 'Calendrier', timelinePlaceholder: 'ex. 24-36 mois',
+      tagsLabel: 'Tags (séparés par des virgules)', tagsPlaceholder: 'ex. infrastructure, PPP, énergie',
+      submitBtn: 'Soumettre la Proposition', submittingBtn: 'Soumission en cours…', saveDraft: 'Enregistrer comme Brouillon',
+      aiAnalysis: 'Analyse IA', aiAnalyzing: 'Analyse de la proposition…',
+      enrichData: 'Enrichir avec des Données Économiques', enriching: 'Récupération des données…',
+      riskAssessment: 'Évaluation des Risques', financialForecast: 'Prévisions Financières',
+      irrLabel: 'TRI Estimé', npvLabel: 'VAN Estimée', paybackLabel: 'Période de Récupération',
+      lowRisk: 'Faible', medRisk: 'Moyen', highRisk: 'Élevé',
+      successSubmit: 'Proposition soumise avec succès !', successDraft: 'Brouillon enregistré avec succès !',
+      worldBankData: 'Données Banque Mondiale', imfData: 'Prévisions FMI',
+      typeDeal: 'Transaction', typeTender: 'Appel d\'Offres', typePartnership: 'Partenariat', typeInfrastructure: 'Infrastructure',
+    },
     accessRequestPage: {
       title: 'Demande d\'Accès Institutionnel',
       subtitle: 'Complétez ce formulaire structuré pour demander un accès vérifié à la plateforme Sénégal Capital Intelligence.',
@@ -1590,6 +1811,80 @@ const translations: Record<Language, TranslationSet> = {
       premiumBody: '获取每个活跃交易机会的PDF格式机构研究文档。',
       viewSampleReport: '查看示例报告',
       stageOrigination: '发起', stageStructuring: '结构化', stageDueDiligence: '尽职调查', stageTermSheet: '条款清单', stageClosing: '交割',
+    },
+    rwaModelsPage: {
+      headerLabel: '高级情报', headerTitle: '实物资产结构化模型', headerDesc: '面向塞内加尔和西非经共体实物资产投资的机构级结构化框架。每个模型包含监管映射、资本栈分析和亚洲合作对齐。',
+      backToPortal: '返回门户',
+      sukukTitle: 'Sukuk（伊斯兰债券）结构', sukukDesc: '符合伊斯兰教法的资产支持证券，为UEMOA市场的基础设施和房地产融资提供支持。塞内加尔于2014年发行了西非首只主权Sukuk（1000亿西非法郎）。', sukukMetricLabel: 'Sukuk总发行量（塞内加尔）', sukukMetricValue: '5000亿西非法郎+',
+      jvTitle: '合资企业（JV）框架', jvDesc: '将国际资本与当地运营合作伙伴配对的结构化联合投资工具。JV结构满足塞内加尔投资法典下的当地含量要求。', jvMetricLabel: '平均JV股权分配', jvMetricValue: '60/40',
+      blendedTitle: '混合融资工具', blendedDesc: '将开发金融机构的优惠资金与商业回报相结合的催化资本结构。IFC和非洲开发银行的混合融资设施降低了塞内加尔基础设施项目的风险。', blendedMetricLabel: '杠杆比率（优惠:商业）', blendedMetricValue: '1:4',
+      tokenizedTitle: '代币化实物资产（RWA）结构', tokenizedDesc: '代表物理资产分额所有权的数字证券——房地产、矿业特许权、农业用地。代币化实现24/7二级市场流动性和可编程股息分配。', tokenizedMetricLabel: '预计RWA市场（非洲，2030年）', tokenizedMetricValue: '500亿美元+',
+      revBondTitle: '基础设施收益债券', revBondDesc: '以收费公路、港口或能源收入流为支撑的项目融资工具。塞内加尔的高速公路特许经营权和AIBD机场产生可预测的现金流。', revBondMetricLabel: '平均票息范围', revBondMetricValue: '6.5–9.2%',
+      suitSovereign: '主权发行人', suitInfraSPV: '基础设施SPV', suitIslamicInst: '伊斯兰机构投资者',
+      suitDFI: '开发金融机构与双边机构', suitPE: '私募股权基金', suitStrategic: '战略企业投资者',
+      suitPension: '养老基金', suitInsurance: '保险公司', suitSWF: '主权财富基金',
+      suitDigitalFund: '数字资产基金', suitFamilyOffice: '家族办公室', suitRetail: '零售机构平台',
+      suitFixedIncome: '固定收益机构投资者', suitInfraFund: '基础设施基金', suitCentralBank: '中央银行',
+    },
+    digitalSettlementPage: {
+      headerLabel: '高级情报', headerTitle: '数字结算框架', headerDesc: '全面映射数字支付轨道、CBDC集成和区块链结算基础设施，服务于塞内加尔和UEMOA的机构投资。',
+      backToPortal: '返回门户', institutionalImplications: '机构影响',
+      cbdcTitle: 'CBDC集成——BCEAO数字西非法郎', cbdcBody: 'BCEAO（西非国家中央银行）正在试点数字西非法郎（e-CFA），作为其2025年货币现代化战略的一部分。e-CFA将实现可编程结算和UEMOA内的实时跨境清算。', cbdcStatus: '试点阶段——监管沙盒活跃',
+      cbdcImp1: '可编程货币实现代币化资产的自动股息分配', cbdcImp2: '将T+3结算缩短至银行间转账近即时', cbdcImp3: '与BIS mBridge项目对齐，实现跨境CBDC互操作性',
+      stablecoinTitle: '稳定币结算轨道', stablecoinBody: '美元支撑和大宗商品支撑的稳定币在CBDC基础设施仍在发展的地方提供机构级结算替代方案。', stablecoinStatus: '活跃——塞内加尔、科特迪瓦多个试点',
+      stableImp1: '汇款成本从7-9%降至链上不到1%', stableImp2: '通过Fireblocks、Copper和Anchorage的机构托管解决方案', stableImp3: '监管明确性在BCEAO第008-2024号指令下演变',
+      crossBorderTitle: '跨境结算架构', crossBorderBody: '泛非支付与结算系统（PAPSS）实现54个非洲国家以本币进行即时跨境支付。', crossBorderStatus: '运营中——54个国家已连接',
+      crossImp1: '消除非洲内投资流的代理银行摩擦', crossImp2: '为代币化RWA二级市场实现本币结算', crossImp3: '通过AFREXIMBANK担保框架降低结算风险',
+      smartTitle: '智能合约结算协议', smartBody: '以太坊L2（Polygon、Arbitrum）和专用非洲链提供可编程结算基础设施，为塞内加尔基础设施交易自动化托管和合规检查。', smartStatus: '开发中——机构采用加速',
+      smartImp1: '通过链上规则自动遵守OHADA商法', smartImp2: 'JV结构和混合融资工具的多签名治理', smartImp3: '用于收入支撑工具的预言机集成现金流验证',
+      regTitle: '监管与合规框架', regBody: 'UEMOA监管环境正积极演变以适应数字结算。BCEAO第008-2024号指令建立了数字支付服务框架。', regStatus: '进行中——关键指令预计2025-2026年',
+      regImp1: '与区域身份系统（西非经共体生物识别ID）的KYC/AML集成', regImp2: '机构投资者持有数字资产的托管要求', regImp3: '代币化证券股息和资本利得的税务处理明确性',
+    },
+    investorDossiersPage: {
+      headerLabel: '高级情报', headerTitle: '投资者档案', headerDesc: '机构级国家概况、行业分析和授权映射，服务于塞内加尔和西非经共体的投资决策。',
+      backToPortal: '返回门户', countryProfilesLabel: '国家概况', sectorBriefsLabel: '行业情报简报',
+      gdpLabel: 'GDP', growthLabel: '增长', populationLabel: '人口', ratingLabel: '评级',
+      capitalOppLabel: '资本机会', keyPlayersLabel: '主要参与者',
+      senegalName: '塞内加尔', senegalGDP: '284亿美元（2024年）', senegalGrowth: '8.3%（2024年预估）', senegalPop: '1810万', senegalRating: 'Ba3（穆迪）/ B+（标普）',
+      senegalSectors: '石油天然气（Sangomar）,农业,数字服务,旅游,矿业',
+      senegalH1: 'Sangomar油田——预计2024年中投产，日产能10万桶', senegalH2: '经济特区计划：Diamniadio、Sandiara——15年以上税收优惠', senegalH3: 'BCEAO区域金融枢纽地位——达喀尔作为UEMOA门户',
+      civName: '科特迪瓦', civGDP: '700亿美元（2024年）', civGrowth: '6.5%（2024年预估）', civPop: '2890万', civRating: 'Ba2（穆迪）/ BB-（惠誉）',
+      civSectors: '可可加工,建筑,金融服务,能源',
+      civH1: '最大UEMOA经济体——占区域GDP的40%', civH2: '阿比让地铁建设——17亿美元阿尔斯通/布依格合同', civH3: '欧元债券发行记录——强劲的机构投资者需求',
+      ghanaName: '加纳', ghanaGDP: '728亿美元（2024年）', ghanaGrowth: '4.7%（2024年预估）', ghanaPop: '3350万', ghanaRating: 'Ca（穆迪）——重组中',
+      ghanaSectors: '金矿开采,石油天然气,可可,金融科技,房地产',
+      ghanaH1: '债务重组后机会——不良资产投资', ghanaH2: '加纳证券交易所数字化转型进行中', ghanaH3: '移动支付渗透率67%——西非最大金融科技生态系统',
+      energySector: '能源与油气', energyOverview: '塞内加尔新兴的石油天然气行业（Greater Tortue Ahmeyim液化天然气、Sangomar FPSO）正在改变投资格局。结合350MW以上太阳能容量和区域互联计划，能源行业提供从上游生产到可再生基础设施的多元化敞口。', energyCapOpp: '到2030年120亿美元以上管道', energyPlayers: 'Woodside Energy, BP, Fortesa, PETROSEN',
+      agriSector: '农业与农商', agriOverview: '西非的农业价值链——花生、大米、园艺、渔业——仅塞内加尔年产值就达2.5万亿西非法郎。农业资产（仓单、商品期货）的代币化实现分额机构参与。', agriCapOpp: '42亿美元农业融资缺口（IFC估计）', agriPlayers: 'SODAGRI, CNCAS, Compagnie Sucrière',
+      fintechSector: '金融服务与金融科技', fintechOverview: 'UEMOA金融科技生态系统是法语非洲增长最快的。移动支付（Orange Money、Wave、Free Money）年处理18万亿西非法郎。数字银行牌照、保险科技和加密相关服务提供机构切入点。', fintechCapOpp: '21亿美元可寻址市场（2025年）', fintechPlayers: 'Wave, Orange Money, NSIA, Oragroup',
+    },
+    premiumReportsPage: {
+      headerLabel: '高级情报', headerTitle: '高级报告', headerDesc: '机构研究报告、交易摘要、条款清单和行业分析文件。访问需要经验证的机构状态。',
+      backToPortal: '返回门户', verificationRequired: '需要验证', verificationBody: '文档下载面向经验证的机构投资者开放。您当前的验证状态为：',
+      completeVerification: '完成验证 →', noReports: '暂无报告可用。', noReportsBody: '请稍后再查看。',
+    },
+    proposalPage: {
+      headerLabel: '提案提交', headerTitle: '提交投资提案', headerDesc: '提交交易、招标、合作或基础设施提案，获取AI驱动的分析、财务预测、风险评估和背景情报。',
+      backToPortal: '返回门户',
+      titleLabel: '提案标题', titlePlaceholder: '例如 Sangomar下游加工设施',
+      sectorLabel: '行业', sectorPlaceholder: '选择行业',
+      typeLabel: '提案类型', typePlaceholder: '选择类型',
+      countryLabel: '目标国家', countryPlaceholder: '例如 塞内加尔',
+      summaryLabel: '执行摘要', summaryPlaceholder: '投资机会的简要概述（2-3句话）',
+      detailLabel: '详细描述', detailPlaceholder: '包含市场背景、竞争格局和价值主张的完整描述',
+      capitalLabel: '资本需求', capitalPlaceholder: '例如 1500万-2500万美元',
+      returnLabel: '目标回报', returnPlaceholder: '例如 14-18% IRR',
+      timelineLabel: '时间线', timelinePlaceholder: '例如 24-36个月',
+      tagsLabel: '标签（逗号分隔）', tagsPlaceholder: '例如 基础设施、PPP、能源',
+      submitBtn: '提交提案', submittingBtn: '提交中…', saveDraft: '保存为草稿',
+      aiAnalysis: 'AI分析', aiAnalyzing: '正在分析提案…',
+      enrichData: '用经济数据丰富', enriching: '正在获取数据…',
+      riskAssessment: '风险评估', financialForecast: '财务预测',
+      irrLabel: '预估IRR', npvLabel: '预估NPV', paybackLabel: '回收期',
+      lowRisk: '低', medRisk: '中', highRisk: '高',
+      successSubmit: '提案提交成功！', successDraft: '草稿保存成功！',
+      worldBankData: '世界银行数据', imfData: 'IMF预测',
+      typeDeal: '交易', typeTender: '招标', typePartnership: '合作', typeInfrastructure: '基础设施',
     },
     accessRequestPage: {
       title: '机构访问申请',
