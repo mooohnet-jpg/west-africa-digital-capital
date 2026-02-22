@@ -1,7 +1,6 @@
 import { Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
-import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 
@@ -10,11 +9,11 @@ const Insights = () => {
   const ip = t.insightsPage;
 
   const stablecoinSections = [
-    { title: ip.sec1Title, body: ip.sec1Body, callout: ip.sec1Callout, locked: false },
-    { title: ip.sec2Title, body: ip.sec2Body, callout: ip.sec2Callout, locked: false },
-    { title: ip.sec3Title, body: ip.sec3Body, callout: ip.sec3Callout, locked: true },
-    { title: ip.sec4Title, body: ip.sec4Body, callout: ip.sec4Callout, locked: true },
-    { title: ip.sec5Title, body: ip.sec5Body, callout: ip.sec5Callout, locked: true },
+    { title: ip.sec1Title, body: ip.sec1Body, callout: ip.sec1Callout },
+    { title: ip.sec2Title, body: ip.sec2Body, callout: ip.sec2Callout },
+    { title: ip.sec3Title, body: ip.sec3Body, callout: ip.sec3Callout },
+    { title: ip.sec4Title, body: ip.sec4Body, callout: ip.sec4Callout },
+    { title: ip.sec5Title, body: ip.sec5Body, callout: ip.sec5Callout },
   ];
 
   const alignmentItems = [ip.align1, ip.align2, ip.align3, ip.align4];
@@ -54,44 +53,36 @@ const Insights = () => {
         </div>
       </section>
 
-      {/* Analysis Sections */}
+      {/* Analysis Sections — all unlocked */}
       {stablecoinSections.map((section, index) => (
         <section key={index} className={`py-16 ${index % 2 === 0 ? 'bg-background' : 'bg-gradient-section'}`}>
           <div className="container mx-auto px-4">
             {index > 0 && <div className="section-divider mb-16" />}
-            {section.locked ? (
-              <ScrollReveal variant="fade-up">
-                <AuthGate>
-                  <h2 className="display-sm text-foreground">{section.title}</h2>
-                </AuthGate>
-              </ScrollReveal>
-            ) : (
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-                <div className="lg:col-span-2">
-                  <ScrollReveal variant="slide-left">
-                    <h2 className="display-sm text-foreground mb-5">{section.title}</h2>
-                    <p className="body-editorial text-muted-foreground mb-6">{section.body}</p>
-                    <blockquote className="pullquote text-base">{section.callout}</blockquote>
-                  </ScrollReveal>
-                </div>
-                <ScrollReveal variant="fade-up" delay={200}>
-                  <div className="bg-atlantic-900 rounded p-6 sticky top-24">
-                    <p className="label-caps text-accent text-[0.6rem] mb-4">{ip.institutionalNote}</p>
-                    <p className="text-sand-300 text-xs leading-relaxed mb-4">{ip.institutionalNoteBody}</p>
-                    <div className="h-px bg-sand-200/10 mb-4" />
-                    <p className="label-caps text-sand-500 text-[0.6rem] mb-2">{ip.alignmentFramework}</p>
-                    <div className="space-y-1.5">
-                      {alignmentItems.map(item => (
-                        <div key={item} className="flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 rounded-full bg-accent/60" />
-                          <span className="text-sand-400 text-xs">{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+              <div className="lg:col-span-2">
+                <ScrollReveal variant="slide-left">
+                  <h2 className="display-sm text-foreground mb-5">{section.title}</h2>
+                  <p className="body-editorial text-muted-foreground mb-6">{section.body}</p>
+                  <blockquote className="pullquote text-base">{section.callout}</blockquote>
                 </ScrollReveal>
               </div>
-            )}
+              <ScrollReveal variant="fade-up" delay={200}>
+                <div className="bg-atlantic-900 rounded p-6 sticky top-24">
+                  <p className="label-caps text-accent text-[0.6rem] mb-4">{ip.institutionalNote}</p>
+                  <p className="text-sand-200 text-xs leading-relaxed mb-4">{ip.institutionalNoteBody}</p>
+                  <div className="h-px bg-sand-200/10 mb-4" />
+                  <p className="label-caps text-sand-400 text-[0.6rem] mb-2">{ip.alignmentFramework}</p>
+                  <div className="space-y-1.5">
+                    {alignmentItems.map(item => (
+                      <div key={item} className="flex items-center gap-2">
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent/60" />
+                        <span className="text-sand-200 text-xs">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </ScrollReveal>
+            </div>
           </div>
         </section>
       ))}

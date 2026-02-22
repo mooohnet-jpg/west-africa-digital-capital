@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Lock, Eye, EyeOff, ArrowLeft, Shield, AlertCircle, CheckCircle2, Mail } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
@@ -9,6 +9,7 @@ type Mode = 'signin' | 'signup' | 'forgot';
 
 const Login = () => {
   const { t } = useLanguage();
+  const l = t.login;
   const { signIn, signUp } = useAuth();
   const navigate = useNavigate();
 
@@ -41,7 +42,7 @@ const Login = () => {
       if (error) {
         setError(error.message);
       } else {
-        setSuccess('Password reset instructions have been sent to your institutional email. Please check your inbox.');
+        setSuccess(l.successReset);
       }
       setLoading(false);
       return;
@@ -52,7 +53,7 @@ const Login = () => {
       if (error) {
         setError(
           error.message === 'Invalid login credentials'
-            ? 'Invalid email or password. Please check your credentials.'
+            ? l.errorInvalidCredentials
             : error.message
         );
       } else {
@@ -60,7 +61,7 @@ const Login = () => {
       }
     } else {
       if (password.length < 8) {
-        setError('Password must be at least 8 characters.');
+        setError(l.errorPasswordLength);
         setLoading(false);
         return;
       }
@@ -68,7 +69,6 @@ const Login = () => {
       if (error) {
         setError(error.message);
       } else {
-        // Notify admin of new signup (non-blocking)
         try {
           const { VITE_SUPABASE_PROJECT_ID } = import.meta.env;
           await fetch(
@@ -78,9 +78,9 @@ const Login = () => {
               headers: { 'Content-Type': 'application/json', 'apikey': import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
               body: JSON.stringify({ fullName, institution, email }),
             }
-          ).catch(() => {}); // silent fail — never block signup
+          ).catch(() => {});
         } catch (_) { /* silent */ }
-        setSuccess('Account created. Please check your email to verify your account before signing in.');
+        setSuccess(l.successSignup);
         setMode('signin');
         setPassword('');
       }
@@ -89,10 +89,12 @@ const Login = () => {
   };
 
   const modeConfig = {
-    signin:  { heading: t.login.title,             sub: t.login.subtitle,                              btn: t.login.submitBtn },
-    signup:  { heading: 'Request Institutional Access', sub: 'Create your account to access premium intelligence.', btn: 'Create Institutional Account' },
-    forgot:  { heading: 'Reset Credentials',       sub: 'Enter your institutional email to receive reset instructions.', btn: 'Send Reset Instructions' },
+    signin:  { heading: l.title, sub: l.subtitle, btn: l.submitBtn },
+    signup:  { heading: l.signupHeading, sub: l.signupSub, btn: l.signupBtn },
+    forgot:  { heading: l.forgotHeading, sub: l.forgotSub, btn: l.forgotBtn },
   };
+
+  const features = [l.feature1, l.feature2, l.feature3, l.feature4, l.feature5];
 
   return (
     <div className="min-h-screen bg-atlantic-900 flex">
@@ -106,13 +108,13 @@ const Login = () => {
           </Link>
           <div className="mb-8">
             <div className="h-px w-10 bg-accent mb-6" />
-            <h1 className="display-md text-sand-50 mb-5">Sovereign-Grade Investment Intelligence Portal</h1>
-            <p className="text-sand-400 text-sm leading-relaxed">
-              Access institutional research on Senegal and ECOWAS investment opportunities, real world asset structures, and digital settlement frameworks.
+            <h1 className="display-md text-sand-50 mb-5">{l.leftPanelTitle}</h1>
+            <p className="text-sand-200 text-sm leading-relaxed">
+              {l.leftPanelDesc}
             </p>
           </div>
           <div className="space-y-4 mt-10">
-            {['Deal Flow Intelligence & Pipeline Tracking', 'RWA & Tokenization Structuring Models', 'Stablecoin & Digital Settlement Framework Papers', 'Institutional Investor Dossiers', 'Premium PDF-Ready Research Reports'].map(f => (
+            {features.map(f => (
               <div key={f} className="flex items-center gap-3">
                 <div className="w-5 h-5 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center shrink-0">
                   <div className="w-2 h-2 rounded-full bg-accent" />
@@ -123,8 +125,8 @@ const Login = () => {
           </div>
         </div>
         <div className="relative z-10 flex gap-2">
-          {['ECOWAS', 'INSTITUTIONAL', 'SOVEREIGN'].map(t => (
-            <span key={t} className="label-caps text-[0.55rem] text-sand-600 border border-sand-200/10 px-2 py-1 rounded">{t}</span>
+          {['ECOWAS', 'INSTITUTIONAL', 'SOVEREIGN'].map(tag => (
+            <span key={tag} className="label-caps text-[0.55rem] text-sand-400 border border-sand-200/20 px-2 py-1 rounded">{tag}</span>
           ))}
         </div>
       </div>
@@ -132,16 +134,15 @@ const Login = () => {
       {/* Right Panel */}
       <div className="flex-1 flex items-center justify-center px-6 py-12">
         <div className="w-full max-w-md">
-          <Link to="/" className="inline-flex items-center gap-2 text-sand-500 hover:text-sand-300 text-sm mb-10 transition-colors">
+          <Link to="/" className="inline-flex items-center gap-2 text-sand-400 hover:text-sand-200 text-sm mb-10 transition-colors">
             <ArrowLeft size={14} />
-            Return to Platform
+            {l.returnToPlatform}
           </Link>
 
-          {/* Mode toggle — only show sign in / request access */}
           {mode !== 'forgot' && (
             <div className="flex bg-atlantic-800 border border-sand-200/10 rounded p-1 mb-8">
-              <button onClick={() => resetState('signin')} className={`flex-1 py-2 text-sm font-medium rounded transition-colors ${mode === 'signin' ? 'bg-accent text-atlantic-900' : 'text-sand-400 hover:text-sand-200'}`}>Sign In</button>
-              <Link to="/access-request" className="flex-1 py-2 text-sm font-medium rounded transition-colors text-sand-400 hover:text-sand-200 text-center">Request Access</Link>
+              <button onClick={() => resetState('signin')} className={`flex-1 py-2 text-sm font-medium rounded transition-colors ${mode === 'signin' ? 'bg-accent text-atlantic-900' : 'text-sand-400 hover:text-sand-200'}`}>{l.signInTab}</button>
+              <Link to="/access-request" className="flex-1 py-2 text-sm font-medium rounded transition-colors text-sand-400 hover:text-sand-200 text-center">{l.requestAccess}</Link>
             </div>
           )}
 
@@ -151,11 +152,11 @@ const Login = () => {
                 {mode === 'forgot' ? <Mail className="text-accent" size={14} /> : <Lock className="text-accent" size={14} />}
               </div>
               <span className="label-caps text-accent text-[0.6rem] tracking-widest">
-                {mode === 'forgot' ? 'Password Reset' : 'Secure Portal'}
+                {mode === 'forgot' ? l.passwordResetLabel : l.securePortalLabel}
               </span>
             </div>
             <h2 className="font-serif text-sand-50 text-2xl font-bold mb-2">{modeConfig[mode].heading}</h2>
-            <p className="text-sand-400 text-sm">{modeConfig[mode].sub}</p>
+            <p className="text-sand-300 text-sm">{modeConfig[mode].sub}</p>
           </div>
 
           {error && (
@@ -175,26 +176,26 @@ const Login = () => {
             {mode === 'signup' && (
               <>
                 <div>
-                  <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">Full Name</label>
-                  <input type="text" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Your full name" required className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
+                  <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">{l.fullNameLabel}</label>
+                  <input type="text" value={fullName} onChange={e => setFullName(e.target.value)} placeholder={l.fullNamePlaceholder} required className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
                 </div>
                 <div>
-                  <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">Institution</label>
-                  <input type="text" value={institution} onChange={e => setInstitution(e.target.value)} placeholder="Your institution or fund name" className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
+                  <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">{l.institutionLabel}</label>
+                  <input type="text" value={institution} onChange={e => setInstitution(e.target.value)} placeholder={l.institutionPlaceholder} className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
                 </div>
               </>
             )}
 
             <div>
-              <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">{t.login.emailLabel}</label>
-              <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={t.login.emailPlaceholder} required className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
+              <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">{l.emailLabel}</label>
+              <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={l.emailPlaceholder} required className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
             </div>
 
             {mode !== 'forgot' && (
               <div>
-                <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">{t.login.passwordLabel}</label>
+                <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">{l.passwordLabel}</label>
                 <div className="relative">
-                  <input type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder={t.login.passwordPlaceholder} required className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 pr-12 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
+                  <input type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder={l.passwordPlaceholder} required className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 pr-12 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-sand-500 hover:text-sand-300 transition-colors">
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -205,19 +206,19 @@ const Login = () => {
             {mode === 'signin' && (
               <div className="flex justify-end">
                 <button type="button" onClick={() => resetState('forgot')} className="text-xs text-sand-500 hover:text-accent transition-colors">
-                  {t.login.forgotPassword}
+                  {l.forgotPassword}
                 </button>
               </div>
             )}
 
             <button type="submit" disabled={loading} className="w-full py-3.5 bg-accent text-atlantic-900 font-bold text-sm rounded hover:bg-accent-light transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
               {mode === 'forgot' ? <Mail size={14} /> : <Lock size={14} />}
-              {loading ? 'Processing…' : modeConfig[mode].btn}
+              {loading ? l.processing : modeConfig[mode].btn}
             </button>
 
             {mode === 'forgot' && (
               <button type="button" onClick={() => resetState('signin')} className="w-full text-center text-xs text-sand-500 hover:text-sand-300 transition-colors pt-1">
-                ← Back to Sign In
+                {l.backToSignIn}
               </button>
             )}
           </form>
@@ -225,7 +226,7 @@ const Login = () => {
           <div className="mt-8 pt-6 border-t border-sand-200/10">
             <div className="flex items-start gap-3 p-4 bg-atlantic-800 rounded border border-sand-200/10">
               <Shield className="text-accent/60 shrink-0 mt-0.5" size={15} />
-              <p className="text-xs text-sand-500 leading-relaxed">{t.login.accessDisclaimer}</p>
+              <p className="text-xs text-sand-400 leading-relaxed">{l.accessDisclaimer}</p>
             </div>
           </div>
         </div>

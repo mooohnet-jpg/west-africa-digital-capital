@@ -91,16 +91,22 @@ export interface TranslationSet {
   };
   // Login page
   login: {
-    title: string;
-    subtitle: string;
-    emailLabel: string;
-    passwordLabel: string;
-    emailPlaceholder: string;
-    passwordPlaceholder: string;
-    submitBtn: string;
-    forgotPassword: string;
-    requestAccess: string;
-    accessDisclaimer: string;
+    title: string; subtitle: string;
+    emailLabel: string; passwordLabel: string;
+    emailPlaceholder: string; passwordPlaceholder: string;
+    submitBtn: string; forgotPassword: string;
+    requestAccess: string; accessDisclaimer: string;
+    signupHeading: string; signupSub: string; signupBtn: string;
+    forgotHeading: string; forgotSub: string; forgotBtn: string;
+    leftPanelTitle: string; leftPanelDesc: string;
+    feature1: string; feature2: string; feature3: string; feature4: string; feature5: string;
+    returnToPlatform: string; signInTab: string;
+    securePortalLabel: string; passwordResetLabel: string;
+    fullNameLabel: string; fullNamePlaceholder: string;
+    institutionLabel: string; institutionPlaceholder: string;
+    processing: string; backToSignIn: string;
+    successReset: string; successSignup: string;
+    errorInvalidCredentials: string; errorPasswordLength: string;
   };
   // Footer
   footer: {
@@ -176,6 +182,10 @@ export interface TranslationSet {
     miningLabel: string; miningTitle: string; miningOpp: string; miningCapital: string; miningReg: string; miningInst: string; miningAsian: string; miningStat1V: string; miningStat1L: string; miningStat2V: string; miningStat2L: string;
     realestateLabel: string; realestateTitle: string; realestateOpp: string; realestateCapital: string; realestateReg: string; realestateInst: string; realestateAsian: string; realestateStat1V: string; realestateStat1L: string; realestateStat2V: string; realestateStat2L: string;
     agriLabel: string; agriTitle: string; agriOpp: string; agriCapital: string; agriReg: string; agriInst: string; agriAsian: string; agriStat1V: string; agriStat1L: string; agriStat2V: string; agriStat2L: string;
+    sovereigntyLabel: string; sovereigntyTitle: string; sovereigntyBody: string;
+    sov1Title: string; sov1Body: string; sov2Title: string; sov2Body: string;
+    sov3Title: string; sov3Body: string; sov4Title: string; sov4Body: string;
+    sov5Title: string; sov5Body: string;
   };
   // Partnerships page
   partnershipsPage: {
@@ -383,6 +393,21 @@ const translations: Record<Language, TranslationSet> = {
       submitBtn: 'Sign In to Portal', forgotPassword: 'Forgot credentials?',
       requestAccess: 'Request institutional access',
       accessDisclaimer: 'Access is reserved for verified institutional investors, sovereign entities, and credentialed research organizations.',
+      signupHeading: 'Request Institutional Access', signupSub: 'Create your account to access premium intelligence.', signupBtn: 'Create Institutional Account',
+      forgotHeading: 'Reset Credentials', forgotSub: 'Enter your institutional email to receive reset instructions.', forgotBtn: 'Send Reset Instructions',
+      leftPanelTitle: 'Sovereign-Grade Investment Intelligence Portal',
+      leftPanelDesc: 'Access institutional research on Senegal and ECOWAS investment opportunities, real world asset structures, and digital settlement frameworks.',
+      feature1: 'Deal Flow Intelligence & Pipeline Tracking', feature2: 'RWA & Tokenization Structuring Models',
+      feature3: 'Stablecoin & Digital Settlement Framework Papers', feature4: 'Institutional Investor Dossiers', feature5: 'Premium PDF-Ready Research Reports',
+      returnToPlatform: 'Return to Platform', signInTab: 'Sign In',
+      securePortalLabel: 'Secure Portal', passwordResetLabel: 'Password Reset',
+      fullNameLabel: 'Full Name', fullNamePlaceholder: 'Your full name',
+      institutionLabel: 'Institution', institutionPlaceholder: 'Your institution or fund name',
+      processing: 'Processing…', backToSignIn: '← Back to Sign In',
+      successReset: 'Password reset instructions have been sent to your institutional email. Please check your inbox.',
+      successSignup: 'Account created. Please check your email to verify your account before signing in.',
+      errorInvalidCredentials: 'Invalid email or password. Please check your credentials.',
+      errorPasswordLength: 'Password must be at least 8 characters.',
     },
     footer: {
       tagline: 'Senegal Capital Intelligence — Sovereign-Grade Investment Research',
@@ -512,6 +537,19 @@ const translations: Record<Language, TranslationSet> = {
       agriInst: 'Ministère de l\'Agriculture (PRACAS II), BOAD agricultural guarantee facilities, Agence de Régulation des Marchés (ARM), and FAO/IFAD co-investment programs.',
       agriAsian: 'Chinese agribusiness state enterprises, Singapore\'s Olam International, and Japanese trading houses (sogo shosha) active in West African food systems are the primary Asian partnership vector.',
       agriStat1V: '30%', agriStat1L: 'GDP Contribution — Agriculture', agriStat2V: '60%+', agriStat2L: 'Employed Population in Agri-sector',
+      sovereigntyLabel: 'Tokenization & Sovereign Development',
+      sovereigntyTitle: 'The Transformative Promise of Tokenization for West African Sovereignty',
+      sovereigntyBody: 'Tokenization of real world assets represents far more than a financial innovation — it is a structural pathway toward economic sovereignty, financial independence, and equitable development for Senegal and the broader ECOWAS region. By converting physical assets into programmable digital instruments, West African nations gain unprecedented control over their own resources, capital formation processes, and revenue distribution mechanisms.',
+      sov1Title: 'Liquidity Liberation & Capital Access',
+      sov1Body: 'Tokenization unlocks liquidity trapped in illiquid asset classes — infrastructure, real estate, mining concessions, and agricultural value chains. Fractional ownership enables Senegalese and ECOWAS assets to attract global capital at scale while retaining domestic control over asset governance. This represents a fundamental shift from dependency on foreign development finance toward self-directed capital formation, with secondary markets providing continuous price discovery and exit optionality previously unavailable to frontier market assets.',
+      sov2Title: 'New Financial Instruments & Market Sovereignty',
+      sov2Body: 'Digital asset structures enable the creation of entirely new financial instruments calibrated to West African economic realities: commodity-backed settlement tokens, infrastructure revenue-share certificates, agricultural yield tokens, and tourism fractional ownership units. These instruments bypass traditional intermediary structures that have historically extracted disproportionate value from African capital flows, replacing them with transparent, programmable, and auditable on-chain mechanisms that serve local economic interests.',
+      sov3Title: 'Financial Freedom & Resource Control',
+      sov3Body: 'Tokenization empowers Senegal and ECOWAS nations to maintain sovereign control over their natural resources, infrastructure assets, and development projects. Smart contract-enabled governance ensures that revenue flows, profit-sharing mechanisms, and reinvestment obligations are encoded directly into the asset structure — eliminating the opacity and information asymmetry that have historically characterized foreign resource extraction arrangements. Nations become architects of their own capital markets rather than price-takers in externally dominated financial systems.',
+      sov4Title: 'Community Revenue Sharing & Inclusive Development',
+      sov4Body: 'Programmable token structures enable direct revenue sharing with local communities affected by infrastructure development, mining operations, and agricultural commercialization. Smart contracts can automatically distribute a percentage of asset returns to community development funds, local government budgets, and social infrastructure programs — creating a transparent, accountable, and equitable mechanism for ensuring that economic growth translates into broad-based welfare improvement rather than concentrated elite capture.',
+      sov5Title: 'Independence & Self-Determined Development',
+      sov5Body: 'The ultimate promise of West African tokenization is a development path defined by the region itself — not dictated by external conditionality, foreign monetary policy dependence, or extractive capital arrangements. By building sovereign digital capital market infrastructure, Senegal positions itself as a pioneer of a new model: one where frontier economies leverage technology to achieve financial independence, attract investment on their own terms, and retain the value created by their resources, labor, and strategic geographic position within their own borders and for the benefit of their own citizens.',
     },
     partnershipsPage: {
       headerLabel: 'Institutional Ecosystem',
@@ -804,6 +842,21 @@ const translations: Record<Language, TranslationSet> = {
       submitBtn: 'Connexion au Portail', forgotPassword: 'Identifiants oubliés ?',
       requestAccess: 'Demander un accès institutionnel',
       accessDisclaimer: 'L\'accès est réservé aux investisseurs institutionnels vérifiés, aux entités souveraines et aux organisations de recherche accréditées.',
+      signupHeading: 'Demande d\'Accès Institutionnel', signupSub: 'Créez votre compte pour accéder à l\'intelligence premium.', signupBtn: 'Créer un Compte Institutionnel',
+      forgotHeading: 'Réinitialiser les Identifiants', forgotSub: 'Entrez votre email institutionnel pour recevoir les instructions de réinitialisation.', forgotBtn: 'Envoyer les Instructions',
+      leftPanelTitle: 'Portail d\'Intelligence Investissement Souverain',
+      leftPanelDesc: 'Accédez à la recherche institutionnelle sur les opportunités d\'investissement au Sénégal et en CEDEAO, les structures d\'actifs réels et les cadres de règlement numérique.',
+      feature1: 'Intelligence sur les Flux de Transactions', feature2: 'Modèles de Structuration ARR & Tokenisation',
+      feature3: 'Documents sur le Cadre de Règlement Numérique', feature4: 'Dossiers d\'Investisseurs Institutionnels', feature5: 'Rapports de Recherche Premium en PDF',
+      returnToPlatform: 'Retour à la Plateforme', signInTab: 'Connexion',
+      securePortalLabel: 'Portail Sécurisé', passwordResetLabel: 'Réinitialisation du Mot de Passe',
+      fullNameLabel: 'Nom Complet', fullNamePlaceholder: 'Votre nom complet',
+      institutionLabel: 'Institution', institutionPlaceholder: 'Nom de votre institution ou fonds',
+      processing: 'Traitement…', backToSignIn: '← Retour à la Connexion',
+      successReset: 'Les instructions de réinitialisation ont été envoyées à votre email institutionnel. Veuillez vérifier votre boîte de réception.',
+      successSignup: 'Compte créé. Veuillez vérifier votre email pour valider votre compte avant de vous connecter.',
+      errorInvalidCredentials: 'Email ou mot de passe invalide. Veuillez vérifier vos identifiants.',
+      errorPasswordLength: 'Le mot de passe doit contenir au moins 8 caractères.',
     },
     footer: {
       tagline: 'Sénégal Capital Intelligence — Recherche d\'Investissement Souverain',
@@ -933,6 +986,19 @@ const translations: Record<Language, TranslationSet> = {
       agriInst: 'Ministère de l\'Agriculture (PRACAS II), facilités de garantie agricole de la BOAD, Agence de Régulation des Marchés (ARM) et programmes de co-investissement FAO/FIDA.',
       agriAsian: 'Les entreprises d\'État agroalimentaires chinoises, Olam International de Singapour et les maisons de commerce japonaises (sogo shosha) actives dans les systèmes alimentaires ouest-africains sont le principal vecteur de partenariat asiatique.',
       agriStat1V: '30%', agriStat1L: 'Contribution au PIB — Agriculture', agriStat2V: '60%+', agriStat2L: 'Population Employée dans le Secteur Agricole',
+      sovereigntyLabel: 'Tokenisation & Développement Souverain',
+      sovereigntyTitle: 'La Promesse Transformatrice de la Tokenisation pour la Souveraineté Ouest-Africaine',
+      sovereigntyBody: 'La tokenisation des actifs du monde réel représente bien plus qu\'une innovation financière — c\'est un chemin structurel vers la souveraineté économique, l\'indépendance financière et le développement équitable pour le Sénégal et la région CEDEAO. En convertissant les actifs physiques en instruments numériques programmables, les nations ouest-africaines acquièrent un contrôle sans précédent sur leurs propres ressources, processus de formation du capital et mécanismes de distribution des revenus.',
+      sov1Title: 'Libération de la Liquidité & Accès au Capital',
+      sov1Body: 'La tokenisation libère la liquidité piégée dans des classes d\'actifs illiquides — infrastructures, immobilier, concessions minières et chaînes de valeur agricoles. La propriété fractionnée permet aux actifs sénégalais et de la CEDEAO d\'attirer du capital mondial à grande échelle tout en conservant le contrôle domestique sur la gouvernance des actifs. Cela représente un passage fondamental de la dépendance au financement du développement étranger vers une formation de capital auto-dirigée.',
+      sov2Title: 'Nouveaux Instruments Financiers & Souveraineté des Marchés',
+      sov2Body: 'Les structures d\'actifs numériques permettent la création d\'instruments financiers entièrement nouveaux calibrés aux réalités économiques ouest-africaines : tokens de règlement adossés aux matières premières, certificats de partage de revenus d\'infrastructure, tokens de rendement agricole et unités de propriété fractionnelle touristique. Ces instruments contournent les structures d\'intermédiation traditionnelles qui ont historiquement extrait une valeur disproportionnée des flux de capitaux africains.',
+      sov3Title: 'Liberté Financière & Contrôle des Ressources',
+      sov3Body: 'La tokenisation permet au Sénégal et aux nations de la CEDEAO de maintenir le contrôle souverain sur leurs ressources naturelles, actifs d\'infrastructure et projets de développement. La gouvernance par contrats intelligents garantit que les flux de revenus, les mécanismes de partage des bénéfices et les obligations de réinvestissement sont encodés directement dans la structure de l\'actif — éliminant l\'opacité et l\'asymétrie d\'information.',
+      sov4Title: 'Partage des Revenus Communautaires & Développement Inclusif',
+      sov4Body: 'Les structures de tokens programmables permettent le partage direct des revenus avec les communautés locales affectées par le développement d\'infrastructures, les opérations minières et la commercialisation agricole. Les contrats intelligents distribuent automatiquement un pourcentage des rendements aux fonds de développement communautaire et aux budgets des gouvernements locaux — créant un mécanisme transparent et équitable.',
+      sov5Title: 'Indépendance & Développement Auto-Déterminé',
+      sov5Body: 'La promesse ultime de la tokenisation ouest-africaine est une voie de développement définie par la région elle-même — non dictée par des conditionnalités externes, la dépendance à la politique monétaire étrangère ou des arrangements capitalistiques extractifs. En construisant une infrastructure de marché des capitaux numériques souveraine, le Sénégal se positionne comme pionnier d\'un nouveau modèle où les économies frontières exploitent la technologie pour atteindre l\'indépendance financière.',
     },
     partnershipsPage: {
       headerLabel: 'Écosystème Institutionnel',
@@ -1224,6 +1290,21 @@ const translations: Record<Language, TranslationSet> = {
       submitBtn: '登录门户', forgotPassword: '忘记凭证？',
       requestAccess: '申请机构访问权限',
       accessDisclaimer: '访问权限仅限于经验证的机构投资者、主权实体和授权研究机构。',
+      signupHeading: '申请机构访问权限', signupSub: '创建您的账户以访问高级情报。', signupBtn: '创建机构账户',
+      forgotHeading: '重置凭证', forgotSub: '输入您的机构邮箱以接收重置说明。', forgotBtn: '发送重置说明',
+      leftPanelTitle: '主权级投资情报门户',
+      leftPanelDesc: '访问塞内加尔和西非经共体投资机会的机构研究、实物资产结构和数字结算框架。',
+      feature1: '交易流情报与管道追踪', feature2: '实物资产与代币化结构模型',
+      feature3: '稳定币与数字结算框架文件', feature4: '机构投资者档案', feature5: '高级PDF研究报告',
+      returnToPlatform: '返回平台', signInTab: '登录',
+      securePortalLabel: '安全门户', passwordResetLabel: '密码重置',
+      fullNameLabel: '全名', fullNamePlaceholder: '您的全名',
+      institutionLabel: '机构', institutionPlaceholder: '您的机构或基金名称',
+      processing: '处理中…', backToSignIn: '← 返回登录',
+      successReset: '重置说明已发送到您的机构邮箱。请检查您的收件箱。',
+      successSignup: '账户已创建。请检查您的邮箱以验证账户后再登录。',
+      errorInvalidCredentials: '邮箱或密码无效。请检查您的凭证。',
+      errorPasswordLength: '密码必须至少8个字符。',
     },
     footer: {
       tagline: '塞内加尔资本情报——主权级投资研究',
@@ -1347,6 +1428,19 @@ const translations: Record<Language, TranslationSet> = {
       agriInst: '农业部（PRACAS II）、BOAD农业担保设施、市场监管署（ARM）和FAO/IFAD联合投资计划。',
       agriAsian: '中国国有农业企业、新加坡的Olam International和活跃在西非食品体系的日本贸易商社是主要的亚洲合作向量。',
       agriStat1V: '30%', agriStat1L: 'GDP贡献——农业', agriStat2V: '60%+', agriStat2L: '农业部门就业人口',
+      sovereigntyLabel: '代币化与主权发展',
+      sovereigntyTitle: '代币化对西非主权的变革性承诺',
+      sovereigntyBody: '实物资产的代币化远不止是一项金融创新——它是通往经济主权、金融独立和塞内加尔及更广泛西非经共体地区公平发展的结构性路径。通过将实物资产转化为可编程数字工具，西非国家获得了对自身资源、资本形成过程和收入分配机制前所未有的控制权。',
+      sov1Title: '流动性解放与资本准入',
+      sov1Body: '代币化释放了困在非流动资产类别中的流动性——基础设施、房地产、矿业特许权和农业价值链。分额所有权使塞内加尔和西非经共体资产能够大规模吸引全球资本，同时保持对资产治理的国内控制。这代表了从依赖外国发展融资向自主资本形成的根本转变，二级市场提供了前沿市场资产此前无法获得的持续价格发现和退出选择权。',
+      sov2Title: '新金融工具与市场主权',
+      sov2Body: '数字资产结构能够创造全新的金融工具，校准适应西非经济现实：大宗商品支撑的结算代币、基础设施收入分享证书、农业收益代币和旅游分额所有权单位。这些工具绕过了历来从非洲资本流中提取不成比例价值的传统中介结构，以透明、可编程和可审计的链上机制取而代之。',
+      sov3Title: '金融自由与资源控制',
+      sov3Body: '代币化使塞内加尔和西非经共体国家能够保持对自然资源、基础设施资产和发展项目的主权控制。智能合约驱动的治理确保收入流、利润分享机制和再投资义务直接编码在资产结构中——消除了历来外国资源开采安排中的不透明性和信息不对称。国家成为自身资本市场的建设者，而非外部主导金融体系中的价格接受者。',
+      sov4Title: '社区收入共享与包容性发展',
+      sov4Body: '可编程代币结构使基础设施开发、矿业运营和农业商业化影响到的当地社区能够直接分享收入。智能合约可以自动将资产回报的一定比例分配给社区发展基金、地方政府预算和社会基础设施计划——创造透明、负责任和公平的机制，确保经济增长转化为广泛的福利改善。',
+      sov5Title: '独立与自主发展道路',
+      sov5Body: '西非代币化的终极承诺是由该地区自身定义的发展道路——不受外部条件约束、不依赖外国货币政策、不受掠夺性资本安排的支配。通过建设主权数字资本市场基础设施，塞内加尔将自己定位为新模式的先驱：前沿经济体利用技术实现金融独立，按自己的条件吸引投资，并将其资源、劳动力和战略地理位置创造的价值留在自己的边界内，造福自己的公民。',
     },
     partnershipsPage: {
       headerLabel: '机构生态系统',
