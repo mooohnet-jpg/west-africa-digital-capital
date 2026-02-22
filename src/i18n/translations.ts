@@ -160,26 +160,20 @@ export interface TranslationSet {
   };
   // RWA page
   rwaPage: {
-    headerLabel: string;
-    headerTitle: string;
-    headerBody: string;
+    headerLabel: string; headerTitle: string; headerBody: string;
     assetClassLabel: string; assetClassValue: string; assetClassDesc: string;
     regStatusLabel: string; regStatusValue: string; regStatusDesc: string;
     instScopeLabel: string; instScopeValue: string; instScopeDesc: string;
-    strategicOpp: string;
-    capitalMarketImpact: string;
-    regConsiderations: string;
-    instAlignment: string;
-    asianPartnerAngle: string;
-    frameworkStatus: string;
-    structuralAnalysis: string;
-    regulatoryMapping: string;
-    institutionalOutreach: string;
-    dealStructuring: string;
-    stablecoinLabel: string;
-    stablecoinTitle: string;
-    stablecoinBody: string;
-    stablecoinBtn: string;
+    strategicOpp: string; capitalMarketImpact: string; regConsiderations: string;
+    instAlignment: string; asianPartnerAngle: string;
+    frameworkStatus: string; structuralAnalysis: string; regulatoryMapping: string;
+    institutionalOutreach: string; dealStructuring: string;
+    stablecoinLabel: string; stablecoinTitle: string; stablecoinBody: string; stablecoinBtn: string;
+    // subsection data
+    infraLabel: string; infraTitle: string; infraOpp: string; infraCapital: string; infraReg: string; infraInst: string; infraAsian: string; infraStat1V: string; infraStat1L: string; infraStat2V: string; infraStat2L: string;
+    miningLabel: string; miningTitle: string; miningOpp: string; miningCapital: string; miningReg: string; miningInst: string; miningAsian: string; miningStat1V: string; miningStat1L: string; miningStat2V: string; miningStat2L: string;
+    realestateLabel: string; realestateTitle: string; realestateOpp: string; realestateCapital: string; realestateReg: string; realestateInst: string; realestateAsian: string; realestateStat1V: string; realestateStat1L: string; realestateStat2V: string; realestateStat2L: string;
+    agriLabel: string; agriTitle: string; agriOpp: string; agriCapital: string; agriReg: string; agriInst: string; agriAsian: string; agriStat1V: string; agriStat1L: string; agriStat2V: string; agriStat2L: string;
   };
   // Partnerships page
   partnershipsPage: {
@@ -202,18 +196,20 @@ export interface TranslationSet {
   };
   // Insights page
   insightsPage: {
-    headerLabel: string;
-    headerTitle: string;
-    headerBody: string;
+    headerLabel: string; headerTitle: string; headerBody: string;
     remittancesLabel: string; remittancesValue: string; remittancesDesc: string;
     frictionLabel: string; frictionValue: string; frictionDesc: string;
     tradeLabel: string; tradeValue: string; tradeDesc: string;
-    institutionalNote: string;
-    institutionalNoteBody: string;
-    alignmentFramework: string;
-    premiumTitle: string;
-    premiumBody: string;
-    premiumBtn: string;
+    institutionalNote: string; institutionalNoteBody: string; alignmentFramework: string;
+    premiumTitle: string; premiumBody: string; premiumBtn: string;
+    // stablecoin sections
+    sec1Title: string; sec1Body: string; sec1Callout: string;
+    sec2Title: string; sec2Body: string; sec2Callout: string;
+    sec3Title: string; sec3Body: string; sec3Callout: string;
+    sec4Title: string; sec4Body: string; sec4Callout: string;
+    sec5Title: string; sec5Body: string; sec5Callout: string;
+    // alignment items
+    align1: string; align2: string; align3: string; align4: string;
   };
   // Leadership page
   leadershipPage: {
@@ -459,6 +455,34 @@ const translations: Record<Language, TranslationSet> = {
       stablecoinTitle: 'Stablecoin & Cross-Border Settlement Framework Analysis',
       stablecoinBody: 'A dedicated analytical framework covering stablecoin remittance structures, intra-ECOWAS trade settlement rails, USD-backed vs commodity-backed settlement concepts, and BCEAO compliance alignment.',
       stablecoinBtn: 'Read Settlement Framework Analysis',
+      infraLabel: 'A — Infrastructure Tokenization', infraTitle: 'Energy, Ports & Logistics Corridor Tokenization',
+      infraOpp: 'The tokenization of large-scale infrastructure assets — gas-to-power projects, deepwater port concessions, and regional logistics corridors — presents a structurally distinct pathway to broaden the investor base for assets that have historically been accessible only to development finance institutions and large sovereign funds.',
+      infraCapital: 'Fractional participation enables pension funds, family offices, and institutional investors in Asia and the Gulf to access long-duration infrastructure returns with liquidity optionality. Secondary market development for tokenized infrastructure bonds is an emerging but high-potential capital market innovation.',
+      infraReg: 'Regulatory frameworks for tokenized securities remain at an early stage across UEMOA jurisdiction. Conceptual alignment with BCEAO digital asset consultation frameworks and the OHADA commercial law modernization agenda will be necessary. Sandbox mechanisms are being explored.',
+      infraInst: 'BCEAO digital payment research, Ministère des Infrastructures, BOAD infrastructure bond programs, and the West Africa Infrastructure Development Fund provide the institutional architecture for structured engagement.',
+      infraAsian: 'Hong Kong SFC tokenization frameworks and Singapore MAS Project Guardian provide regulatory precedents. Chinese infrastructure finance institutions (AIIB, Exim Bank) and Singaporean family office capital have expressed analytical interest in West African infrastructure tokenized structures.',
+      infraStat1V: '$4.2B', infraStat1L: 'GTA LNG Capex', infraStat2V: '700km', infraStat2L: 'Atlantic Coastline Asset Base',
+      miningLabel: 'B — Mining & Commodity-Backed Structures', miningTitle: 'Tokenized Gold Output & Structured Offtake Financing',
+      miningOpp: 'Senegal\'s gold production capacity and ECOWAS\'s broader critical mineral endowment create a basis for commodity-backed digital instruments. Tokenized gold output certificates, structured offtake financing with embedded digital settlement, and blended finance integration with multilateral guarantee facilities represent a convergence of traditional commodity finance and digital capital markets architecture.',
+      miningCapital: 'Commodity-backed digital tokens provide transparent, auditable asset backing for structured notes that can attract impact-aligned capital and diversified institutional allocation. Yield enhancement through royalty streaming and offtake prepayment structures improves risk-adjusted returns relative to plain-vanilla debt.',
+      miningReg: 'Commodity-backed token structures must navigate BCEAO foreign exchange regulations, UEMOA cross-border capital flow rules, and LBMA or equivalent commodity certification standards. Legal opinion and regulatory no-action frameworks are prerequisites.',
+      miningInst: 'Ministère des Mines, Code Minier framework, BOAD blended finance guarantees, and multilateral development bank co-financing facilities (AfDB, World Bank IFC) provide the institutional support architecture.',
+      miningAsian: 'Singapore-based commodity trading firms, Hong Kong-listed gold streaming entities, and Chinese state-linked mining investment vehicles are among the potential co-investors in structured commodity-backed West African asset programs.',
+      miningStat1V: '2.8M T', miningStat1L: 'Annual Phosphate Capacity', miningStat2V: '18T', miningStat2L: 'Annual Gold Production',
+      realestateLabel: 'C — Real Estate & Tourism Tokenization', realestateTitle: 'Mixed-Use Development & Eco-Resort Fractional Models',
+      realestateOpp: 'The Petite Côte tourism corridor, Saly resort zone, and Diamniadio urban development area present institutional-grade real estate assets amenable to fractional ownership structures enabled by distributed ledger technology.',
+      realestateCapital: 'Fractional real estate ownership lowers minimum investment thresholds, enabling broader participation from retail and family office capital alongside institutional anchors.',
+      realestateReg: 'Senegalese property law and land title registration frameworks (Plan Foncier Rural) are evolving. Tokenized real estate requires clear legal mapping of on-chain ownership to civil law title rights.',
+      realestateInst: 'APIX, Ministère de l\'Urbanisme, Caisse des Dépôts et Consignations (CDC) Sénégal, and institutional developers active in Diamniadio provide the investment facilitation ecosystem.',
+      realestateAsian: 'Chinese hospitality groups (BTG Hotels, Jinjiang), Singaporean real estate investment managers, and Hong Kong-based family offices with African exposure are active observers of Senegalese premium real estate development.',
+      realestateStat1V: '8%', realestateStat1L: 'Prime Yield — Dakar CBD', realestateStat2V: '850km²', realestateStat2L: 'Petite Côte Development Zone',
+      agriLabel: 'D — Agricultural Value Chain Digitalization', agriTitle: 'Digital Finance Integration Across Agri Value Chains',
+      agriOpp: 'The digitalization of Senegal\'s agricultural value chains — from smallholder production data through to export logistics and commodity price discovery — creates the infrastructure backbone for structured agricultural finance.',
+      agriCapital: 'Digital agricultural finance infrastructure reduces information asymmetry, lowers transaction costs, and enables institutional capital to flow into agricultural lending at scale through intermediated structures.',
+      agriReg: 'BCEAO mobile money frameworks, UEMOA agricultural finance regulations, and national commodity exchange development policies provide the conceptual regulatory environment.',
+      agriInst: 'Ministère de l\'Agriculture (PRACAS II), BOAD agricultural guarantee facilities, Agence de Régulation des Marchés (ARM), and FAO/IFAD co-investment programs.',
+      agriAsian: 'Chinese agribusiness state enterprises, Singapore\'s Olam International, and Japanese trading houses (sogo shosha) active in West African food systems are the primary Asian partnership vector.',
+      agriStat1V: '30%', agriStat1L: 'GDP Contribution — Agriculture', agriStat2V: '60%+', agriStat2L: 'Employed Population in Agri-sector',
     },
     partnershipsPage: {
       headerLabel: 'Institutional Ecosystem',
@@ -490,6 +514,22 @@ const translations: Record<Language, TranslationSet> = {
       premiumTitle: 'Full Framework Papers',
       premiumBody: 'Complete analytical papers on digital settlement architecture, including regulatory mapping and institutional structuring models, are available in the premium research portal.',
       premiumBtn: 'Access Framework Papers',
+      sec1Title: 'Stablecoins for Remittances',
+      sec1Body: 'West Africa receives approximately $25 billion in remittances annually, with Senegal accounting for an estimated $2.7 billion. Traditional remittance corridors are characterized by high transaction costs (average 7–9% fee across key corridors) and multi-day settlement times. Stablecoin-mediated remittance rails — operating on compliant, regulated blockchain infrastructure — present a structurally superior alternative: near-instant settlement, sub-1% transaction costs at scale, and full transparency for compliance monitoring.',
+      sec1Callout: 'The institutional case rests not on technology novelty but on measurable welfare improvement and margin compression opportunity in a high-volume, high-frequency payment flow.',
+      sec2Title: 'Intra-ECOWAS Trade Settlement Rails',
+      sec2Body: 'Intra-regional trade within ECOWAS represents approximately 15% of total trade volume — well below potential given geographic proximity and integration mandates. A significant portion of this shortfall is attributable to settlement friction: correspondent banking delays, FX conversion costs across multiple currencies (CFA franc, Ghanaian cedi, Nigerian naira, Gambian dalasi), and limited cross-border payment infrastructure. Digital settlement rails — whether stablecoin-based or CBDC-mediated — offer a structural solution to settlement friction.',
+      sec2Callout: 'BCEAO\'s digital currency research and the ECOWAS payment system integration agenda provide the institutional framework within which digital settlement innovation is expected to occur.',
+      sec3Title: 'USD-Backed vs Commodity-Backed Settlement Concepts',
+      sec3Body: 'Two conceptual models for ECOWAS-aligned digital settlement instruments merit analytical consideration. USD-backed stablecoins (Tether/USDT, Circle/USDC) provide settlement certainty and liquidity depth but introduce dependency on USD monetary policy and US financial system access. Commodity-backed settlement instruments — theoretically collateralized by West African gold, phosphate, or energy assets — present a regional sovereignty logic but face significant practical challenges: valuation mechanisms, custody infrastructure, and liquidity provision at scale.',
+      sec3Callout: 'The practical near-term pathway is likely a hybrid architecture: USD-backed instruments for international trade settlement, with commodity-backed structures as a longer-term, sovereignty-focused innovation track.',
+      sec4Title: 'Compliance Alignment & Regional Banking Frameworks',
+      sec4Body: 'Any digital settlement framework operating within ECOWAS jurisdictions must align with BCEAO EME (Electronic Money Issuer) regulations, GIABA (Inter-Governmental Action Group Against Money Laundering) AML standards, and national financial intelligence unit frameworks. Institutional-grade compliance architecture — including KYC/KYB, transaction monitoring, and sanctions screening — is a non-negotiable prerequisite for regulated deployment.',
+      sec4Callout: 'The compliance architecture for digital settlement is as much a competitive advantage as the settlement technology itself — institutions that invest early in regulatory alignment will capture disproportionate market positioning.',
+      sec5Title: 'Institutional-Grade Custody & Transparency Models',
+      sec5Body: 'For sovereign entities, central banks, and institutional investors to engage with digital settlement infrastructure, institutional-grade custody solutions — cold storage, multi-signature authorization, independent audit, and proof-of-reserve mechanisms — are essential trust infrastructure. Leading custodians operating in compliant digital asset frameworks provide the archetype for West Africa-relevant custody models.',
+      sec5Callout: 'Custody transparency, real-time proof-of-reserve reporting, and institutional-grade insurance coverage are the foundations of sovereign confidence in digital settlement infrastructure.',
+      align1: 'BCEAO Digital Currency Research', align2: 'ECOWAS Payment Interoperability', align3: 'GIABA AML Standards', align4: 'UEMOA Financial Inclusion',
     },
     leadershipPage: {
       headerLabel: 'Institutional Context',
@@ -719,6 +759,34 @@ const translations: Record<Language, TranslationSet> = {
       stablecoinTitle: 'Analyse du Cadre de Règlement par Stablecoin & Transfrontalier',
       stablecoinBody: 'Un cadre analytique dédié couvrant les structures de transfert de fonds par stablecoin, les rails de règlement commercial intra-CEDEAO, les concepts de règlement adossés à l\'USD vs aux matières premières, et l\'alignement de conformité BCEAO.',
       stablecoinBtn: 'Lire l\'Analyse du Cadre de Règlement',
+      infraLabel: 'A — Tokenisation d\'Infrastructure', infraTitle: 'Tokenisation des Corridors Énergie, Ports & Logistique',
+      infraOpp: 'La tokenisation d\'actifs d\'infrastructure à grande échelle — projets de conversion gaz-électricité, concessions portuaires en eau profonde et corridors logistiques régionaux — ouvre une voie structurellement distincte pour élargir la base d\'investisseurs pour des actifs historiquement accessibles uniquement aux institutions de financement du développement et aux grands fonds souverains.',
+      infraCapital: 'La participation fractionnée permet aux fonds de pension, family offices et investisseurs institutionnels d\'Asie et du Golfe d\'accéder à des rendements d\'infrastructure de longue durée avec une optionalité de liquidité. Le développement de marchés secondaires pour les obligations d\'infrastructure tokenisées est une innovation émergente mais à fort potentiel.',
+      infraReg: 'Les cadres réglementaires pour les titres tokenisés en sont encore à un stade précoce dans la juridiction UEMOA. Un alignement conceptuel avec les cadres de consultation BCEAO sur les actifs numériques et l\'agenda de modernisation du droit commercial OHADA sera nécessaire.',
+      infraInst: 'La recherche BCEAO sur les paiements numériques, le Ministère des Infrastructures, les programmes d\'obligations d\'infrastructure de la BOAD et le Fonds de Développement des Infrastructures d\'Afrique de l\'Ouest fournissent l\'architecture institutionnelle.',
+      infraAsian: 'Les cadres de tokenisation de la SFC de Hong Kong et le Project Guardian de la MAS de Singapour fournissent des précédents réglementaires. Les institutions de financement d\'infrastructure chinoises (AIIB, Exim Bank) et le capital des family offices singapouriens ont exprimé un intérêt analytique.',
+      infraStat1V: '4,2Md$', infraStat1L: 'Capex GTA LNG', infraStat2V: '700km', infraStat2L: 'Base d\'Actifs du Littoral Atlantique',
+      miningLabel: 'B — Structures Minières & Adossées aux Matières Premières', miningTitle: 'Production d\'Or Tokenisée & Financement d\'Offtake Structuré',
+      miningOpp: 'La capacité de production aurifère du Sénégal et la dotation plus large de la CEDEAO en minéraux critiques créent une base pour des instruments numériques adossés aux matières premières.',
+      miningCapital: 'Les tokens numériques adossés aux matières premières fournissent un soutien d\'actifs transparent et auditable pour des notes structurées pouvant attirer du capital aligné sur l\'impact et une allocation institutionnelle diversifiée.',
+      miningReg: 'Les structures de tokens adossées aux matières premières doivent naviguer les réglementations de change de la BCEAO, les règles de flux de capitaux transfrontaliers de l\'UEMOA et les normes de certification LBMA ou équivalentes.',
+      miningInst: 'Le Ministère des Mines, le cadre du Code Minier, les garanties de finance mixte de la BOAD et les facilités de cofinancement des banques multilatérales de développement (BAD, Banque Mondiale IFC).',
+      miningAsian: 'Les sociétés de négoce de matières premières basées à Singapour, les entités de streaming aurifère cotées à Hong Kong et les véhicules d\'investissement minier liés à l\'État chinois figurent parmi les co-investisseurs potentiels.',
+      miningStat1V: '2,8M T', miningStat1L: 'Capacité Annuelle de Phosphate', miningStat2V: '18T', miningStat2L: 'Production Annuelle d\'Or',
+      realestateLabel: 'C — Tokenisation Immobilière & Touristique', realestateTitle: 'Développement Mixte & Modèles Fractionnels d\'Éco-Resort',
+      realestateOpp: 'Le corridor touristique de la Petite Côte, la zone balnéaire de Saly et la zone de développement urbain de Diamniadio présentent des actifs immobiliers de qualité institutionnelle adaptés à des structures de propriété fractionnée.',
+      realestateCapital: 'La propriété immobilière fractionnée abaisse les seuils d\'investissement minimum, permettant une participation plus large du capital retail et des family offices aux côtés d\'ancres institutionnelles.',
+      realestateReg: 'Le droit de la propriété sénégalais et les cadres d\'enregistrement des titres fonciers (Plan Foncier Rural) sont en évolution. L\'immobilier tokenisé nécessite une cartographie juridique claire de la propriété on-chain vers les droits de titre en droit civil.',
+      realestateInst: 'APIX, Ministère de l\'Urbanisme, Caisse des Dépôts et Consignations (CDC) Sénégal et les promoteurs institutionnels actifs à Diamniadio.',
+      realestateAsian: 'Les groupes hôteliers chinois (BTG Hotels, Jinjiang), les gestionnaires d\'investissement immobilier singapouriens et les family offices de Hong Kong avec une exposition africaine sont des observateurs actifs.',
+      realestateStat1V: '8%', realestateStat1L: 'Rendement Prime — Dakar CBD', realestateStat2V: '850km²', realestateStat2L: 'Zone de Développement Petite Côte',
+      agriLabel: 'D — Numérisation de la Chaîne de Valeur Agricole', agriTitle: 'Intégration de la Finance Numérique dans les Chaînes de Valeur Agricoles',
+      agriOpp: 'La numérisation des chaînes de valeur agricoles du Sénégal — des données de production des petits exploitants à la logistique d\'exportation et à la découverte des prix des matières premières — crée l\'épine dorsale infrastructurelle du financement agricole structuré.',
+      agriCapital: 'L\'infrastructure de finance agricole numérique réduit l\'asymétrie d\'information, abaisse les coûts de transaction et permet au capital institutionnel de s\'investir dans le prêt agricole à grande échelle.',
+      agriReg: 'Les cadres de monnaie mobile de la BCEAO, les réglementations de finance agricole de l\'UEMOA et les politiques nationales de développement des bourses de matières premières fournissent l\'environnement réglementaire conceptuel.',
+      agriInst: 'Ministère de l\'Agriculture (PRACAS II), facilités de garantie agricole de la BOAD, Agence de Régulation des Marchés (ARM) et programmes de co-investissement FAO/FIDA.',
+      agriAsian: 'Les entreprises d\'État agroalimentaires chinoises, Olam International de Singapour et les maisons de commerce japonaises (sogo shosha) actives dans les systèmes alimentaires ouest-africains sont le principal vecteur de partenariat asiatique.',
+      agriStat1V: '30%', agriStat1L: 'Contribution au PIB — Agriculture', agriStat2V: '60%+', agriStat2L: 'Population Employée dans le Secteur Agricole',
     },
     partnershipsPage: {
       headerLabel: 'Écosystème Institutionnel',
@@ -750,6 +818,22 @@ const translations: Record<Language, TranslationSet> = {
       premiumTitle: 'Documents Complets du Cadre',
       premiumBody: 'Les documents analytiques complets sur l\'architecture de règlement numérique, y compris la cartographie réglementaire et les modèles de structuration institutionnelle, sont disponibles dans le portail de recherche premium.',
       premiumBtn: 'Accéder aux Documents du Cadre',
+      sec1Title: 'Stablecoins pour les Transferts de Fonds',
+      sec1Body: 'L\'Afrique de l\'Ouest reçoit environ 25 milliards de dollars de transferts de fonds par an, le Sénégal en représentant environ 2,7 milliards. Les corridors de transfert traditionnels se caractérisent par des coûts de transaction élevés (frais moyens de 7 à 9 %) et des délais de règlement de plusieurs jours. Les rails de transfert médiés par stablecoin — opérant sur une infrastructure blockchain conforme et réglementée — présentent une alternative structurellement supérieure.',
+      sec1Callout: 'L\'argumentaire institutionnel ne repose pas sur la nouveauté technologique mais sur l\'amélioration mesurable du bien-être et l\'opportunité de compression des marges dans un flux de paiement à haut volume et haute fréquence.',
+      sec2Title: 'Rails de Règlement Commercial Intra-CEDEAO',
+      sec2Body: 'Le commerce intra-régional au sein de la CEDEAO représente environ 15 % du volume commercial total — bien en deçà du potentiel compte tenu de la proximité géographique et des mandats d\'intégration. Une part significative de ce déficit est attribuable à la friction de règlement. Les rails de règlement numérique — qu\'ils soient basés sur des stablecoins ou médiés par des CBDC — offrent une solution structurelle.',
+      sec2Callout: 'La recherche de la BCEAO sur les monnaies numériques et l\'agenda d\'intégration des systèmes de paiement CEDEAO fournissent le cadre institutionnel dans lequel l\'innovation en matière de règlement numérique devrait se produire.',
+      sec3Title: 'Concepts de Règlement Adossés à l\'USD vs aux Matières Premières',
+      sec3Body: 'Deux modèles conceptuels d\'instruments de règlement numérique alignés sur la CEDEAO méritent une considération analytique. Les stablecoins adossés à l\'USD offrent certitude de règlement et profondeur de liquidité mais introduisent une dépendance à la politique monétaire américaine. Les instruments adossés aux matières premières présentent une logique de souveraineté régionale mais font face à des défis pratiques significatifs.',
+      sec3Callout: 'La voie pratique à court terme est probablement une architecture hybride : instruments adossés à l\'USD pour le règlement commercial international, avec des structures adossées aux matières premières comme piste d\'innovation à plus long terme.',
+      sec4Title: 'Alignement de Conformité & Cadres Bancaires Régionaux',
+      sec4Body: 'Tout cadre de règlement numérique opérant dans les juridictions CEDEAO doit s\'aligner sur les réglementations EME de la BCEAO, les normes AML du GIABA et les cadres des unités nationales de renseignement financier. L\'architecture de conformité de qualité institutionnelle est un prérequis non négociable.',
+      sec4Callout: 'L\'architecture de conformité pour le règlement numérique est autant un avantage concurrentiel que la technologie de règlement elle-même — les institutions qui investissent tôt dans l\'alignement réglementaire captureront un positionnement de marché disproportionné.',
+      sec5Title: 'Modèles de Custody & Transparence de Qualité Institutionnelle',
+      sec5Body: 'Pour que les entités souveraines, les banques centrales et les investisseurs institutionnels s\'engagent avec l\'infrastructure de règlement numérique, des solutions de custody de qualité institutionnelle — stockage à froid, autorisation multi-signature, audit indépendant et mécanismes de preuve de réserves — sont une infrastructure de confiance essentielle.',
+      sec5Callout: 'La transparence de custody, le reporting en temps réel de preuve de réserves et la couverture d\'assurance de qualité institutionnelle sont les fondements de la confiance souveraine dans l\'infrastructure de règlement numérique.',
+      align1: 'Recherche BCEAO sur les Monnaies Numériques', align2: 'Interopérabilité des Paiements CEDEAO', align3: 'Normes AML du GIABA', align4: 'Inclusion Financière UEMOA',
     },
     leadershipPage: {
       headerLabel: 'Contexte Institutionnel',
@@ -972,6 +1056,34 @@ const translations: Record<Language, TranslationSet> = {
       stablecoinTitle: '稳定币与跨境结算框架分析',
       stablecoinBody: '专门分析框架，涵盖稳定币汇款结构、西非经共体内贸易结算轨道、美元支撑与大宗商品支撑结算概念，以及BCEAO合规对齐。',
       stablecoinBtn: '阅读结算框架分析',
+      infraLabel: 'A — 基础设施代币化', infraTitle: '能源、港口与物流走廊代币化',
+      infraOpp: '大型基础设施资产的代币化——燃气发电项目、深水港特许经营和区域物流走廊——为扩大投资者基础提供了结构上独特的途径，这些资产历来仅对发展金融机构和大型主权基金开放。',
+      infraCapital: '分额参与使养老基金、家族办公室和亚洲及海湾地区的机构投资者能够获得具有流动性期权的长期基础设施回报。代币化基础设施债券的二级市场发展是一项新兴但高潜力的资本市场创新。',
+      infraReg: '代币化证券的监管框架在UEMOA管辖范围内仍处于早期阶段。需要与BCEAO数字资产咨询框架和OHADA商法现代化议程进行概念对齐。正在探索沙盒机制。',
+      infraInst: 'BCEAO数字支付研究、基础设施部、BOAD基础设施债券计划和西非基础设施发展基金提供了结构化参与的制度架构。',
+      infraAsian: '香港证监会代币化框架和新加坡金管局Project Guardian提供了监管先例。中国基础设施融资机构（亚投行、进出口银行）和新加坡家族办公室资本已表达了分析兴趣。',
+      infraStat1V: '42亿美元', infraStat1L: 'GTA液化天然气资本支出', infraStat2V: '700公里', infraStat2L: '大西洋海岸线资产基础',
+      miningLabel: 'B — 矿业与大宗商品支撑结构', miningTitle: '代币化黄金产出与结构化购买融资',
+      miningOpp: '塞内加尔的黄金生产能力和西非经共体更广泛的关键矿产禀赋为大宗商品支撑的数字工具创造了基础。代币化黄金产出证书、嵌入数字结算的结构化购买融资，以及与多边担保设施的混合融资整合，代表了传统大宗商品金融和数字资本市场架构的融合。',
+      miningCapital: '大宗商品支撑的数字代币为结构化票据提供透明、可审计的资产支撑，能够吸引影响力导向的资本和多元化的机构配置。',
+      miningReg: '大宗商品支撑的代币结构必须应对BCEAO外汇法规、UEMOA跨境资本流动规则以及LBMA或同等大宗商品认证标准。',
+      miningInst: '矿业部、矿业法典框架、BOAD混合融资担保以及多边开发银行联合融资设施（非洲开发银行、世界银行IFC）提供机构支持架构。',
+      miningAsian: '新加坡大宗商品贸易公司、香港上市黄金流媒体实体和中国国有矿业投资工具是西非结构化大宗商品支撑资产计划的潜在共同投资者。',
+      miningStat1V: '280万吨', miningStat1L: '年磷酸盐产能', miningStat2V: '18吨', miningStat2L: '年黄金产量',
+      realestateLabel: 'C — 房地产与旅游代币化', realestateTitle: '混合用途开发与生态度假村分额模型',
+      realestateOpp: 'Petite Côte旅游走廊、Saly度假区和Diamniadio城市发展区呈现出适合通过分布式账本技术实现分额所有权结构的机构级房地产资产。',
+      realestateCapital: '分额房地产所有权降低了最低投资门槛，使零售和家族办公室资本能够与机构锚点一起更广泛地参与。',
+      realestateReg: '塞内加尔财产法和土地产权登记框架（农村土地计划）正在演变。代币化房地产需要将链上所有权清晰地法律映射到民法产权。',
+      realestateInst: 'APIX、城市规划部、塞内加尔存款与托管基金（CDC）以及活跃在Diamniadio的机构开发商提供投资促进生态系统。',
+      realestateAsian: '中国酒店集团（BTG Hotels、锦江）、新加坡房地产投资管理人和具有非洲敞口的香港家族办公室是塞内加尔优质房地产开发的活跃观察者。',
+      realestateStat1V: '8%', realestateStat1L: '优质收益率——达喀尔CBD', realestateStat2V: '850km²', realestateStat2L: 'Petite Côte开发区',
+      agriLabel: 'D — 农业价值链数字化', agriTitle: '农业价值链中的数字金融整合',
+      agriOpp: '塞内加尔农业价值链的数字化——从小农生产数据到出口物流和大宗商品价格发现——为结构化农业金融创造了基础设施骨干。',
+      agriCapital: '数字农业金融基础设施减少了信息不对称，降低了交易成本，使机构资本能够通过中介结构大规模流入农业贷款。',
+      agriReg: 'BCEAO移动支付框架、UEMOA农业金融法规和国家大宗商品交易所发展政策提供了概念性监管环境。',
+      agriInst: '农业部（PRACAS II）、BOAD农业担保设施、市场监管署（ARM）和FAO/IFAD联合投资计划。',
+      agriAsian: '中国国有农业企业、新加坡的Olam International和活跃在西非食品体系的日本贸易商社是主要的亚洲合作向量。',
+      agriStat1V: '30%', agriStat1L: 'GDP贡献——农业', agriStat2V: '60%+', agriStat2L: '农业部门就业人口',
     },
     partnershipsPage: {
       headerLabel: '机构生态系统',
@@ -1003,6 +1115,22 @@ const translations: Record<Language, TranslationSet> = {
       premiumTitle: '完整框架文件',
       premiumBody: '关于数字结算架构的完整分析文件，包括监管映射和机构结构化模型，可在高级研究门户中获取。',
       premiumBtn: '访问框架文件',
+      sec1Title: '用于汇款的稳定币',
+      sec1Body: '西非每年收到约250亿美元的汇款，其中塞内加尔约占27亿美元。传统汇款走廊以高交易成本（关键走廊平均7-9%的费用）和多日结算时间为特征。基于稳定币的汇款轨道——在合规、受监管的区块链基础设施上运行——提供了结构上更优越的替代方案。',
+      sec1Callout: '机构论证不在于技术新颖性，而在于可衡量的福利改善和高频高量支付流中的利润压缩机会。',
+      sec2Title: '西非经共体内贸易结算轨道',
+      sec2Body: '西非经共体内部区域内贸易约占总贸易量的15%——考虑到地理邻近性和一体化授权，远低于潜力。这一缺口的很大一部分可归因于结算摩擦。数字结算轨道——无论是基于稳定币还是CBDC介导——为结算摩擦提供了结构性解决方案。',
+      sec2Callout: 'BCEAO的数字货币研究和西非经共体支付系统一体化议程提供了数字结算创新预期发生的制度框架。',
+      sec3Title: '美元支撑与大宗商品支撑结算概念',
+      sec3Body: '两种与西非经共体对齐的数字结算工具概念模型值得分析考虑。美元支撑的稳定币提供结算确定性和流动性深度，但引入了对美元货币政策的依赖。大宗商品支撑的结算工具呈现区域主权逻辑，但面临重大实际挑战。',
+      sec3Callout: '实际的近期路径可能是混合架构：用于国际贸易结算的美元支撑工具，以及作为更长期、主权导向创新轨道的大宗商品支撑结构。',
+      sec4Title: '合规对齐与区域银行框架',
+      sec4Body: '任何在西非经共体管辖范围内运营的数字结算框架都必须与BCEAO EME法规、GIABA反洗钱标准和国家金融情报单位框架保持一致。机构级合规架构是受监管部署的不可协商的先决条件。',
+      sec4Callout: '数字结算的合规架构与结算技术本身一样具有竞争优势——早期投资于监管对齐的机构将获得不成比例的市场定位。',
+      sec5Title: '机构级托管与透明度模型',
+      sec5Body: '为使主权实体、中央银行和机构投资者参与数字结算基础设施，机构级托管解决方案——冷存储、多签名授权、独立审计和储备证明机制——是必不可少的信任基础设施。',
+      sec5Callout: '托管透明度、实时储备证明报告和机构级保险覆盖是主权对数字结算基础设施信心的基石。',
+      align1: 'BCEAO数字货币研究', align2: '西非经共体支付互操作性', align3: 'GIABA反洗钱标准', align4: 'UEMOA金融包容',
     },
     leadershipPage: {
       headerLabel: '机构背景',

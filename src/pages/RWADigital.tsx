@@ -6,60 +6,40 @@ import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import rwaImage from '@/assets/rwa-digital.jpg';
 
-const subsections = [
-  {
-    id: 'infrastructure',
-    label: 'A — Infrastructure Tokenization',
-    title: 'Energy, Ports & Logistics Corridor Tokenization',
-    opportunity: 'The tokenization of large-scale infrastructure assets — gas-to-power projects, deepwater port concessions, and regional logistics corridors — presents a structurally distinct pathway to broaden the investor base for assets that have historically been accessible only to development finance institutions and large sovereign funds.',
-    capitalImpact: 'Fractional participation enables pension funds, family offices, and institutional investors in Asia and the Gulf to access long-duration infrastructure returns with liquidity optionality. Secondary market development for tokenized infrastructure bonds is an emerging but high-potential capital market innovation.',
-    regulatory: 'Regulatory frameworks for tokenized securities remain at an early stage across UEMOA jurisdiction. Conceptual alignment with BCEAO digital asset consultation frameworks and the OHADA commercial law modernization agenda will be necessary. Sandbox mechanisms are being explored.',
-    institutional: 'BCEAO digital payment research, Ministère des Infrastructures, BOAD infrastructure bond programs, and the West Africa Infrastructure Development Fund provide the institutional architecture for structured engagement.',
-    asian: 'Hong Kong SFC tokenization frameworks and Singapore MAS Project Guardian provide regulatory precedents. Chinese infrastructure finance institutions (AIIB, Exim Bank) and Singaporean family office capital have expressed analytical interest in West African infrastructure tokenized structures.',
-    stats: [{ value: '$4.2B', label: 'GTA LNG Capex' }, { value: '700km', label: 'Atlantic Coastline Asset Base' }],
-    locked: false,
-  },
-  {
-    id: 'mining',
-    label: 'B — Mining & Commodity-Backed Structures',
-    title: 'Tokenized Gold Output & Structured Offtake Financing',
-    opportunity: 'Senegal\'s gold production capacity and ECOWAS\'s broader critical mineral endowment create a basis for commodity-backed digital instruments. Tokenized gold output certificates, structured offtake financing with embedded digital settlement, and blended finance integration with multilateral guarantee facilities represent a convergence of traditional commodity finance and digital capital markets architecture.',
-    capitalImpact: 'Commodity-backed digital tokens provide transparent, auditable asset backing for structured notes that can attract impact-aligned capital and diversified institutional allocation. Yield enhancement through royalty streaming and offtake prepayment structures improves risk-adjusted returns relative to plain-vanilla debt.',
-    regulatory: 'Commodity-backed token structures must navigate BCEAO foreign exchange regulations, UEMOA cross-border capital flow rules, and LBMA or equivalent commodity certification standards. Legal opinion and regulatory no-action frameworks are prerequisites.',
-    institutional: 'Ministère des Mines, Code Minier framework, BOAD blended finance guarantees, and multilateral development bank co-financing facilities (AfDB, World Bank IFC) provide the institutional support architecture.',
-    asian: 'Singapore-based commodity trading firms, Hong Kong-listed gold streaming entities, and Chinese state-linked mining investment vehicles are among the potential co-investors in structured commodity-backed West African asset programs.',
-    stats: [{ value: '2.8M T', label: 'Annual Phosphate Capacity' }, { value: '18T', label: 'Annual Gold Production' }],
-    locked: false,
-  },
-  {
-    id: 'realestate',
-    label: 'C — Real Estate & Tourism Tokenization',
-    title: 'Mixed-Use Development & Eco-Resort Fractional Models',
-    opportunity: 'The Petite Côte tourism corridor, Saly resort zone, and Diamniadio urban development area present institutional-grade real estate assets amenable to fractional ownership structures enabled by distributed ledger technology.',
-    capitalImpact: 'Fractional real estate ownership lowers minimum investment thresholds, enabling broader participation from retail and family office capital alongside institutional anchors.',
-    regulatory: 'Senegalese property law and land title registration frameworks (Plan Foncier Rural) are evolving. Tokenized real estate requires clear legal mapping of on-chain ownership to civil law title rights.',
-    institutional: 'APIX, Ministère de l\'Urbanisme, Caisse des Dépôts et Consignations (CDC) Sénégal, and institutional developers active in Diamniadio provide the investment facilitation ecosystem.',
-    asian: 'Chinese hospitality groups (BTG Hotels, Jinjiang), Singaporean real estate investment managers, and Hong Kong-based family offices with African exposure are active observers of Senegalese premium real estate development.',
-    stats: [{ value: '8%', label: 'Prime Yield — Dakar CBD' }, { value: '850km²', label: 'Petite Côte Development Zone' }],
-    locked: true,
-  },
-  {
-    id: 'agriculture',
-    label: 'D — Agricultural Value Chain Digitalization',
-    title: 'Digital Finance Integration Across Agri Value Chains',
-    opportunity: 'The digitalization of Senegal\'s agricultural value chains — from smallholder production data through to export logistics and commodity price discovery — creates the infrastructure backbone for structured agricultural finance.',
-    capitalImpact: 'Digital agricultural finance infrastructure reduces information asymmetry, lowers transaction costs, and enables institutional capital to flow into agricultural lending at scale through intermediated structures.',
-    regulatory: 'BCEAO mobile money frameworks, UEMOA agricultural finance regulations, and national commodity exchange development policies provide the conceptual regulatory environment.',
-    institutional: 'Ministère de l\'Agriculture (PRACAS II), BOAD agricultural guarantee facilities, Agence de Régulation des Marchés (ARM), and FAO/IFAD co-investment programs.',
-    asian: 'Chinese agribusiness state enterprises, Singapore\'s Olam International, and Japanese trading houses (sogo shosha) active in West African food systems are the primary Asian partnership vector.',
-    stats: [{ value: '30%', label: 'GDP Contribution — Agriculture' }, { value: '60%+', label: 'Employed Population in Agri-sector' }],
-    locked: true,
-  },
-];
-
 const RWADigital = () => {
   const { t } = useLanguage();
   const rp = t.rwaPage;
+
+  const subsections = [
+    {
+      id: 'infrastructure', label: rp.infraLabel, title: rp.infraTitle,
+      opportunity: rp.infraOpp, capitalImpact: rp.infraCapital, regulatory: rp.infraReg,
+      institutional: rp.infraInst, asian: rp.infraAsian,
+      stats: [{ value: rp.infraStat1V, label: rp.infraStat1L }, { value: rp.infraStat2V, label: rp.infraStat2L }],
+      locked: false,
+    },
+    {
+      id: 'mining', label: rp.miningLabel, title: rp.miningTitle,
+      opportunity: rp.miningOpp, capitalImpact: rp.miningCapital, regulatory: rp.miningReg,
+      institutional: rp.miningInst, asian: rp.miningAsian,
+      stats: [{ value: rp.miningStat1V, label: rp.miningStat1L }, { value: rp.miningStat2V, label: rp.miningStat2L }],
+      locked: false,
+    },
+    {
+      id: 'realestate', label: rp.realestateLabel, title: rp.realestateTitle,
+      opportunity: rp.realestateOpp, capitalImpact: rp.realestateCapital, regulatory: rp.realestateReg,
+      institutional: rp.realestateInst, asian: rp.realestateAsian,
+      stats: [{ value: rp.realestateStat1V, label: rp.realestateStat1L }, { value: rp.realestateStat2V, label: rp.realestateStat2L }],
+      locked: true,
+    },
+    {
+      id: 'agriculture', label: rp.agriLabel, title: rp.agriTitle,
+      opportunity: rp.agriOpp, capitalImpact: rp.agriCapital, regulatory: rp.agriReg,
+      institutional: rp.agriInst, asian: rp.agriAsian,
+      stats: [{ value: rp.agriStat1V, label: rp.agriStat1L }, { value: rp.agriStat2V, label: rp.agriStat2L }],
+      locked: true,
+    },
+  ];
 
   return (
     <div className="min-h-screen pt-16">
