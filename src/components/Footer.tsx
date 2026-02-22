@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useAuth } from '@/hooks/useAuth';
 
 const Footer = () => {
   const { t } = useLanguage();
   const f = t.footer;
+  const { user } = useAuth();
+
+  // If logged in, intelligence links go to portal; otherwise to login
+  const intelHref = user ? '/portal' : '/login';
 
   return (
     <footer className="bg-atlantic-900 text-sand-300 border-t border-sand-200/10">
@@ -16,19 +21,15 @@ const Footer = () => {
               <span className="label-caps text-accent text-[0.6rem] tracking-widest block mb-1">SENEGAL CAPITAL</span>
               <span className="font-serif text-sand-50 text-2xl font-bold">Intelligence</span>
             </div>
-            <p className="text-sm text-sand-400 leading-relaxed max-w-sm">
+            <p className="text-sm text-sand-300 leading-relaxed max-w-sm">
               {f.tagline}
             </p>
             <div className="flex gap-3 mt-5">
-              <span className="label-caps text-[0.6rem] text-sand-500 border border-sand-200/15 px-2 py-1 rounded">
-                ECOWAS
-              </span>
-              <span className="label-caps text-[0.6rem] text-sand-500 border border-sand-200/15 px-2 py-1 rounded">
-                INSTITUTIONAL
-              </span>
-              <span className="label-caps text-[0.6rem] text-sand-500 border border-sand-200/15 px-2 py-1 rounded">
-                SOVEREIGN
-              </span>
+              {['ECOWAS', 'INSTITUTIONAL', 'SOVEREIGN'].map(tag => (
+                <span key={tag} className="label-caps text-[0.6rem] text-sand-400 border border-sand-200/20 px-2 py-1 rounded">
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -65,8 +66,8 @@ const Footer = () => {
                 f.intelPremiumReports,
               ].map(item => (
                 <li key={item}>
-                  <Link to="/login" className="text-sand-500 hover:text-sand-300 transition-colors flex items-center gap-1.5">
-                    <span className="text-accent/60">🔒</span> {item}
+                  <Link to={intelHref} className="text-sand-400 hover:text-sand-200 transition-colors flex items-center gap-1.5">
+                    {!user && <span className="text-accent/60">🔒</span>} {item}
                   </Link>
                 </li>
               ))}
@@ -78,14 +79,14 @@ const Footer = () => {
         <div className="section-divider mb-8 opacity-40" />
 
         {/* Disclaimer */}
-        <p className="text-xs text-sand-500 leading-relaxed max-w-3xl mb-6">
+        <p className="text-xs text-sand-400 leading-relaxed max-w-3xl mb-6">
           {f.disclaimer}
         </p>
 
         {/* Bottom */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
-          <span className="text-xs text-sand-600">{f.copyright}</span>
-          <div className="flex gap-4 text-xs text-sand-600">
+          <span className="text-xs text-sand-500">{f.copyright}</span>
+          <div className="flex gap-4 text-xs text-sand-500">
             <span>{f.privacyPolicy}</span>
             <span>{f.termsOfUse}</span>
             <span>{f.institutionalAccess}</span>

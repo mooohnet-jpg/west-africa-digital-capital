@@ -1,7 +1,6 @@
-import { Lock } from 'lucide-react';
+import { Lock, TrendingUp, Landmark, Users, ShieldCheck, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
-import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import rwaImage from '@/assets/rwa-digital.jpg';
@@ -16,29 +15,33 @@ const RWADigital = () => {
       opportunity: rp.infraOpp, capitalImpact: rp.infraCapital, regulatory: rp.infraReg,
       institutional: rp.infraInst, asian: rp.infraAsian,
       stats: [{ value: rp.infraStat1V, label: rp.infraStat1L }, { value: rp.infraStat2V, label: rp.infraStat2L }],
-      locked: false,
     },
     {
       id: 'mining', label: rp.miningLabel, title: rp.miningTitle,
       opportunity: rp.miningOpp, capitalImpact: rp.miningCapital, regulatory: rp.miningReg,
       institutional: rp.miningInst, asian: rp.miningAsian,
       stats: [{ value: rp.miningStat1V, label: rp.miningStat1L }, { value: rp.miningStat2V, label: rp.miningStat2L }],
-      locked: false,
     },
     {
       id: 'realestate', label: rp.realestateLabel, title: rp.realestateTitle,
       opportunity: rp.realestateOpp, capitalImpact: rp.realestateCapital, regulatory: rp.realestateReg,
       institutional: rp.realestateInst, asian: rp.realestateAsian,
       stats: [{ value: rp.realestateStat1V, label: rp.realestateStat1L }, { value: rp.realestateStat2V, label: rp.realestateStat2L }],
-      locked: true,
     },
     {
       id: 'agriculture', label: rp.agriLabel, title: rp.agriTitle,
       opportunity: rp.agriOpp, capitalImpact: rp.agriCapital, regulatory: rp.agriReg,
       institutional: rp.agriInst, asian: rp.agriAsian,
       stats: [{ value: rp.agriStat1V, label: rp.agriStat1L }, { value: rp.agriStat2V, label: rp.agriStat2L }],
-      locked: true,
     },
+  ];
+
+  const sovereigntyPillars = [
+    { icon: TrendingUp, title: rp.sov1Title, body: rp.sov1Body },
+    { icon: Landmark, title: rp.sov2Title, body: rp.sov2Body },
+    { icon: ShieldCheck, title: rp.sov3Title, body: rp.sov3Body },
+    { icon: Users, title: rp.sov4Title, body: rp.sov4Body },
+    { icon: Sparkles, title: rp.sov5Title, body: rp.sov5Body },
   ];
 
   return (
@@ -80,79 +83,97 @@ const RWADigital = () => {
         </div>
       </section>
 
-      {/* Subsections */}
+      {/* Subsections — all unlocked */}
       {subsections.map((sub, index) => (
         <section key={sub.id} className={`py-16 ${index % 2 === 0 ? 'bg-background' : 'bg-gradient-section'}`}>
           <div className="container mx-auto px-4">
             {index > 0 && <div className="section-divider mb-16" />}
-            {sub.locked ? (
-              <ScrollReveal variant="fade-up">
-                <AuthGate>
-                  <div className="max-w-2xl">
-                    <span className="label-caps text-muted-foreground text-[0.6rem] block mb-3">{sub.label}</span>
-                    <h2 className="display-sm text-foreground">{sub.title}</h2>
+            <ScrollReveal variant="fade-up">
+              <span className="label-caps text-accent text-[0.65rem] block mb-3">{sub.label}</span>
+            </ScrollReveal>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+              <div className="lg:col-span-2 space-y-6">
+                <ScrollReveal variant="slide-left">
+                  <h2 className="display-sm text-foreground">{sub.title}</h2>
+                  <div className="mt-4">
+                    <p className="label-caps text-primary text-[0.6rem] mb-2 border-l-2 border-primary pl-3">{rp.strategicOpp}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{sub.opportunity}</p>
                   </div>
-                </AuthGate>
-              </ScrollReveal>
-            ) : (
-              <>
-                <ScrollReveal variant="fade-up">
-                  <span className="label-caps text-accent text-[0.65rem] block mb-3">{sub.label}</span>
+                  <div className="data-callout mt-4">
+                    <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{rp.capitalMarketImpact}</p>
+                    <p className="text-sm text-foreground leading-relaxed">{sub.capitalImpact}</p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                    <div className="data-callout data-callout-primary">
+                      <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{rp.regConsiderations}</p>
+                      <p className="text-xs text-foreground leading-relaxed">{sub.regulatory}</p>
+                    </div>
+                    <div className="data-callout data-callout-green">
+                      <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{rp.instAlignment}</p>
+                      <p className="text-xs text-foreground leading-relaxed">{sub.institutional}</p>
+                    </div>
+                  </div>
+                  <div className="bg-atlantic-900 rounded p-5 mt-4">
+                    <p className="label-caps text-accent text-[0.6rem] mb-2">{rp.asianPartnerAngle}</p>
+                    <p className="text-sm text-sand-300 leading-relaxed">{sub.asian}</p>
+                  </div>
                 </ScrollReveal>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-                  <div className="lg:col-span-2 space-y-6">
-                    <ScrollReveal variant="slide-left">
-                      <h2 className="display-sm text-foreground">{sub.title}</h2>
-                      <div className="mt-4">
-                        <p className="label-caps text-primary text-[0.6rem] mb-2 border-l-2 border-primary pl-3">{rp.strategicOpp}</p>
-                        <p className="text-sm text-muted-foreground leading-relaxed">{sub.opportunity}</p>
-                      </div>
-                      <div className="data-callout mt-4">
-                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{rp.capitalMarketImpact}</p>
-                        <p className="text-sm text-foreground leading-relaxed">{sub.capitalImpact}</p>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                        <div className="data-callout data-callout-primary">
-                          <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{rp.regConsiderations}</p>
-                          <p className="text-xs text-foreground leading-relaxed">{sub.regulatory}</p>
+              </div>
+              <div className="space-y-4">
+                {sub.stats.map((stat, i) => (
+                  <ScrollReveal key={stat.label} variant="fade-up" delay={i * 100 + 150}>
+                    <DataCallout variant="gold" value={stat.value} description={stat.label} />
+                  </ScrollReveal>
+                ))}
+                <ScrollReveal variant="fade-up" delay={350}>
+                  <div className="bg-card border border-border rounded p-5 shadow-card">
+                    <p className="label-caps text-muted-foreground text-[0.6rem] mb-3">{rp.frameworkStatus}</p>
+                    <div className="space-y-2">
+                      {[rp.structuralAnalysis, rp.regulatoryMapping, rp.institutionalOutreach, rp.dealStructuring].map((step, i) => (
+                        <div key={step} className="flex items-center gap-2">
+                          <div className={`w-2 h-2 rounded-full ${i < 2 ? 'bg-secondary' : 'bg-muted-foreground/30'}`} />
+                          <span className="text-xs text-muted-foreground">{step}</span>
                         </div>
-                        <div className="data-callout data-callout-green">
-                          <p className="label-caps text-muted-foreground text-[0.6rem] mb-2">{rp.instAlignment}</p>
-                          <p className="text-xs text-foreground leading-relaxed">{sub.institutional}</p>
-                        </div>
-                      </div>
-                      <div className="bg-atlantic-900 rounded p-5 mt-4">
-                        <p className="label-caps text-accent text-[0.6rem] mb-2">{rp.asianPartnerAngle}</p>
-                        <p className="text-sm text-sand-300 leading-relaxed">{sub.asian}</p>
-                      </div>
-                    </ScrollReveal>
+                      ))}
+                    </div>
                   </div>
-                  <div className="space-y-4">
-                    {sub.stats.map((stat, i) => (
-                      <ScrollReveal key={stat.label} variant="fade-up" delay={i * 100 + 150}>
-                        <DataCallout variant="gold" value={stat.value} description={stat.label} />
-                      </ScrollReveal>
-                    ))}
-                    <ScrollReveal variant="fade-up" delay={350}>
-                      <div className="bg-card border border-border rounded p-5 shadow-card">
-                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-3">{rp.frameworkStatus}</p>
-                        <div className="space-y-2">
-                          {[rp.structuralAnalysis, rp.regulatoryMapping, rp.institutionalOutreach, rp.dealStructuring].map((step, i) => (
-                            <div key={step} className="flex items-center gap-2">
-                              <div className={`w-2 h-2 rounded-full ${i < 2 ? 'bg-secondary' : 'bg-muted-foreground/30'}`} />
-                              <span className="text-xs text-muted-foreground">{step}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </ScrollReveal>
-                  </div>
-                </div>
-              </>
-            )}
+                </ScrollReveal>
+              </div>
+            </div>
           </div>
         </section>
       ))}
+
+      {/* Sovereignty & Tokenization Narrative */}
+      <section className="py-20 bg-atlantic-900">
+        <div className="container mx-auto px-4">
+          <ScrollReveal variant="fade-up">
+            <div className="flex items-center justify-center gap-3 mb-6">
+              <div className="h-px w-8 bg-accent" />
+              <span className="label-caps text-accent text-[0.65rem]">{rp.sovereigntyLabel}</span>
+              <div className="h-px w-8 bg-accent" />
+            </div>
+            <div className="max-w-3xl mx-auto text-center mb-12">
+              <h2 className="font-serif text-sand-50 text-2xl md:text-3xl font-bold mb-5">{rp.sovereigntyTitle}</h2>
+              <p className="text-sand-300 text-sm leading-relaxed">{rp.sovereigntyBody}</p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {sovereigntyPillars.map((pillar, i) => (
+              <ScrollReveal key={pillar.title} variant="fade-up" delay={i * 80}>
+                <div className={`bg-atlantic-800 border border-sand-200/10 rounded-lg p-6 h-full ${i === 4 ? 'md:col-span-2 lg:col-span-1' : ''}`}>
+                  <div className="w-10 h-10 bg-accent/10 border border-accent/30 rounded-lg flex items-center justify-center mb-4">
+                    <pillar.icon className="text-accent" size={18} />
+                  </div>
+                  <h3 className="font-serif text-sand-50 text-lg font-semibold mb-3">{pillar.title}</h3>
+                  <p className="text-sand-300 text-xs leading-relaxed">{pillar.body}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Stablecoin Teaser */}
       <section className="py-16 bg-atlantic-800 border-y border-sand-200/10">
