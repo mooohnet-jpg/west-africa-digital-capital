@@ -104,9 +104,11 @@ export interface TranslationSet {
   };
   // Footer
   footer: {
-    tagline: string;
-    disclaimer: string;
-    copyright: string;
+    tagline: string; disclaimer: string; copyright: string;
+    platformLabel: string; intelligenceLabel: string;
+    linkHome: string; linkWhySenegal: string; linkSectors: string; linkRwa: string; linkPartnerships: string; linkLeadership: string;
+    intelDealFlow: string; intelRwaModels: string; intelDigitalSettlement: string; intelDossiers: string; intelPremiumReports: string;
+    privacyPolicy: string; termsOfUse: string; institutionalAccess: string;
   };
   // Why Senegal page
   whySenegalPage: {
@@ -177,22 +179,26 @@ export interface TranslationSet {
   };
   // Partnerships page
   partnershipsPage: {
-    headerLabel: string;
-    headerTitle: string;
-    headerBody: string;
-    ministriesLabel: string;
-    ministriesTitle: string;
-    coreMandates: string;
-    dealStructuringLabel: string;
-    dealStructuringTitle: string;
-    dealStructuringBody: string;
-    suitableFor: string;
-    regionalLabel: string;
-    platformAlignment: string;
-    stat1: string; stat1Label: string;
-    stat2: string; stat2Label: string;
-    stat3: string; stat3Label: string;
-    stat4: string; stat4Label: string;
+    headerLabel: string; headerTitle: string; headerBody: string;
+    ministriesLabel: string; ministriesTitle: string; coreMandates: string;
+    dealStructuringLabel: string; dealStructuringTitle: string; dealStructuringBody: string;
+    suitableFor: string; regionalLabel: string; platformAlignment: string;
+    stat1: string; stat1Label: string; stat2: string; stat2Label: string;
+    stat3: string; stat3Label: string; stat4: string; stat4Label: string;
+    min1Name: string; min1Role: string; min1Desc: string; min1M1: string; min1M2: string; min1M3: string;
+    min2Name: string; min2Role: string; min2Desc: string; min2M1: string; min2M2: string; min2M3: string;
+    min3Name: string; min3Role: string; min3Desc: string; min3M1: string; min3M2: string; min3M3: string;
+    min4Name: string; min4Role: string; min4Desc: string; min4M1: string; min4M2: string; min4M3: string;
+    min5Name: string; min5Role: string; min5Desc: string; min5M1: string; min5M2: string; min5M3: string;
+    min6Name: string; min6Role: string; min6Desc: string; min6M1: string; min6M2: string; min6M3: string;
+    struct1Full: string; struct1Desc: string; struct1S1: string; struct1S2: string; struct1S3: string;
+    struct2Full: string; struct2Desc: string; struct2S1: string; struct2S2: string; struct2S3: string;
+    struct3Full: string; struct3Desc: string; struct3S1: string; struct3S2: string; struct3S3: string;
+    struct4Full: string; struct4Desc: string; struct4S1: string; struct4S2: string; struct4S3: string;
+    legCategory: string;
+    leg1Name: string; leg1FullName: string; leg1Role: string; leg1Alignment: string;
+    leg2Name: string; leg2FullName: string; leg2Role: string; leg2Alignment: string;
+    leg3Name: string; leg3FullName: string; leg3Role: string; leg3Alignment: string;
   };
   // Insights page
   insightsPage: {
@@ -213,61 +219,80 @@ export interface TranslationSet {
   };
   // Leadership page
   leadershipPage: {
-    headerLabel: string;
-    headerTitle: string;
-    headerBody: string;
-    institutionalContext: string;
-    policyFocus: string;
-    disclaimer: string;
-    advisorLabel: string;
-    carloSubtitle: string;
-    carloBio1: string;
-    carloBio2: string;
-    carloQuote: string;
-    requestSession: string;
-    yearsLabel: string;
-    yearsSub: string;
-    ecowasLabel: string;
-    ecowasSub: string;
-    servicesLabel: string;
-    servicesTitle: string;
-    timelineLabel: string;
-    timelineTitle: string;
-    dossiersTitle: string;
-    dossiersBody: string;
-    dossiersBtn: string;
+    headerLabel: string; headerTitle: string; headerBody: string;
+    institutionalContext: string; policyFocus: string; disclaimer: string;
+    advisorLabel: string; carloSubtitle: string; carloBio1: string; carloBio2: string;
+    carloQuote: string; requestSession: string;
+    yearsLabel: string; yearsSub: string; ecowasLabel: string; ecowasSub: string;
+    servicesLabel: string; servicesTitle: string;
+    timelineLabel: string; timelineTitle: string;
+    dossiersTitle: string; dossiersBody: string; dossiersBtn: string;
+    leader1Name: string; leader1Title: string; leader1Context: string; leader1Focus: string;
+    leader2Name: string; leader2Title: string; leader2Context: string; leader2Focus: string;
+    leader3Name: string; leader3Title: string; leader3Context: string; leader3Focus: string;
+    leader4Name: string; leader4Title: string; leader4Context: string; leader4Focus: string;
+    svc1Title: string; svc1Desc: string;
+    svc2Title: string; svc2Desc: string;
+    svc3Title: string; svc3Desc: string;
+    svc4Title: string; svc4Desc: string;
+    tl1Year: string; tl1Event: string;
+    tl2Year: string; tl2Event: string;
+    tl3Year: string; tl3Event: string;
+    tl4Year: string; tl4Event: string;
+    tl5Year: string; tl5Event: string;
+    tl6Year: string; tl6Event: string;
   };
   // Deal Flow page
   dealFlowPage: {
-    headerLabel: string;
-    headerTitle: string;
-    headerBody: string;
+    headerLabel: string; headerTitle: string; headerBody: string;
     activeOpp: string; activeOppDesc: string;
     totalCapital: string; totalCapitalDesc: string;
     sectorsCovered: string; sectorsCoveredDesc: string;
     totalPipeline: string; totalPipelineDesc: string;
-    signInPrompt: string;
-    accessPortal: string;
-    verificationPending: string;
-    verificationPendingBody: string;
-    accessTiers: string;
-    authenticated: string;
-    verifiedInstitutional: string;
-    fullAccess: string;
-    filterPipeline: string;
-    allStages: string;
-    noDeals: string;
-    clearFilters: string;
-    capital: string;
-    targetReturn: string;
-    timeline: string;
-    fullBrief: string;
-    report: string;
-    institutionalOnly: string;
-    awaitingApproval: string;
-    premiumTitle: string;
-    premiumBody: string;
-    viewSampleReport: string;
+    signInPrompt: string; accessPortal: string;
+    verificationPending: string; verificationPendingBody: string;
+    accessTiers: string; authenticated: string; verifiedInstitutional: string; fullAccess: string;
+    filterPipeline: string; allStages: string;
+    noDeals: string; clearFilters: string;
+    capital: string; targetReturn: string; timeline: string;
+    fullBrief: string; report: string;
+    institutionalOnly: string; awaitingApproval: string;
+    premiumTitle: string; premiumBody: string; viewSampleReport: string;
+    stageOrigination: string; stageStructuring: string; stageDueDiligence: string; stageTermSheet: string; stageClosing: string;
+  };
+  accessRequestPage: {
+    title: string; subtitle: string; returnToPlat: string;
+    submittedTitle: string; submittedBody: string; submittedVerify: string; submittedGoToSignIn: string;
+    step1: string; step2: string; step3: string; step4: string; step5: string;
+    orgDetailsTitle: string; instNameLabel: string; instNamePlaceholder: string;
+    instTypeLabel: string; instTypePlaceholder: string;
+    countryLabel: string; countryPlaceholder: string;
+    aumLabel: string; aumPlaceholder: string;
+    roleTitle: string; firstNameLabel: string; firstNamePlaceholder: string;
+    lastNameLabel: string; lastNamePlaceholder: string;
+    profTitleLabel: string; profTitlePlaceholder: string;
+    roleCatLabel: string; roleCatPlaceholder: string;
+    instEmailLabel: string; instEmailPlaceholder: string; instEmailNote: string;
+    passwordLabel: string; passwordPlaceholder: string;
+    areasTitle: string; areasSubtitle: string;
+    horizonLabel: string; horizonPlaceholder: string;
+    horizon1: string; horizon2: string; horizon3: string; horizon4: string;
+    complianceTitle: string; complianceBody: string;
+    complianceCheck: string; ndaCheck: string; complianceNote: string;
+    reviewTitle: string;
+    reviewInstitution: string; reviewCountry: string; reviewAum: string;
+    reviewName: string; reviewTitleField: string; reviewRole: string;
+    reviewEmail: string; reviewAreas: string; reviewHorizon: string;
+    reviewCompliance: string;
+    submitBtn: string; submittingBtn: string;
+    backBtn: string; continueBtn: string;
+    alreadyHaveAccess: string; signInLink: string;
+    area1: string; area2: string; area3: string; area4: string;
+    area5: string; area6: string; area7: string; area8: string;
+    role1: string; role2: string; role3: string; role4: string;
+    role5: string; role6: string; role7: string; role8: string;
+    instType1: string; instType2: string; instType3: string; instType4: string;
+    instType5: string; instType6: string; instType7: string; instType8: string; instType9: string;
   };
 }
 
@@ -363,6 +388,10 @@ const translations: Record<Language, TranslationSet> = {
       tagline: 'Senegal Capital Intelligence — Sovereign-Grade Investment Research',
       disclaimer: 'This platform provides analytical and informational content for institutional audiences. Nothing herein constitutes financial, legal, or investment advice. All regulatory references are conceptual.',
       copyright: '© 2025 Senegal Capital Intelligence. All rights reserved.',
+      platformLabel: 'Platform', intelligenceLabel: 'Intelligence Portal',
+      linkHome: 'Home', linkWhySenegal: 'Why Senegal', linkSectors: 'Strategic Sectors', linkRwa: 'RWA & Digital', linkPartnerships: 'Partnerships', linkLeadership: 'Leadership',
+      intelDealFlow: 'Deal Flow Intelligence', intelRwaModels: 'RWA Structuring Models', intelDigitalSettlement: 'Digital Settlement Framework', intelDossiers: 'Investor Dossiers', intelPremiumReports: 'Premium Reports',
+      privacyPolicy: 'Privacy Policy', termsOfUse: 'Terms of Use', institutionalAccess: 'Institutional Access',
     },
     whySenegalPage: {
       headerLabel: 'Geopolitical Context',
@@ -500,6 +529,42 @@ const translations: Record<Language, TranslationSet> = {
       stat2: '5', stat2Label: 'Multilateral DFIs Active in Senegal',
       stat3: 'UEMOA', stat3Label: 'Monetary Union Framework',
       stat4: 'AfCFTA', stat4Label: 'Continental Free Trade Context',
+      min1Name: 'Ministry of Finance & Budget', min1Role: 'Fiscal Framework Authority',
+      min1Desc: 'Controls tax incentive frameworks within PSE, oversees PPP procurement processes, and signs off on blended finance structures with multilateral co-investors. Key interface for tax holidays in SEZs.',
+      min1M1: 'PPP procurement', min1M2: 'Tax incentive codes', min1M3: 'Budget allocation for infrastructure',
+      min2Name: 'APIX — Investment Promotion Agency', min2Role: 'First Point of Entry for FDI',
+      min2Desc: 'The principal government body handling investment facilitation. APIX manages the one-stop-shop platform, SEZ concessions at Diamniadio, and investor aftercare. ISO-certified processes.',
+      min2M1: 'SEZ concession management', min2M2: 'One-stop-shop portal', min2M3: 'Investor aftercare',
+      min3Name: 'BCEAO — West African Central Bank', min3Role: 'Monetary & Currency Authority',
+      min3Desc: 'The Franc CFA\'s stability under BCEAO provides currency predictability rare in Sub-Saharan Africa. BCEAO also regulates fintech licensing across WAEMU\'s eight member states.',
+      min3M1: 'CFA Franc stability', min3M2: 'Fintech licensing (WAEMU)', min3M3: 'Cross-border payment rails',
+      min4Name: 'AfDB — African Development Bank', min4Role: 'Multilateral Development Finance',
+      min4Desc: 'The continent\'s largest MDB co-invests in energy, transport, and agri-infrastructure with risk-mitigation instruments including guarantees and first-loss tranches for private investors.',
+      min4M1: 'First-loss guarantees', min4M2: 'Infrastructure co-financing', min4M3: 'Capacity building grants',
+      min5Name: 'IFC — World Bank Group', min5Role: 'Private Sector Development Arm',
+      min5Desc: 'IFC\'s Senegal portfolio covers financial inclusion, agri-business, and renewable energy. Its investment creates a bankability signal that unlocks institutional co-investors.',
+      min5M1: 'Direct equity investments', min5M2: 'Loan guarantees', min5M3: 'ESG technical assistance',
+      min6Name: 'Afreximbank', min6Role: 'Pan-African Export Finance',
+      min6Desc: 'Provides trade finance, revolving credit facilities, and structured export finance for manufacturers targeting intra-African and global markets. Key enabler for SEZ export corridors.',
+      min6M1: 'Export credit facilities', min6M2: 'Trade insurance', min6M3: 'Intra-Africa trade support',
+      struct1Full: 'Public-Private Partnership', struct1Desc: 'Government concession model used for ports, roads, energy infrastructure, and digital parks. APIX manages the procurement framework aligned to IFC performance standards.',
+      struct1S1: 'Energy grid expansion', struct1S2: 'Port logistics', struct1S3: 'Digital park concessions',
+      struct2Full: 'Joint Venture', struct2Desc: 'Direct equity co-investment with Senegalese public or private partners. Common in industrial manufacturing, agri-processing, and hotel development in tourism zones.',
+      struct2S1: 'Manufacturing', struct2S2: 'Agricultural processing', struct2S3: 'Hospitality',
+      struct3Full: 'Islamic Finance Instruments', struct3Desc: 'Sharia-compliant sovereign and corporate bonds increasingly used for infrastructure financing. Senegal issued its first Sukuk in 2014 — a model now replicated regionally.',
+      struct3S1: 'Sovereign infrastructure bonds', struct3S2: 'Real estate development', struct3S3: 'Trade finance',
+      struct4Full: 'Blended Finance', struct4Desc: 'Concessional capital from DFIs (IFC, AfDB, USAID) de-risks private investment through first-loss tranches and guarantees. Standard structure for climate infrastructure.',
+      struct4S1: 'Renewable energy', struct4S2: 'Eco-tourism', struct4S3: 'Agri-finance',
+      legCategory: 'Regional & Continental Bodies',
+      leg1Name: 'BOAD', leg1FullName: 'Banque Ouest-Africaine de Développement',
+      leg1Role: 'Regional development bank providing long-term financing for public and private development projects across UEMOA member states. Key co-financing partner for infrastructure and agri-value chain projects.',
+      leg1Alignment: 'Infrastructure co-financing, blended finance guarantees, agricultural development lending',
+      leg2Name: 'ECOWAS Commission', leg2FullName: 'Economic Community of West African States',
+      leg2Role: 'Regional integration body setting trade, investment, and infrastructure policy across 15 West African nations. The ECOWAS Trade Liberalization Scheme and investment policy frameworks define the regulatory architecture for regional capital flows.',
+      leg2Alignment: 'Trade liberalization, investment protocols, cross-border infrastructure',
+      leg3Name: 'AU & AfCFTA', leg3FullName: 'African Union & African Continental Free Trade Area',
+      leg3Role: 'The AfCFTA, as the world\'s largest free trade area by participating countries, creates the continental policy context within which ECOWAS integration gains amplified investment relevance.',
+      leg3Alignment: 'Continental free trade, investment facilitation, intellectual property frameworks',
     },
     insightsPage: {
       headerLabel: 'Analytical Intelligence',
@@ -551,6 +616,28 @@ const translations: Record<Language, TranslationSet> = {
       dossiersTitle: 'Investor Dossiers',
       dossiersBody: 'Comprehensive institutional dossiers on key decision-makers and policy trajectory analysis are available to verified institutional partners.',
       dossiersBtn: 'Access Investor Dossiers',
+      leader1Name: 'President Bassirou Diomaye Faye', leader1Title: 'President of the Republic of Senegal',
+      leader1Context: 'Elected in March 2024, President Faye\'s administration has articulated a "Sénégal Vision 2050" framework centered on economic sovereignty, hydrocarbon revenue management, and accelerated industrialization. His government\'s positioning on natural resource governance and public investment strategy is a key variable for institutional investors.',
+      leader1Focus: 'Economic sovereignty, hydrocarbon revenue governance, industrial policy',
+      leader2Name: 'Prime Minister Ousmane Sonko', leader2Title: 'Prime Minister of Senegal',
+      leader2Context: 'Prime Minister Sonko has emphasized domestic resource mobilization, renegotiation of hydrocarbon contracts, and a recalibration of Senegal\'s development partnership architecture. His economic policy positions have direct implications for the terms of engagement for foreign institutional capital.',
+      leader2Focus: 'Resource contract governance, domestic industrialization, development finance architecture',
+      leader3Name: 'Dr. Jean-Claude Kassi Brou (position reference)', leader3Title: 'Former President — ECOWAS Commission',
+      leader3Context: 'The ECOWAS Commission leadership shapes the regional integration agenda, trade liberalization framework, and cross-border investment facilitation environment that contextualizes Senegal\'s position within the regional capital formation ecosystem.',
+      leader3Focus: 'Regional integration, trade facilitation, ECOWAS monetary agenda',
+      leader4Name: 'BCEAO Governor', leader4Title: 'Governor — Banque Centrale des États de l\'Afrique de l\'Ouest',
+      leader4Context: 'The BCEAO Governor oversees monetary policy, banking regulation, and digital currency research for the eight-nation UEMOA zone. Monetary stability and regulatory posture on digital assets are critical institutional investment environment determinants.',
+      leader4Focus: 'Monetary policy, digital asset regulation, financial system stability',
+      svc1Title: 'Market Entry Strategy', svc1Desc: 'From regulatory navigation to partner identification and institutional stakeholder mapping — comprehensive market entry architecture for first-time investors in West Africa.',
+      svc2Title: 'Deal Origination & Structuring', svc2Desc: 'PPP bid advisory, JV structuring, Sukuk issuance support, and blended finance arrangement with IFC, AfDB, and bilateral DFIs.',
+      svc3Title: 'Institutional Relations', svc3Desc: 'Direct engagement with APIX, Ministries of Finance and Infrastructure, and senior officials across ECOWAS member states.',
+      svc4Title: 'Investor Representation', svc4Desc: 'On-the-ground representation for international investors in Hong Kong, Singapore, and Geneva — navigating due diligence and regulatory approvals.',
+      tl1Year: '2004', tl1Event: 'First advisory mandate in West Africa — infrastructure financing for Côte d\'Ivoire post-crisis reconstruction',
+      tl2Year: '2009', tl2Event: 'Established Dakar presence during Senegal\'s IMF Article IV compliance — built BCEAO institutional network',
+      tl3Year: '2014', tl3Event: 'Led advisory on Senegal\'s inaugural Sukuk issuance — $200M sovereign Islamic bond, oversubscribed 2.5x',
+      tl4Year: '2018', tl4Event: 'Structured first Hong Kong–Senegal FDI channel for infrastructure fund — triggered subsequent Asian LP interest',
+      tl5Year: '2021', tl5Event: 'Appointed strategic advisor to APIX for Asia-Pacific investor outreach program during Grand Tortue LNG development',
+      tl6Year: '2024', tl6Event: 'Launched Senegal Investment Intelligence platform to systematize institutional-grade deal flow for global allocators',
     },
     dealFlowPage: {
       headerLabel: 'Premium Intelligence', headerTitle: 'Deal Flow Intelligence',
@@ -573,6 +660,61 @@ const translations: Record<Language, TranslationSet> = {
       premiumTitle: 'Premium Research Reports',
       premiumBody: 'Access PDF-ready institutional research documents for each active deal opportunity.',
       viewSampleReport: 'View Sample Report',
+      stageOrigination: 'Origination', stageStructuring: 'Structuring', stageDueDiligence: 'Due Diligence', stageTermSheet: 'Term Sheet', stageClosing: 'Closing',
+    },
+    accessRequestPage: {
+      title: 'Institutional Access Request',
+      subtitle: 'Complete this structured onboarding form to request verified access to the Senegal Capital Intelligence platform.',
+      returnToPlat: 'Return to Platform',
+      submittedTitle: 'Access Request Submitted',
+      submittedBody: 'Your institutional access request has been submitted for review. Please check your email to verify your account.',
+      submittedVerify: 'Our team will verify your credentials and approve your access level within 2 business days.',
+      submittedGoToSignIn: 'Go to Sign In',
+      step1: 'Organisation', step2: 'Role & Mandate', step3: 'Focus Areas', step4: 'Compliance', step5: 'Submission',
+      orgDetailsTitle: 'Organisation Details',
+      instNameLabel: 'Institution Name *', instNamePlaceholder: 'e.g. BOAD, IFC Sub-Saharan Africa',
+      instTypeLabel: 'Institution Type *', instTypePlaceholder: 'Select institution type',
+      countryLabel: 'Country of Registration *', countryPlaceholder: 'e.g. France, Senegal, USA',
+      aumLabel: 'AUM / Portfolio Size', aumPlaceholder: 'e.g. USD 500M–1B',
+      roleTitle: 'Role & Mandate',
+      firstNameLabel: 'First Name *', firstNamePlaceholder: 'Given name',
+      lastNameLabel: 'Family Name *', lastNamePlaceholder: 'Surname',
+      profTitleLabel: 'Professional Title', profTitlePlaceholder: 'e.g. Head of Emerging Markets',
+      roleCatLabel: 'Role Category *', roleCatPlaceholder: 'Select your role',
+      instEmailLabel: 'Institutional Email *', instEmailPlaceholder: 'name@institution.com',
+      instEmailNote: 'Personal email addresses will not be accepted.',
+      passwordLabel: 'Password * (min 8 characters)', passwordPlaceholder: '••••••••',
+      areasTitle: 'Areas of Interest',
+      areasSubtitle: 'Select all thematic areas relevant to your institution\'s mandate.',
+      horizonLabel: 'Investment Horizon', horizonPlaceholder: 'Select horizon',
+      horizon1: 'Short-term (<12 months)', horizon2: 'Medium-term (1–3 years)',
+      horizon3: 'Long-term (3–10 years)', horizon4: 'Infrastructure / Patient Capital (10+ years)',
+      complianceTitle: 'Compliance Acknowledgement',
+      complianceBody: 'Access to this platform\'s restricted content constitutes receipt of material non-public information relevant to sovereign capital market operations. By proceeding, you confirm your institution\'s compliance with applicable securities regulations.',
+      complianceCheck: 'I confirm that I am an authorised representative of a regulated institutional entity and that my access complies with applicable securities and financial services regulations.',
+      ndaCheck: 'I acknowledge that information accessed through this platform is confidential and may not be redistributed without prior written consent.',
+      complianceNote: 'This platform complies with EU GDPR, Senegalese Law on Personal Data Protection (Loi n° 2008-12), and applicable FATF standards.',
+      reviewTitle: 'Review & Submit',
+      reviewInstitution: 'Institution', reviewCountry: 'Country', reviewAum: 'AUM',
+      reviewName: 'Name', reviewTitleField: 'Title', reviewRole: 'Role',
+      reviewEmail: 'Email', reviewAreas: 'Focus Areas', reviewHorizon: 'Horizon',
+      reviewCompliance: '✓ Compliance acknowledged · ✓ Confidentiality accepted',
+      submitBtn: 'Submit Access Request', submittingBtn: 'Submitting…',
+      backBtn: 'Back', continueBtn: 'Continue',
+      alreadyHaveAccess: 'Already have access?', signInLink: 'Sign In',
+      area1: 'Energy & Natural Resources', area2: 'Infrastructure Finance',
+      area3: 'RWA & Digital Assets', area4: 'Mining & Commodities',
+      area5: 'Digital Settlement & Stablecoins', area6: 'Sovereign Debt & Blended Finance',
+      area7: 'ECOWAS Regional Integration', area8: 'ESG & Impact Finance',
+      role1: 'Portfolio Manager / CIO', role2: 'Investment Analyst',
+      role3: 'Sovereign Advisory Mandates', role4: 'Development Finance Institution',
+      role5: 'Government / Ministry Official', role6: 'Legal & Compliance Counsel',
+      role7: 'Academic / Research Institution', role8: 'Other Institutional Role',
+      instType1: 'Pension Fund / Insurance Company', instType2: 'Asset Management Firm',
+      instType3: 'Commercial / Investment Bank', instType4: 'Development Finance Institution (DFI)',
+      instType5: 'Multilateral Organisation', instType6: 'Government / Sovereign Entity',
+      instType7: 'Family Office / Endowment', instType8: 'Research / Policy Institution',
+      instType9: 'Other',
     },
   },
 
@@ -667,6 +809,10 @@ const translations: Record<Language, TranslationSet> = {
       tagline: 'Sénégal Capital Intelligence — Recherche d\'Investissement Souverain',
       disclaimer: 'Cette plateforme fournit un contenu analytique et informatif pour les publics institutionnels. Rien ici ne constitue un conseil financier, juridique ou en investissement.',
       copyright: '© 2025 Sénégal Capital Intelligence. Tous droits réservés.',
+      platformLabel: 'Plateforme', intelligenceLabel: 'Portail d\'Intelligence',
+      linkHome: 'Accueil', linkWhySenegal: 'Pourquoi le Sénégal', linkSectors: 'Secteurs Stratégiques', linkRwa: 'ARR & Numérique', linkPartnerships: 'Partenariats', linkLeadership: 'Leadership',
+      intelDealFlow: 'Intelligence Transactionnelle', intelRwaModels: 'Modèles de Structuration ARR', intelDigitalSettlement: 'Cadre de Règlement Numérique', intelDossiers: 'Dossiers Investisseurs', intelPremiumReports: 'Rapports Premium',
+      privacyPolicy: 'Politique de Confidentialité', termsOfUse: 'Conditions d\'Utilisation', institutionalAccess: 'Accès Institutionnel',
     },
     whySenegalPage: {
       headerLabel: 'Contexte Géopolitique',
@@ -804,6 +950,42 @@ const translations: Record<Language, TranslationSet> = {
       stat2: '5', stat2Label: 'IFD Multilatérales Actives au Sénégal',
       stat3: 'UEMOA', stat3Label: 'Cadre de l\'Union Monétaire',
       stat4: 'ZLECAf', stat4Label: 'Contexte de Libre-Échange Continental',
+      min1Name: 'Ministère des Finances & du Budget', min1Role: 'Autorité du Cadre Fiscal',
+      min1Desc: 'Contrôle les cadres d\'incitations fiscales au sein du PSE, supervise les processus de marchés PPP et valide les structures de finance mixte avec les co-investisseurs multilatéraux.',
+      min1M1: 'Marchés PPP', min1M2: 'Codes d\'incitations fiscales', min1M3: 'Allocation budgétaire pour les infrastructures',
+      min2Name: 'APIX — Agence de Promotion des Investissements', min2Role: 'Premier Point d\'Entrée pour les IDE',
+      min2Desc: 'L\'organisme gouvernemental principal pour la facilitation des investissements. L\'APIX gère le guichet unique, les concessions ZES à Diamniadio et le suivi des investisseurs.',
+      min2M1: 'Gestion des concessions ZES', min2M2: 'Portail guichet unique', min2M3: 'Suivi des investisseurs',
+      min3Name: 'BCEAO — Banque Centrale de l\'Afrique de l\'Ouest', min3Role: 'Autorité Monétaire & de Change',
+      min3Desc: 'La stabilité du Franc CFA sous la BCEAO offre une prévisibilité monétaire rare en Afrique subsaharienne. La BCEAO réglemente également les licences fintech dans les huit États membres de l\'UEMOA.',
+      min3M1: 'Stabilité du Franc CFA', min3M2: 'Licences fintech (UEMOA)', min3M3: 'Rails de paiement transfrontaliers',
+      min4Name: 'BAD — Banque Africaine de Développement', min4Role: 'Finance Multilatérale de Développement',
+      min4Desc: 'La plus grande banque multilatérale du continent co-investit dans l\'énergie, les transports et l\'agri-infrastructure avec des instruments d\'atténuation des risques incluant garanties et tranches de première perte.',
+      min4M1: 'Garanties de première perte', min4M2: 'Co-financement d\'infrastructure', min4M3: 'Subventions de renforcement des capacités',
+      min5Name: 'IFC — Groupe de la Banque Mondiale', min5Role: 'Bras de Développement du Secteur Privé',
+      min5Desc: 'Le portefeuille IFC au Sénégal couvre l\'inclusion financière, l\'agro-industrie et les énergies renouvelables. Son investissement crée un signal de bancabilité qui débloque les co-investisseurs institutionnels.',
+      min5M1: 'Investissements en fonds propres', min5M2: 'Garanties de prêt', min5M3: 'Assistance technique ESG',
+      min6Name: 'Afreximbank', min6Role: 'Finance d\'Exportation Panafricaine',
+      min6Desc: 'Fournit du financement commercial, des facilités de crédit renouvelables et du financement structuré à l\'exportation pour les fabricants ciblant les marchés intra-africains et mondiaux.',
+      min6M1: 'Facilités de crédit à l\'exportation', min6M2: 'Assurance commerce', min6M3: 'Soutien au commerce intra-africain',
+      struct1Full: 'Partenariat Public-Privé', struct1Desc: 'Modèle de concession gouvernementale utilisé pour les ports, routes, infrastructures énergétiques et parcs numériques. L\'APIX gère le cadre de marchés aligné sur les normes de performance de l\'IFC.',
+      struct1S1: 'Expansion du réseau énergétique', struct1S2: 'Logistique portuaire', struct1S3: 'Concessions de parcs numériques',
+      struct2Full: 'Coentreprise', struct2Desc: 'Co-investissement en fonds propres avec des partenaires publics ou privés sénégalais. Courant dans la fabrication industrielle, la transformation agricole et le développement hôtelier.',
+      struct2S1: 'Fabrication', struct2S2: 'Transformation agricole', struct2S3: 'Hôtellerie',
+      struct3Full: 'Instruments de Finance Islamique', struct3Desc: 'Obligations souveraines et corporatives conformes à la charia, de plus en plus utilisées pour le financement d\'infrastructure. Le Sénégal a émis son premier Sukuk en 2014.',
+      struct3S1: 'Obligations souveraines d\'infrastructure', struct3S2: 'Développement immobilier', struct3S3: 'Finance commerciale',
+      struct4Full: 'Finance Mixte', struct4Desc: 'Le capital concessionnel des IFD (IFC, BAD, USAID) dé-risque l\'investissement privé par des tranches de première perte et des garanties. Structure standard pour l\'infrastructure climatique.',
+      struct4S1: 'Énergie renouvelable', struct4S2: 'Éco-tourisme', struct4S3: 'Agri-finance',
+      legCategory: 'Organismes Régionaux & Continentaux',
+      leg1Name: 'BOAD', leg1FullName: 'Banque Ouest-Africaine de Développement',
+      leg1Role: 'Banque régionale de développement fournissant un financement à long terme pour les projets de développement publics et privés à travers les États membres de l\'UEMOA.',
+      leg1Alignment: 'Co-financement d\'infrastructure, garanties de finance mixte, prêts au développement agricole',
+      leg2Name: 'Commission CEDEAO', leg2FullName: 'Communauté Économique des États de l\'Afrique de l\'Ouest',
+      leg2Role: 'Organe d\'intégration régionale définissant les politiques commerciales, d\'investissement et d\'infrastructure à travers 15 nations d\'Afrique de l\'Ouest.',
+      leg2Alignment: 'Libéralisation commerciale, protocoles d\'investissement, infrastructure transfrontalière',
+      leg3Name: 'UA & ZLECAf', leg3FullName: 'Union Africaine & Zone de Libre-Échange Continentale Africaine',
+      leg3Role: 'La ZLECAf, en tant que plus grande zone de libre-échange au monde par nombre de pays participants, crée le contexte politique continental dans lequel l\'intégration CEDEAO gagne en pertinence.',
+      leg3Alignment: 'Libre-échange continental, facilitation des investissements, cadres de propriété intellectuelle',
     },
     insightsPage: {
       headerLabel: 'Intelligence Analytique',
@@ -855,6 +1037,28 @@ const translations: Record<Language, TranslationSet> = {
       dossiersTitle: 'Dossiers Investisseurs',
       dossiersBody: 'Des dossiers institutionnels complets sur les décideurs clés et l\'analyse de la trajectoire politique sont disponibles pour les partenaires institutionnels vérifiés.',
       dossiersBtn: 'Accéder aux Dossiers Investisseurs',
+      leader1Name: 'Président Bassirou Diomaye Faye', leader1Title: 'Président de la République du Sénégal',
+      leader1Context: 'Élu en mars 2024, l\'administration du Président Faye a articulé un cadre « Sénégal Vision 2050 » centré sur la souveraineté économique, la gestion des revenus des hydrocarbures et l\'industrialisation accélérée. Le positionnement de son gouvernement sur la gouvernance des ressources naturelles est une variable clé pour les investisseurs institutionnels.',
+      leader1Focus: 'Souveraineté économique, gouvernance des revenus pétroliers, politique industrielle',
+      leader2Name: 'Premier Ministre Ousmane Sonko', leader2Title: 'Premier Ministre du Sénégal',
+      leader2Context: 'Le Premier Ministre Sonko a mis l\'accent sur la mobilisation des ressources intérieures, la renégociation des contrats pétroliers et le recalibrage de l\'architecture des partenariats de développement du Sénégal. Ses positions de politique économique ont des implications directes pour les conditions d\'engagement du capital institutionnel étranger.',
+      leader2Focus: 'Gouvernance des contrats de ressources, industrialisation nationale, architecture de finance du développement',
+      leader3Name: 'Dr. Jean-Claude Kassi Brou (référence de poste)', leader3Title: 'Ancien Président — Commission de la CEDEAO',
+      leader3Context: 'La direction de la Commission de la CEDEAO façonne l\'agenda d\'intégration régionale, le cadre de libéralisation commerciale et l\'environnement de facilitation des investissements transfrontaliers qui contextualise la position du Sénégal dans l\'écosystème régional.',
+      leader3Focus: 'Intégration régionale, facilitation commerciale, agenda monétaire CEDEAO',
+      leader4Name: 'Gouverneur de la BCEAO', leader4Title: 'Gouverneur — Banque Centrale des États de l\'Afrique de l\'Ouest',
+      leader4Context: 'Le Gouverneur de la BCEAO supervise la politique monétaire, la réglementation bancaire et la recherche sur les monnaies numériques pour la zone UEMOA à huit nations. La stabilité monétaire et la posture réglementaire sur les actifs numériques sont des déterminants critiques de l\'environnement d\'investissement institutionnel.',
+      leader4Focus: 'Politique monétaire, réglementation des actifs numériques, stabilité du système financier',
+      svc1Title: 'Stratégie d\'Entrée sur le Marché', svc1Desc: 'De la navigation réglementaire à l\'identification de partenaires et la cartographie des parties prenantes institutionnelles — architecture complète d\'entrée sur le marché pour les investisseurs en Afrique de l\'Ouest.',
+      svc2Title: 'Origination & Structuration de Transactions', svc2Desc: 'Conseil en appels d\'offres PPP, structuration de JV, soutien à l\'émission de Sukuk et arrangement de finance mixte avec l\'IFC, la BAD et les IFD bilatérales.',
+      svc3Title: 'Relations Institutionnelles', svc3Desc: 'Engagement direct avec l\'APIX, les Ministères des Finances et des Infrastructures, et les hauts responsables des États membres de la CEDEAO.',
+      svc4Title: 'Représentation des Investisseurs', svc4Desc: 'Représentation sur le terrain pour les investisseurs internationaux à Hong Kong, Singapour et Genève — navigation dans la due diligence et les approbations réglementaires.',
+      tl1Year: '2004', tl1Event: 'Premier mandat de conseil en Afrique de l\'Ouest — financement d\'infrastructure pour la reconstruction post-crise de la Côte d\'Ivoire',
+      tl2Year: '2009', tl2Event: 'Établissement de la présence à Dakar lors de la conformité Article IV du FMI du Sénégal — construction du réseau institutionnel BCEAO',
+      tl3Year: '2014', tl3Event: 'Direction du conseil pour l\'émission inaugurale de Sukuk du Sénégal — obligation islamique souveraine de 200M$, sursouscrite 2,5×',
+      tl4Year: '2018', tl4Event: 'Structuration du premier canal d\'IDE Hong Kong–Sénégal pour un fonds d\'infrastructure — déclenchement de l\'intérêt ultérieur des LP asiatiques',
+      tl5Year: '2021', tl5Event: 'Nommé conseiller stratégique de l\'APIX pour le programme de sensibilisation des investisseurs Asie-Pacifique lors du développement du GNL Grand Tortue',
+      tl6Year: '2024', tl6Event: 'Lancement de la plateforme Senegal Investment Intelligence pour systématiser le flux de transactions de qualité institutionnelle pour les allocateurs mondiaux',
     },
     dealFlowPage: {
       headerLabel: 'Intelligence Premium', headerTitle: 'Intelligence sur les Flux de Transactions',
@@ -877,6 +1081,61 @@ const translations: Record<Language, TranslationSet> = {
       premiumTitle: 'Rapports de Recherche Premium',
       premiumBody: 'Accédez aux documents de recherche institutionnelle au format PDF pour chaque opportunité de transaction active.',
       viewSampleReport: 'Voir un Rapport Exemple',
+      stageOrigination: 'Origination', stageStructuring: 'Structuration', stageDueDiligence: 'Due Diligence', stageTermSheet: 'Feuille de Conditions', stageClosing: 'Clôture',
+    },
+    accessRequestPage: {
+      title: 'Demande d\'Accès Institutionnel',
+      subtitle: 'Complétez ce formulaire structuré pour demander un accès vérifié à la plateforme Sénégal Capital Intelligence.',
+      returnToPlat: 'Retour à la Plateforme',
+      submittedTitle: 'Demande d\'Accès Soumise',
+      submittedBody: 'Votre demande d\'accès institutionnel a été soumise pour examen. Veuillez vérifier votre e-mail pour confirmer votre compte.',
+      submittedVerify: 'Notre équipe vérifiera vos identifiants et approuvera votre niveau d\'accès sous 2 jours ouvrables.',
+      submittedGoToSignIn: 'Aller à la Connexion',
+      step1: 'Organisation', step2: 'Rôle & Mandat', step3: 'Domaines d\'Intérêt', step4: 'Conformité', step5: 'Soumission',
+      orgDetailsTitle: 'Détails de l\'Organisation',
+      instNameLabel: 'Nom de l\'Institution *', instNamePlaceholder: 'ex. BOAD, IFC Afrique subsaharienne',
+      instTypeLabel: 'Type d\'Institution *', instTypePlaceholder: 'Sélectionnez le type d\'institution',
+      countryLabel: 'Pays d\'Enregistrement *', countryPlaceholder: 'ex. France, Sénégal, USA',
+      aumLabel: 'AUM / Taille du Portefeuille', aumPlaceholder: 'ex. USD 500M–1Md',
+      roleTitle: 'Rôle & Mandat',
+      firstNameLabel: 'Prénom *', firstNamePlaceholder: 'Prénom',
+      lastNameLabel: 'Nom de Famille *', lastNamePlaceholder: 'Nom',
+      profTitleLabel: 'Titre Professionnel', profTitlePlaceholder: 'ex. Directeur des Marchés Émergents',
+      roleCatLabel: 'Catégorie de Rôle *', roleCatPlaceholder: 'Sélectionnez votre rôle',
+      instEmailLabel: 'Email Institutionnel *', instEmailPlaceholder: 'nom@institution.com',
+      instEmailNote: 'Les adresses e-mail personnelles ne sont pas acceptées.',
+      passwordLabel: 'Mot de passe * (min 8 caractères)', passwordPlaceholder: '••••••••',
+      areasTitle: 'Domaines d\'Intérêt',
+      areasSubtitle: 'Sélectionnez tous les domaines thématiques pertinents pour le mandat de votre institution.',
+      horizonLabel: 'Horizon d\'Investissement', horizonPlaceholder: 'Sélectionnez l\'horizon',
+      horizon1: 'Court terme (<12 mois)', horizon2: 'Moyen terme (1–3 ans)',
+      horizon3: 'Long terme (3–10 ans)', horizon4: 'Infrastructure / Capital Patient (10+ ans)',
+      complianceTitle: 'Attestation de Conformité',
+      complianceBody: 'L\'accès au contenu restreint de cette plateforme constitue la réception d\'informations non publiques matérielles relatives aux opérations des marchés de capitaux souverains. En continuant, vous confirmez la conformité de votre institution aux réglementations applicables.',
+      complianceCheck: 'Je confirme être un représentant autorisé d\'une entité institutionnelle réglementée et que mon accès est conforme aux réglementations applicables en matière de valeurs mobilières et de services financiers.',
+      ndaCheck: 'Je reconnais que les informations accessibles via cette plateforme sont confidentielles et ne peuvent être redistribuées sans consentement écrit préalable.',
+      complianceNote: 'Cette plateforme est conforme au RGPD de l\'UE, à la Loi sénégalaise sur la Protection des Données Personnelles (Loi n° 2008-12) et aux normes GAFI applicables.',
+      reviewTitle: 'Révision & Soumission',
+      reviewInstitution: 'Institution', reviewCountry: 'Pays', reviewAum: 'AUM',
+      reviewName: 'Nom', reviewTitleField: 'Titre', reviewRole: 'Rôle',
+      reviewEmail: 'Email', reviewAreas: 'Domaines d\'Intérêt', reviewHorizon: 'Horizon',
+      reviewCompliance: '✓ Conformité attestée · ✓ Confidentialité acceptée',
+      submitBtn: 'Soumettre la Demande d\'Accès', submittingBtn: 'Soumission en cours…',
+      backBtn: 'Retour', continueBtn: 'Continuer',
+      alreadyHaveAccess: 'Déjà un accès ?', signInLink: 'Se Connecter',
+      area1: 'Énergie & Ressources Naturelles', area2: 'Finance d\'Infrastructure',
+      area3: 'ARR & Actifs Numériques', area4: 'Mines & Matières Premières',
+      area5: 'Règlement Numérique & Stablecoins', area6: 'Dette Souveraine & Finance Mixte',
+      area7: 'Intégration Régionale CEDEAO', area8: 'ESG & Finance d\'Impact',
+      role1: 'Gestionnaire de Portefeuille / DI', role2: 'Analyste en Investissement',
+      role3: 'Mandats de Conseil Souverain', role4: 'Institution de Finance du Développement',
+      role5: 'Responsable Gouvernemental / Ministériel', role6: 'Conseil Juridique & Conformité',
+      role7: 'Institution Académique / de Recherche', role8: 'Autre Rôle Institutionnel',
+      instType1: 'Fonds de Pension / Compagnie d\'Assurance', instType2: 'Société de Gestion d\'Actifs',
+      instType3: 'Banque Commerciale / d\'Investissement', instType4: 'Institution de Finance du Développement (IFD)',
+      instType5: 'Organisation Multilatérale', instType6: 'Gouvernement / Entité Souveraine',
+      instType7: 'Family Office / Fondation', instType8: 'Institution de Recherche / Politique',
+      instType9: 'Autre',
     },
   },
 
@@ -970,6 +1229,10 @@ const translations: Record<Language, TranslationSet> = {
       tagline: '塞内加尔资本情报——主权级投资研究',
       disclaimer: '本平台为机构受众提供分析和信息内容。本文不构成任何财务、法律或投资建议。',
       copyright: '© 2025 塞内加尔资本情报。保留所有权利。',
+      platformLabel: '平台', intelligenceLabel: '情报门户',
+      linkHome: '首页', linkWhySenegal: '为何选择塞内加尔', linkSectors: '战略行业', linkRwa: '实物资产与数字化', linkPartnerships: '机构合作', linkLeadership: '领导力',
+      intelDealFlow: '交易流情报', intelRwaModels: '实物资产结构化模型', intelDigitalSettlement: '数字结算框架', intelDossiers: '投资者档案', intelPremiumReports: '高级报告',
+      privacyPolicy: '隐私政策', termsOfUse: '使用条款', institutionalAccess: '机构访问',
     },
     whySenegalPage: {
       headerLabel: '地缘政治背景',
@@ -1101,6 +1364,42 @@ const translations: Record<Language, TranslationSet> = {
       stat2: '5', stat2Label: '活跃在塞内加尔的多边开发金融机构',
       stat3: 'UEMOA', stat3Label: '货币联盟框架',
       stat4: 'AfCFTA', stat4Label: '大陆自由贸易背景',
+      min1Name: '财政与预算部', min1Role: '财政框架管理机构',
+      min1Desc: '控制PSE内的税收激励框架，监督PPP采购流程，并签署与多边共同投资者的混合融资结构。SEZ税收优惠的关键接口。',
+      min1M1: 'PPP采购', min1M2: '税收激励法规', min1M3: '基础设施预算分配',
+      min2Name: 'APIX — 投资促进署', min2Role: 'FDI首要入口',
+      min2Desc: '处理投资便利化的主要政府机构。APIX管理一站式服务平台、Diamniadio经济特区特许权和投资者后续服务。',
+      min2M1: '经济特区特许管理', min2M2: '一站式服务门户', min2M3: '投资者后续服务',
+      min3Name: 'BCEAO — 西非中央银行', min3Role: '货币与汇率管理机构',
+      min3Desc: 'BCEAO管理下的CFA法郎稳定性提供了撒哈拉以南非洲罕见的货币可预测性。BCEAO还监管UEMOA八个成员国的金融科技许可。',
+      min3M1: 'CFA法郎稳定', min3M2: '金融科技许可（UEMOA）', min3M3: '跨境支付轨道',
+      min4Name: '非洲开发银行', min4Role: '多边发展融资',
+      min4Desc: '非洲最大的多边开发银行在能源、交通和农业基础设施领域进行共同投资，提供包括担保和优先损失份额在内的风险缓解工具。',
+      min4M1: '优先损失担保', min4M2: '基础设施联合融资', min4M3: '能力建设赠款',
+      min5Name: 'IFC — 世界银行集团', min5Role: '私营部门发展部门',
+      min5Desc: 'IFC在塞内加尔的投资组合涵盖金融包容、农业企业和可再生能源。其投资创造了解锁机构共同投资者的银行可行性信号。',
+      min5M1: '直接股权投资', min5M2: '贷款担保', min5M3: 'ESG技术援助',
+      min6Name: 'Afreximbank', min6Role: '泛非出口融资',
+      min6Desc: '为面向非洲内部和全球市场的制造商提供贸易融资、循环信贷设施和结构化出口融资。经济特区出口走廊的关键推动者。',
+      min6M1: '出口信贷设施', min6M2: '贸易保险', min6M3: '非洲内部贸易支持',
+      struct1Full: '公私合作伙伴关系', struct1Desc: '用于港口、公路、能源基础设施和数字园区的政府特许经营模式。APIX管理与IFC绩效标准对齐的采购框架。',
+      struct1S1: '能源电网扩展', struct1S2: '港口物流', struct1S3: '数字园区特许权',
+      struct2Full: '合资企业', struct2Desc: '与塞内加尔公共或私人合作伙伴的直接股权共同投资。常见于工业制造、农产品加工和旅游区酒店开发。',
+      struct2S1: '制造业', struct2S2: '农产品加工', struct2S3: '酒店业',
+      struct3Full: '伊斯兰金融工具', struct3Desc: '日益用于基础设施融资的符合伊斯兰教法的主权和企业债券。塞内加尔于2014年发行了首只Sukuk——这一模式现已在区域内复制。',
+      struct3S1: '主权基础设施债券', struct3S2: '房地产开发', struct3S3: '贸易融资',
+      struct4Full: '混合融资', struct4Desc: '来自开发金融机构（IFC、非洲开发银行、USAID）的优惠资本通过优先损失份额和担保降低私人投资风险。气候基础设施的标准结构。',
+      struct4S1: '可再生能源', struct4S2: '生态旅游', struct4S3: '农业金融',
+      legCategory: '区域与大陆机构',
+      leg1Name: 'BOAD', leg1FullName: '西非开发银行',
+      leg1Role: '为UEMOA成员国的公共和私人发展项目提供长期融资的区域开发银行。基础设施和农业价值链项目的关键联合融资伙伴。',
+      leg1Alignment: '基础设施联合融资、混合融资担保、农业发展贷款',
+      leg2Name: '西非经共体委员会', leg2FullName: '西非国家经济共同体',
+      leg2Role: '在15个西非国家制定贸易、投资和基础设施政策的区域一体化机构。西非经共体贸易自由化方案和投资政策框架定义了区域资本流动的监管架构。',
+      leg2Alignment: '贸易自由化、投资协议、跨境基础设施',
+      leg3Name: '非盟与AfCFTA', leg3FullName: '非洲联盟与非洲大陆自由贸易区',
+      leg3Role: 'AfCFTA作为参与国最多的世界最大自由贸易区，创造了西非经共体一体化获得放大投资相关性的大陆政策背景。',
+      leg3Alignment: '大陆自由贸易、投资便利化、知识产权框架',
     },
     insightsPage: {
       headerLabel: '分析情报',
@@ -1152,6 +1451,28 @@ const translations: Record<Language, TranslationSet> = {
       dossiersTitle: '投资者档案',
       dossiersBody: '关于关键决策者和政策轨迹分析的全面机构档案面向经验证的机构合作伙伴开放。',
       dossiersBtn: '访问投资者档案',
+      leader1Name: '总统巴西鲁·迪奥马耶·法耶', leader1Title: '塞内加尔共和国总统',
+      leader1Context: '2024年3月当选，法耶总统的政府提出了以经济主权、油气收入管理和加速工业化为核心的"塞内加尔2050愿景"框架。其政府在自然资源治理和公共投资战略上的定位是机构投资者的关键变量。',
+      leader1Focus: '经济主权、油气收入治理、产业政策',
+      leader2Name: '总理乌斯曼·松科', leader2Title: '塞内加尔总理',
+      leader2Context: '松科总理强调国内资源动员、重新谈判油气合同以及重新调整塞内加尔的发展伙伴关系架构。他的经济政策立场对外国机构资本的参与条件有直接影响。',
+      leader2Focus: '资源合同治理、国内工业化、发展融资架构',
+      leader3Name: '让-克洛德·卡西·布鲁博士（职位参考）', leader3Title: '前西非经共体委员会主席',
+      leader3Context: '西非经共体委员会领导层塑造区域一体化议程、贸易自由化框架和跨境投资便利化环境，为塞内加尔在区域资本形成生态系统中的定位提供背景。',
+      leader3Focus: '区域一体化、贸易便利化、西非经共体货币议程',
+      leader4Name: 'BCEAO行长', leader4Title: '西非中央银行行长',
+      leader4Context: 'BCEAO行长监督UEMOA八国区域的货币政策、银行监管和数字货币研究。货币稳定性和对数字资产的监管立场是机构投资环境的关键决定因素。',
+      leader4Focus: '货币政策、数字资产监管、金融体系稳定',
+      svc1Title: '市场进入战略', svc1Desc: '从监管导航到合作伙伴识别和机构利益相关者映射——为西非首次投资者提供全面的市场进入架构。',
+      svc2Title: '交易发起与结构化', svc2Desc: 'PPP投标咨询、合资结构化、Sukuk发行支持，以及与IFC、非洲开发银行和双边开发金融机构的混合融资安排。',
+      svc3Title: '机构关系', svc3Desc: '与APIX、财政部和基础设施部以及西非经共体成员国高级官员的直接接触。',
+      svc4Title: '投资者代表', svc4Desc: '为香港、新加坡和日内瓦的国际投资者提供实地代表——协助尽职调查和监管审批。',
+      tl1Year: '2004', tl1Event: '西非首个顾问授权——科特迪瓦危机后重建的基础设施融资',
+      tl2Year: '2009', tl2Event: '在塞内加尔IMF第四条款合规期间建立达喀尔业务——构建BCEAO机构网络',
+      tl3Year: '2014', tl3Event: '领导塞内加尔首次Sukuk发行顾问工作——2亿美元主权伊斯兰债券，超额认购2.5倍',
+      tl4Year: '2018', tl4Event: '构建首个香港-塞内加尔基础设施基金FDI渠道——引发后续亚洲LP兴趣',
+      tl5Year: '2021', tl5Event: '被任命为APIX亚太投资者外联项目战略顾问，参与Grand Tortue液化天然气开发',
+      tl6Year: '2024', tl6Event: '启动塞内加尔投资情报平台，为全球配置者系统化机构级交易流',
     },
     dealFlowPage: {
       headerLabel: '高级情报', headerTitle: '交易流情报',
@@ -1174,6 +1495,61 @@ const translations: Record<Language, TranslationSet> = {
       premiumTitle: '高级研究报告',
       premiumBody: '获取每个活跃交易机会的PDF格式机构研究文档。',
       viewSampleReport: '查看示例报告',
+      stageOrigination: '发起', stageStructuring: '结构化', stageDueDiligence: '尽职调查', stageTermSheet: '条款清单', stageClosing: '交割',
+    },
+    accessRequestPage: {
+      title: '机构访问申请',
+      subtitle: '完成此结构化入职表单，以申请获得塞内加尔资本情报平台的验证访问权限。',
+      returnToPlat: '返回平台',
+      submittedTitle: '访问申请已提交',
+      submittedBody: '您的机构访问申请已提交审核。请检查您的电子邮件以验证您的账户。',
+      submittedVerify: '我们的团队将在2个工作日内验证您的凭证并批准您的访问级别。',
+      submittedGoToSignIn: '前往登录',
+      step1: '组织', step2: '角色与授权', step3: '关注领域', step4: '合规', step5: '提交',
+      orgDetailsTitle: '组织详情',
+      instNameLabel: '机构名称 *', instNamePlaceholder: '例如 BOAD、IFC撒哈拉以南非洲',
+      instTypeLabel: '机构类型 *', instTypePlaceholder: '选择机构类型',
+      countryLabel: '注册国 *', countryPlaceholder: '例如 法国、塞内加尔、美国',
+      aumLabel: 'AUM / 投资组合规模', aumPlaceholder: '例如 5亿-10亿美元',
+      roleTitle: '角色与授权',
+      firstNameLabel: '名 *', firstNamePlaceholder: '名',
+      lastNameLabel: '姓 *', lastNamePlaceholder: '姓',
+      profTitleLabel: '职位', profTitlePlaceholder: '例如 新兴市场主管',
+      roleCatLabel: '角色类别 *', roleCatPlaceholder: '选择您的角色',
+      instEmailLabel: '机构邮箱 *', instEmailPlaceholder: 'name@institution.com',
+      instEmailNote: '不接受个人电子邮件地址。',
+      passwordLabel: '密码 *（至少8个字符）', passwordPlaceholder: '••••••••',
+      areasTitle: '关注领域',
+      areasSubtitle: '选择与您机构授权相关的所有主题领域。',
+      horizonLabel: '投资期限', horizonPlaceholder: '选择期限',
+      horizon1: '短期（<12个月）', horizon2: '中期（1-3年）',
+      horizon3: '长期（3-10年）', horizon4: '基础设施/耐心资本（10年以上）',
+      complianceTitle: '合规确认',
+      complianceBody: '访问本平台的受限内容构成接收与主权资本市场运营相关的重大非公开信息。继续操作即确认您的机构符合适用的证券法规。',
+      complianceCheck: '我确认我是受监管机构实体的授权代表，且我的访问符合适用的证券和金融服务法规。',
+      ndaCheck: '我确认通过本平台访问的信息是保密的，未经事先书面同意不得再分发。',
+      complianceNote: '本平台符合欧盟GDPR、塞内加尔个人数据保护法（2008-12号法律）和适用的FATF标准。',
+      reviewTitle: '审核与提交',
+      reviewInstitution: '机构', reviewCountry: '国家', reviewAum: 'AUM',
+      reviewName: '姓名', reviewTitleField: '职位', reviewRole: '角色',
+      reviewEmail: '邮箱', reviewAreas: '关注领域', reviewHorizon: '期限',
+      reviewCompliance: '✓ 合规已确认 · ✓ 保密已接受',
+      submitBtn: '提交访问申请', submittingBtn: '提交中…',
+      backBtn: '返回', continueBtn: '继续',
+      alreadyHaveAccess: '已有访问权限？', signInLink: '登录',
+      area1: '能源与自然资源', area2: '基础设施融资',
+      area3: '实物资产与数字资产', area4: '矿业与大宗商品',
+      area5: '数字结算与稳定币', area6: '主权债务与混合融资',
+      area7: '西非经共体区域一体化', area8: 'ESG与影响力金融',
+      role1: '投资组合经理/首席投资官', role2: '投资分析师',
+      role3: '主权咨询授权', role4: '开发金融机构',
+      role5: '政府/部委官员', role6: '法律与合规顾问',
+      role7: '学术/研究机构', role8: '其他机构角色',
+      instType1: '养老基金/保险公司', instType2: '资产管理公司',
+      instType3: '商业/投资银行', instType4: '开发金融机构（DFI）',
+      instType5: '多边组织', instType6: '政府/主权实体',
+      instType7: '家族办公室/捐赠基金', instType8: '研究/政策机构',
+      instType9: '其他',
     },
   },
 

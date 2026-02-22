@@ -5,31 +5,31 @@ import AuthGate from '@/components/AuthGate';
 import ScrollReveal from '@/components/ScrollReveal';
 import carloPortrait from '@/assets/carlo-portrait.jpg';
 
-const leaders = [
-  { name: 'President Bassirou Diomaye Faye', title: 'President of the Republic of Senegal', context: 'Elected in March 2024, President Faye\'s administration has articulated a "Sénégal Vision 2050" framework centered on economic sovereignty, hydrocarbon revenue management, and accelerated industrialization. His government\'s positioning on natural resource governance and public investment strategy is a key variable for institutional investors.', focus: 'Economic sovereignty, hydrocarbon revenue governance, industrial policy', locked: false },
-  { name: 'Prime Minister Ousmane Sonko', title: 'Prime Minister of Senegal', context: 'Prime Minister Sonko has emphasized domestic resource mobilization, renegotiation of hydrocarbon contracts, and a recalibration of Senegal\'s development partnership architecture. His economic policy positions have direct implications for the terms of engagement for foreign institutional capital.', focus: 'Resource contract governance, domestic industrialization, development finance architecture', locked: false },
-  { name: 'Dr. Jean-Claude Kassi Brou (position reference)', title: 'Former President — ECOWAS Commission', context: 'The ECOWAS Commission leadership shapes the regional integration agenda, trade liberalization framework, and cross-border investment facilitation environment that contextualizes Senegal\'s position within the regional capital formation ecosystem.', focus: 'Regional integration, trade facilitation, ECOWAS monetary agenda', locked: false },
-  { name: 'BCEAO Governor', title: 'Governor — Banque Centrale des États de l\'Afrique de l\'Ouest', context: 'The BCEAO Governor oversees monetary policy, banking regulation, and digital currency research for the eight-nation UEMOA zone. Monetary stability and regulatory posture on digital assets are critical institutional investment environment determinants.', focus: 'Monetary policy, digital asset regulation, financial system stability', locked: true },
-];
-
 const Leadership = () => {
   const { t } = useLanguage();
   const lp = t.leadershipPage;
 
+  const leaders = [
+    { name: lp.leader1Name, title: lp.leader1Title, context: lp.leader1Context, focus: lp.leader1Focus, locked: false },
+    { name: lp.leader2Name, title: lp.leader2Title, context: lp.leader2Context, focus: lp.leader2Focus, locked: false },
+    { name: lp.leader3Name, title: lp.leader3Title, context: lp.leader3Context, focus: lp.leader3Focus, locked: false },
+    { name: lp.leader4Name, title: lp.leader4Title, context: lp.leader4Context, focus: lp.leader4Focus, locked: true },
+  ];
+
   const services = [
-    { icon: Globe, title: 'Market Entry Strategy', desc: 'From regulatory navigation to partner identification and institutional stakeholder mapping — comprehensive market entry architecture for first-time investors in West Africa.', color: 'primary' },
-    { icon: Network, title: 'Deal Origination & Structuring', desc: 'PPP bid advisory, JV structuring, Sukuk issuance support, and blended finance arrangement with IFC, AfDB, and bilateral DFIs.', color: 'secondary' },
-    { icon: Briefcase, title: 'Institutional Relations', desc: 'Direct engagement with APIX, Ministries of Finance and Infrastructure, and senior officials across ECOWAS member states.', color: 'accent' },
-    { icon: Award, title: 'Investor Representation', desc: 'On-the-ground representation for international investors in Hong Kong, Singapore, and Geneva — navigating due diligence and regulatory approvals.', color: 'primary' },
+    { icon: Globe, title: lp.svc1Title, desc: lp.svc1Desc, color: 'primary' },
+    { icon: Network, title: lp.svc2Title, desc: lp.svc2Desc, color: 'secondary' },
+    { icon: Briefcase, title: lp.svc3Title, desc: lp.svc3Desc, color: 'accent' },
+    { icon: Award, title: lp.svc4Title, desc: lp.svc4Desc, color: 'primary' },
   ];
 
   const timeline = [
-    { year: '2004', event: 'First advisory mandate in West Africa — infrastructure financing for Côte d\'Ivoire post-crisis reconstruction' },
-    { year: '2009', event: 'Established Dakar presence during Senegal\'s IMF Article IV compliance — built BCEAO institutional network' },
-    { year: '2014', event: 'Led advisory on Senegal\'s inaugural Sukuk issuance — $200M sovereign Islamic bond, oversubscribed 2.5x' },
-    { year: '2018', event: 'Structured first Hong Kong–Senegal FDI channel for infrastructure fund — triggered subsequent Asian LP interest' },
-    { year: '2021', event: 'Appointed strategic advisor to APIX for Asia-Pacific investor outreach program during Grand Tortue LNG development' },
-    { year: '2024', event: 'Launched Senegal Investment Intelligence platform to systematize institutional-grade deal flow for global allocators' },
+    { year: lp.tl1Year, event: lp.tl1Event },
+    { year: lp.tl2Year, event: lp.tl2Event },
+    { year: lp.tl3Year, event: lp.tl3Event },
+    { year: lp.tl4Year, event: lp.tl4Event },
+    { year: lp.tl5Year, event: lp.tl5Event },
+    { year: lp.tl6Year, event: lp.tl6Event },
   ];
 
   return (

@@ -3,6 +3,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 
 const Footer = () => {
   const { t } = useLanguage();
+  const f = t.footer;
 
   return (
     <footer className="bg-atlantic-900 text-sand-300 border-t border-sand-200/10">
@@ -16,7 +17,7 @@ const Footer = () => {
               <span className="font-serif text-sand-50 text-2xl font-bold">Intelligence</span>
             </div>
             <p className="text-sm text-sand-400 leading-relaxed max-w-sm">
-              {t.footer.tagline}
+              {f.tagline}
             </p>
             <div className="flex gap-3 mt-5">
               <span className="label-caps text-[0.6rem] text-sand-500 border border-sand-200/15 px-2 py-1 rounded">
@@ -33,15 +34,15 @@ const Footer = () => {
 
           {/* Platform */}
           <div>
-            <h4 className="label-caps text-accent text-[0.65rem] mb-4">Platform</h4>
+            <h4 className="label-caps text-accent text-[0.65rem] mb-4">{f.platformLabel}</h4>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: 'Home', href: '/' },
-                { label: 'Why Senegal', href: '/why-senegal' },
-                { label: 'Strategic Sectors', href: '/sectors' },
-                { label: 'RWA & Digital', href: '/rwa-digital' },
-                { label: 'Partnerships', href: '/partnerships' },
-                { label: 'Leadership', href: '/leadership' },
+                { label: f.linkHome, href: '/' },
+                { label: f.linkWhySenegal, href: '/why-senegal' },
+                { label: f.linkSectors, href: '/sectors' },
+                { label: f.linkRwa, href: '/rwa-digital' },
+                { label: f.linkPartnerships, href: '/partnerships' },
+                { label: f.linkLeadership, href: '/leadership' },
               ].map(l => (
                 <li key={l.href}>
                   <Link to={l.href} className="text-sand-400 hover:text-accent transition-colors">
@@ -54,14 +55,14 @@ const Footer = () => {
 
           {/* Intelligence */}
           <div>
-            <h4 className="label-caps text-accent text-[0.65rem] mb-4">Intelligence Portal</h4>
+            <h4 className="label-caps text-accent text-[0.65rem] mb-4">{f.intelligenceLabel}</h4>
             <ul className="space-y-2.5 text-sm">
               {[
-                'Deal Flow Intelligence',
-                'RWA Structuring Models',
-                'Digital Settlement Framework',
-                'Investor Dossiers',
-                'Premium Reports',
+                f.intelDealFlow,
+                f.intelRwaModels,
+                f.intelDigitalSettlement,
+                f.intelDossiers,
+                f.intelPremiumReports,
               ].map(item => (
                 <li key={item}>
                   <Link to="/login" className="text-sand-500 hover:text-sand-300 transition-colors flex items-center gap-1.5">
@@ -78,16 +79,16 @@ const Footer = () => {
 
         {/* Disclaimer */}
         <p className="text-xs text-sand-500 leading-relaxed max-w-3xl mb-6">
-          {t.footer.disclaimer}
+          {f.disclaimer}
         </p>
 
         {/* Bottom */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
-          <span className="text-xs text-sand-600">{t.footer.copyright}</span>
+          <span className="text-xs text-sand-600">{f.copyright}</span>
           <div className="flex gap-4 text-xs text-sand-600">
-            <span>Privacy Policy</span>
-            <span>Terms of Use</span>
-            <span>Institutional Access</span>
+            <span>{f.privacyPolicy}</span>
+            <span>{f.termsOfUse}</span>
+            <span>{f.institutionalAccess}</span>
           </div>
         </div>
       </div>
