@@ -1,1 +1,7 @@
 project_id = "iokroqynbclemyqliztq"
+
+[functions.ai-proposal-analysis]
+verify_jwt = false
+
+[functions.enrich-proposal-data]
+verify_jwt = false

@@ -5,28 +5,23 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, FileText, Download, Loader2, Shield, Lock } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import ScrollReveal from '@/components/ScrollReveal';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 interface DocItem {
-  id: string;
-  name: string;
-  description: string | null;
-  file_path: string;
-  file_type: string;
-  file_size: number | null;
-  deal_id: string;
-  created_at: string;
+  id: string; name: string; description: string | null; file_path: string;
+  file_type: string; file_size: number | null; deal_id: string; created_at: string;
 }
 
 const PremiumReports = () => {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const { t } = useLanguage();
+  const p = t.premiumReportsPage;
   const [documents, setDocuments] = useState<DocItem[]>([]);
   const [verificationStatus, setVerificationStatus] = useState<string>('pending');
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!authLoading && !user) navigate('/login');
-  }, [user, authLoading, navigate]);
+  useEffect(() => { if (!authLoading && !user) navigate('/login'); }, [user, authLoading, navigate]);
 
   useEffect(() => {
     if (!user) return;
@@ -45,16 +40,10 @@ const PremiumReports = () => {
 
   const handleDownload = async (filePath: string, fileName: string) => {
     const { data } = await supabase.storage.from('deal-documents').createSignedUrl(filePath, 60);
-    if (data?.signedUrl) {
-      const a = document.createElement('a');
-      a.href = data.signedUrl;
-      a.download = fileName;
-      a.click();
-    }
+    if (data?.signedUrl) { const a = document.createElement('a'); a.href = data.signedUrl; a.download = fileName; a.click(); }
   };
 
   const isVerified = verificationStatus === 'verified_institutional';
-
   if (authLoading || !user) return null;
 
   return (
@@ -63,16 +52,14 @@ const PremiumReports = () => {
         <div className="container mx-auto px-4">
           <ScrollReveal variant="fade-up">
             <Link to="/portal" className="inline-flex items-center gap-1.5 text-accent text-xs mb-6 hover:text-accent-light transition-colors">
-              <ArrowLeft size={12} /> Back to Portal
+              <ArrowLeft size={12} /> {p.backToPortal}
             </Link>
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">PREMIUM INTELLIGENCE</span>
+              <span className="label-caps text-accent text-[0.65rem]">{p.headerLabel}</span>
             </div>
-            <h1 className="display-lg text-sand-50 mb-3">Premium Reports</h1>
-            <p className="text-sand-300 text-sm max-w-2xl leading-relaxed">
-              Institutional research reports, deal teasers, term sheets, and sector analysis documents. Access requires verified institutional status.
-            </p>
+            <h1 className="display-lg text-sand-50 mb-3">{p.headerTitle}</h1>
+            <p className="text-sand-300 text-sm max-w-2xl leading-relaxed">{p.headerDesc}</p>
           </ScrollReveal>
         </div>
       </section>
@@ -83,12 +70,12 @@ const PremiumReports = () => {
             <div className="bg-accent/10 border border-accent/20 rounded-lg p-6 mb-8 flex items-start gap-4">
               <Lock size={20} className="text-accent shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-serif text-foreground font-semibold mb-1">Verification Required</h3>
+                <h3 className="font-serif text-foreground font-semibold mb-1">{p.verificationRequired}</h3>
                 <p className="text-sm text-muted-foreground mb-3">
-                  Document downloads are available to verified institutional investors. Your verification status is currently: <span className="text-accent font-medium">{verificationStatus}</span>.
+                  {p.verificationBody} <span className="text-accent font-medium">{verificationStatus}</span>.
                 </p>
                 <Link to="/access-request" className="text-sm text-accent hover:text-accent-light font-medium transition-colors">
-                  Complete verification →
+                  {p.completeVerification}
                 </Link>
               </div>
             </div>
@@ -96,14 +83,12 @@ const PremiumReports = () => {
         )}
 
         {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <Loader2 size={24} className="text-accent animate-spin" />
-          </div>
+          <div className="flex items-center justify-center py-20"><Loader2 size={24} className="text-accent animate-spin" /></div>
         ) : documents.length === 0 ? (
           <ScrollReveal variant="fade-up">
             <div className="text-center py-20">
               <FileText size={32} className="mx-auto mb-4 text-muted-foreground opacity-30" />
-              <p className="text-muted-foreground">No reports available yet. Check back soon.</p>
+              <p className="text-muted-foreground">{p.noReports} {p.noReportsBody}</p>
             </div>
           </ScrollReveal>
         ) : (
@@ -123,10 +108,7 @@ const PremiumReports = () => {
                     </p>
                   </div>
                   {isVerified ? (
-                    <button
-                      onClick={() => handleDownload(doc.file_path, doc.name)}
-                      className="p-2.5 text-accent hover:text-accent-light transition-colors rounded-lg hover:bg-accent/10"
-                    >
+                    <button onClick={() => handleDownload(doc.file_path, doc.name)} className="p-2.5 text-accent hover:text-accent-light transition-colors rounded-lg hover:bg-accent/10">
                       <Download size={16} />
                     </button>
                   ) : (

@@ -27,6 +27,7 @@ import RWAModels from "./pages/RWAModels";
 import DigitalSettlement from "./pages/DigitalSettlement";
 import InvestorDossiers from "./pages/InvestorDossiers";
 import PremiumReportsPage from "./pages/PremiumReports";
+import ProposalSubmission from "./pages/ProposalSubmission";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -71,6 +72,7 @@ const App = () => (
                 <Route path="/portal/digital-settlement" element={<DigitalSettlement />} />
                 <Route path="/portal/investor-dossiers" element={<InvestorDossiers />} />
                 <Route path="/portal/premium-reports" element={<PremiumReportsPage />} />
+                <Route path="/portal/submit-proposal" element={<ProposalSubmission />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/access-request" element={<AccessRequest />} />
                 <Route path="/reset-password" element={<ResetPassword />} />
