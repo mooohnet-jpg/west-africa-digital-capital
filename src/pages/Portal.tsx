@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CheckCircle2, Clock, XCircle, FileText, MessageSquare, Sparkles, ArrowRight, Loader2, Shield, Download, Layers, Globe, BookOpen } from 'lucide-react';
+import { CheckCircle2, Clock, XCircle, FileText, MessageSquare, Sparkles, ArrowRight, Loader2, Shield, Download, Layers, Globe, BookOpen, Send } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useLanguage } from '@/i18n/LanguageContext';
 import { supabase } from '@/integrations/supabase/client';
 import ScrollReveal from '@/components/ScrollReveal';
 
@@ -34,6 +35,8 @@ interface DocAccess {
 const Portal = () => {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const { t } = useLanguage();
+  const p = t.portalPage;
   const [profile, setProfile] = useState<Profile | null>(null);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [documents, setDocuments] = useState<DocAccess[]>([]);
@@ -57,7 +60,6 @@ const Portal = () => {
 
       if (profileRes.data) setProfile(profileRes.data as Profile);
 
-      // Enrich inquiries with deal names
       const inqs = (inquiriesRes.data || []) as Inquiry[];
       if (inqs.length > 0) {
         const dealIds = [...new Set(inqs.map(i => i.deal_id))];
@@ -67,7 +69,6 @@ const Portal = () => {
       }
       setInquiries(inqs);
 
-      // Enrich docs with deal names
       const docs = (docsRes.data || []) as DocAccess[];
       if (docs.length > 0) {
         const dealIds = [...new Set(docs.map(d => d.deal_id))];
@@ -81,7 +82,6 @@ const Portal = () => {
     load();
   }, [user]);
 
-  // Fetch AI suggestions
   useEffect(() => {
     if (!profile || !user) return;
     const fetchSuggestions = async () => {
@@ -98,9 +98,7 @@ const Portal = () => {
         if (!error && data?.suggestions) {
           setAiSuggestions(data.suggestions);
         }
-      } catch {
-        // Silently fail
-      }
+      } catch {}
       setLoadingSuggestions(false);
     };
     fetchSuggestions();
@@ -118,9 +116,9 @@ const Portal = () => {
 
   const vs = profile?.verification_status;
   const statusConfig = {
-    verified_institutional: { icon: CheckCircle2, label: 'Verified Institutional', color: 'text-secondary', bg: 'bg-secondary/10 border-secondary/20' },
-    pending: { icon: Clock, label: 'Verification Pending', color: 'text-accent', bg: 'bg-accent/10 border-accent/20' },
-    rejected: { icon: XCircle, label: 'Access Rejected', color: 'text-destructive', bg: 'bg-destructive/10 border-destructive/20' },
+    verified_institutional: { icon: CheckCircle2, label: p.verifiedLabel, color: 'text-secondary', bg: 'bg-secondary/10 border-secondary/20', body: p.verifiedBody },
+    pending: { icon: Clock, label: p.pendingLabel, color: 'text-accent', bg: 'bg-accent/10 border-accent/20', body: p.pendingBody },
+    rejected: { icon: XCircle, label: p.rejectedLabel, color: 'text-destructive', bg: 'bg-destructive/10 border-destructive/20', body: p.rejectedBody },
   };
   const status = statusConfig[vs as keyof typeof statusConfig] || statusConfig.pending;
   const StatusIcon = status.icon;
@@ -133,18 +131,17 @@ const Portal = () => {
 
   return (
     <div className="min-h-screen pt-16">
-      {/* Header */}
       <section className="py-16 bg-atlantic-900">
         <div className="container mx-auto px-4">
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">Investor Portal</span>
+              <span className="label-caps text-accent text-[0.65rem]">{p.headerLabel}</span>
             </div>
             <h1 className="display-lg text-sand-50 mb-3">
-              Welcome{profile?.full_name ? `, ${profile.full_name}` : ''}
+              {p.welcomePrefix}{profile?.full_name ? `, ${profile.full_name}` : ''}
             </h1>
-            <p className="text-sand-300 text-sm">{profile?.institution || 'Institutional Partner'}</p>
+            <p className="text-sand-300 text-sm">{profile?.institution || p.institutionalPartner}</p>
           </ScrollReveal>
         </div>
       </section>
@@ -156,43 +153,34 @@ const Portal = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left column */}
             <div className="lg:col-span-2 space-y-8">
-              {/* Verification Status */}
               <ScrollReveal variant="fade-up">
                 <div className={`p-6 rounded border ${status.bg}`}>
                   <div className="flex items-center gap-3 mb-2">
                     <StatusIcon size={20} className={status.color} />
                     <h2 className="font-serif text-foreground font-semibold text-lg">{status.label}</h2>
                   </div>
-                  <p className="text-sm text-muted-foreground">
-                    {vs === 'verified_institutional'
-                      ? 'You have full access to all institutional deal flow, documents, and research reports.'
-                      : vs === 'pending'
-                      ? 'Your institutional verification is under review. An administrator will verify your credentials shortly.'
-                      : 'Your access request was not approved. Please contact us for more information.'}
-                  </p>
+                  <p className="text-sm text-muted-foreground">{status.body}</p>
                   {vs !== 'verified_institutional' && (
                     <Link to="/access-request" className="inline-flex items-center gap-1.5 mt-3 text-sm text-accent hover:text-accent-light font-medium transition-colors">
-                      Update Application <ArrowRight size={12} />
+                      {p.updateApplication} <ArrowRight size={12} />
                     </Link>
                   )}
                 </div>
               </ScrollReveal>
 
-              {/* Deal Inquiries */}
               <ScrollReveal variant="fade-up" delay={80}>
                 <div className="bg-card border border-border rounded shadow-card">
                   <div className="p-5 border-b border-border flex items-center gap-2">
                     <MessageSquare size={16} className="text-primary" />
-                    <h2 className="font-serif text-foreground font-semibold">Your Deal Inquiries</h2>
-                    <span className="ml-auto label-caps text-[0.6rem] text-muted-foreground">{inquiries.length} submitted</span>
+                    <h2 className="font-serif text-foreground font-semibold">{p.inquiriesTitle}</h2>
+                    <span className="ml-auto label-caps text-[0.6rem] text-muted-foreground">{inquiries.length} {p.inquiriesSubmitted}</span>
                   </div>
                   {inquiries.length === 0 ? (
                     <div className="p-8 text-center text-muted-foreground">
                       <MessageSquare size={24} className="mx-auto mb-3 opacity-30" />
-                      <p className="text-sm">No inquiries yet.</p>
-                      <Link to="/deal-flow" className="text-xs text-accent hover:text-accent-light mt-2 inline-block">Browse Deal Flow →</Link>
+                      <p className="text-sm">{p.noInquiriesTitle}</p>
+                      <Link to="/deal-flow" className="text-xs text-accent hover:text-accent-light mt-2 inline-block">{p.noInquiriesLink}</Link>
                     </div>
                   ) : (
                     <div className="divide-y divide-border">
@@ -217,17 +205,16 @@ const Portal = () => {
                 </div>
               </ScrollReveal>
 
-              {/* Documents */}
               <ScrollReveal variant="fade-up" delay={160}>
                 <div className="bg-card border border-border rounded shadow-card">
                   <div className="p-5 border-b border-border flex items-center gap-2">
                     <FileText size={16} className="text-primary" />
-                    <h2 className="font-serif text-foreground font-semibold">Available Documents</h2>
+                    <h2 className="font-serif text-foreground font-semibold">{p.documentsTitle}</h2>
                   </div>
                   {documents.length === 0 ? (
                     <div className="p-8 text-center text-muted-foreground">
                       <FileText size={24} className="mx-auto mb-3 opacity-30" />
-                      <p className="text-sm">No documents available yet.</p>
+                      <p className="text-sm">{p.noDocuments}</p>
                     </div>
                   ) : (
                     <div className="divide-y divide-border">
@@ -253,19 +240,18 @@ const Portal = () => {
               </ScrollReveal>
             </div>
 
-            {/* Right column — AI suggestions */}
             <div className="space-y-6">
               <ScrollReveal variant="fade-up" delay={100}>
                 <div className="bg-card border border-border rounded shadow-card">
                   <div className="p-5 border-b border-border flex items-center gap-2">
                     <Sparkles size={16} className="text-accent" />
-                    <h2 className="font-serif text-foreground font-semibold text-sm">AI-Powered Suggestions</h2>
+                    <h2 className="font-serif text-foreground font-semibold text-sm">{p.aiSuggestionsTitle}</h2>
                   </div>
                   <div className="p-5">
                     {loadingSuggestions ? (
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <Loader2 size={14} className="animate-spin" />
-                        <span>Generating personalized insights…</span>
+                        <span>{p.aiSuggestionsLoading}</span>
                       </div>
                     ) : aiSuggestions.length > 0 ? (
                       <ul className="space-y-3">
@@ -277,7 +263,7 @@ const Portal = () => {
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-sm text-muted-foreground">Suggestions will appear based on your activity and profile.</p>
+                      <p className="text-sm text-muted-foreground">{p.aiSuggestionsEmpty}</p>
                     )}
                   </div>
                 </div>
@@ -285,25 +271,28 @@ const Portal = () => {
 
               <ScrollReveal variant="fade-up" delay={200}>
                 <div className="bg-card border border-border rounded shadow-card p-5">
-                  <h3 className="font-serif text-foreground font-semibold text-sm mb-3">Quick Links</h3>
+                  <h3 className="font-serif text-foreground font-semibold text-sm mb-3">{p.quickLinksTitle}</h3>
                   <div className="space-y-2">
                     <Link to="/deal-flow" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
-                      <Shield size={12} /> Deal Flow Intelligence
+                      <Shield size={12} /> {p.linkDealFlow}
+                    </Link>
+                    <Link to="/portal/submit-proposal" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
+                      <Send size={12} /> {p.linkSubmitProposal}
                     </Link>
                     <Link to="/portal/rwa-models" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
-                      <Layers size={12} /> RWA Structuring Models
+                      <Layers size={12} /> {p.linkRwaModels}
                     </Link>
                     <Link to="/portal/digital-settlement" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
-                      <Globe size={12} /> Digital Settlement Framework
+                      <Globe size={12} /> {p.linkDigitalSettlement}
                     </Link>
                     <Link to="/portal/investor-dossiers" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
-                      <BookOpen size={12} /> Investor Dossiers
+                      <BookOpen size={12} /> {p.linkDossiers}
                     </Link>
                     <Link to="/portal/premium-reports" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
-                      <FileText size={12} /> Premium Reports
+                      <FileText size={12} /> {p.linkPremiumReports}
                     </Link>
                     <Link to="/insights" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
-                      <ArrowRight size={12} /> Market Insights
+                      <ArrowRight size={12} /> {p.linkInsights}
                     </Link>
                   </div>
                 </div>

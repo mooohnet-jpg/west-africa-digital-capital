@@ -319,6 +319,21 @@ export interface TranslationSet {
     backToPortal: string; verificationRequired: string; verificationBody: string;
     completeVerification: string; noReports: string; noReportsBody: string;
   };
+  // Portal page
+  portalPage: {
+    headerLabel: string; welcomePrefix: string;
+    institutionalPartner: string;
+    verifiedLabel: string; pendingLabel: string; rejectedLabel: string;
+    verifiedBody: string; pendingBody: string; rejectedBody: string;
+    updateApplication: string;
+    inquiriesTitle: string; inquiriesSubmitted: string;
+    noInquiriesTitle: string; noInquiriesLink: string;
+    documentsTitle: string; noDocuments: string;
+    aiSuggestionsTitle: string; aiSuggestionsLoading: string; aiSuggestionsEmpty: string;
+    quickLinksTitle: string;
+    linkDealFlow: string; linkSubmitProposal: string; linkRwaModels: string;
+    linkDigitalSettlement: string; linkDossiers: string; linkPremiumReports: string; linkInsights: string;
+  };
   // Proposals
   proposalPage: {
     headerLabel: string; headerTitle: string; headerDesc: string;
@@ -823,6 +838,22 @@ const translations: Record<Language, TranslationSet> = {
       headerLabel: 'PREMIUM INTELLIGENCE', headerTitle: 'Premium Reports', headerDesc: 'Institutional research reports, deal teasers, term sheets, and sector analysis documents. Access requires verified institutional status.',
       backToPortal: 'Back to Portal', verificationRequired: 'Verification Required', verificationBody: 'Document downloads are available to verified institutional investors. Your verification status is currently:',
       completeVerification: 'Complete verification →', noReports: 'No reports available yet.', noReportsBody: 'Check back soon.',
+    },
+    portalPage: {
+      headerLabel: 'Investor Portal', welcomePrefix: 'Welcome',
+      institutionalPartner: 'Institutional Partner',
+      verifiedLabel: 'Verified Institutional', pendingLabel: 'Verification Pending', rejectedLabel: 'Access Rejected',
+      verifiedBody: 'You have full access to all institutional deal flow, documents, and research reports.',
+      pendingBody: 'Your institutional verification is under review. An administrator will verify your credentials shortly.',
+      rejectedBody: 'Your access request was not approved. Please contact us for more information.',
+      updateApplication: 'Update Application',
+      inquiriesTitle: 'Your Deal Inquiries', inquiriesSubmitted: 'submitted',
+      noInquiriesTitle: 'No inquiries yet.', noInquiriesLink: 'Browse Deal Flow →',
+      documentsTitle: 'Available Documents', noDocuments: 'No documents available yet.',
+      aiSuggestionsTitle: 'AI-Powered Suggestions', aiSuggestionsLoading: 'Generating personalized insights…', aiSuggestionsEmpty: 'Suggestions will appear based on your activity and profile.',
+      quickLinksTitle: 'Quick Links',
+      linkDealFlow: 'Deal Flow Intelligence', linkSubmitProposal: 'Submit Proposal', linkRwaModels: 'RWA Structuring Models',
+      linkDigitalSettlement: 'Digital Settlement Framework', linkDossiers: 'Investor Dossiers', linkPremiumReports: 'Premium Reports', linkInsights: 'Market Insights',
     },
     proposalPage: {
       headerLabel: 'PROPOSAL SUBMISSION', headerTitle: 'Submit Investment Proposal', headerDesc: 'Submit deal, tender, partnership, or infrastructure proposals for AI-powered analysis with financial forecasting, risk assessment, and contextual intelligence.',
@@ -1347,6 +1378,22 @@ const translations: Record<Language, TranslationSet> = {
       backToPortal: 'Retour au Portail', verificationRequired: 'Vérification Requise', verificationBody: 'Le téléchargement de documents est disponible pour les investisseurs institutionnels vérifiés. Votre statut de vérification est actuellement :',
       completeVerification: 'Compléter la vérification →', noReports: 'Aucun rapport disponible pour le moment.', noReportsBody: 'Revenez bientôt.',
     },
+    portalPage: {
+      headerLabel: 'Portail Investisseur', welcomePrefix: 'Bienvenue',
+      institutionalPartner: 'Partenaire Institutionnel',
+      verifiedLabel: 'Institutionnel Vérifié', pendingLabel: 'Vérification en Cours', rejectedLabel: 'Accès Refusé',
+      verifiedBody: 'Vous avez un accès complet à tous les flux de transactions institutionnels, documents et rapports de recherche.',
+      pendingBody: 'Votre vérification institutionnelle est en cours d\'examen. Un administrateur vérifiera vos identifiants sous peu.',
+      rejectedBody: 'Votre demande d\'accès n\'a pas été approuvée. Veuillez nous contacter pour plus d\'informations.',
+      updateApplication: 'Mettre à jour la demande',
+      inquiriesTitle: 'Vos Demandes de Transaction', inquiriesSubmitted: 'soumises',
+      noInquiriesTitle: 'Aucune demande pour le moment.', noInquiriesLink: 'Parcourir les Transactions →',
+      documentsTitle: 'Documents Disponibles', noDocuments: 'Aucun document disponible pour le moment.',
+      aiSuggestionsTitle: 'Suggestions IA', aiSuggestionsLoading: 'Génération d\'insights personnalisés…', aiSuggestionsEmpty: 'Les suggestions apparaîtront en fonction de votre activité et de votre profil.',
+      quickLinksTitle: 'Liens Rapides',
+      linkDealFlow: 'Intelligence des Transactions', linkSubmitProposal: 'Soumettre une Proposition', linkRwaModels: 'Modèles de Structuration ARR',
+      linkDigitalSettlement: 'Cadre de Règlement Numérique', linkDossiers: 'Dossiers Investisseurs', linkPremiumReports: 'Rapports Premium', linkInsights: 'Analyses de Marché',
+    },
     proposalPage: {
       headerLabel: 'SOUMISSION DE PROPOSITION', headerTitle: 'Soumettre une Proposition d\'Investissement', headerDesc: 'Soumettez des propositions de transactions, d\'appels d\'offres, de partenariats ou d\'infrastructure pour une analyse alimentée par l\'IA avec prévisions financières, évaluation des risques et intelligence contextuelle.',
       backToPortal: 'Retour au Portail',
@@ -1862,6 +1909,22 @@ const translations: Record<Language, TranslationSet> = {
       headerLabel: '高级情报', headerTitle: '高级报告', headerDesc: '机构研究报告、交易摘要、条款清单和行业分析文件。访问需要经验证的机构状态。',
       backToPortal: '返回门户', verificationRequired: '需要验证', verificationBody: '文档下载面向经验证的机构投资者开放。您当前的验证状态为：',
       completeVerification: '完成验证 →', noReports: '暂无报告可用。', noReportsBody: '请稍后再查看。',
+    },
+    portalPage: {
+      headerLabel: '投资者门户', welcomePrefix: '欢迎',
+      institutionalPartner: '机构合作伙伴',
+      verifiedLabel: '已验证机构', pendingLabel: '验证待处理', rejectedLabel: '访问被拒',
+      verifiedBody: '您拥有对所有机构交易流、文件和研究报告的完整访问权限。',
+      pendingBody: '您的机构验证正在审核中。管理员将很快验证您的凭证。',
+      rejectedBody: '您的访问请求未获批准。请联系我们了解更多信息。',
+      updateApplication: '更新申请',
+      inquiriesTitle: '您的交易咨询', inquiriesSubmitted: '已提交',
+      noInquiriesTitle: '暂无咨询。', noInquiriesLink: '浏览交易流 →',
+      documentsTitle: '可用文档', noDocuments: '暂无可用文档。',
+      aiSuggestionsTitle: 'AI智能建议', aiSuggestionsLoading: '正在生成个性化洞察…', aiSuggestionsEmpty: '建议将根据您的活动和个人资料显示。',
+      quickLinksTitle: '快速链接',
+      linkDealFlow: '交易流情报', linkSubmitProposal: '提交提案', linkRwaModels: '实物资产结构化模型',
+      linkDigitalSettlement: '数字结算框架', linkDossiers: '投资者档案', linkPremiumReports: '高级报告', linkInsights: '市场洞察',
     },
     proposalPage: {
       headerLabel: '提案提交', headerTitle: '提交投资提案', headerDesc: '提交交易、招标、合作或基础设施提案，获取AI驱动的分析、财务预测、风险评估和背景情报。',
