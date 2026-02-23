@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Printer, ArrowLeft, Shield, AlertCircle } from 'lucide-react';
+import { Download, ArrowLeft, Shield, AlertCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 const REPORT_DATE = 'February 2026';
@@ -109,8 +109,8 @@ const DealReport = () => {
               onClick={() => window.print()}
               className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors"
             >
-              <Printer size={14} />
-              Print / Save PDF
+              <Download size={14} />
+              Download PDF
             </button>
           </div>
         </div>

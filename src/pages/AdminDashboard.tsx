@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus, FileText, Upload, Download, CheckCircle2, Clock, XCircle, Loader2, MessageSquare, ChevronDown, ChevronUp } from 'lucide-react';
+import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus, FileText, Upload, Download, CheckCircle2, Clock, XCircle, Loader2, MessageSquare, ChevronDown, ChevronUp, Send, Eye } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -264,7 +264,7 @@ const DealDocSection = ({ dealId, userId }: { dealId: string; userId: string }) 
 };
 
 // ──────────── Main Dashboard ────────────
-type Tab = 'deals' | 'users' | 'inquiries';
+type Tab = 'deals' | 'users' | 'inquiries' | 'proposals';
 
 const AdminDashboard = () => {
   const { user, loading: authLoading, isAdmin } = useAuth();
@@ -290,6 +290,12 @@ const AdminDashboard = () => {
   // Inquiries state
   const [inquiries, setInquiries] = useState<DealInquiry[]>([]);
   const [inquiriesLoading, setInquiriesLoading] = useState(false);
+
+  // Proposals state
+  const [proposals, setProposals] = useState<any[]>([]);
+  const [proposalsLoading, setProposalsLoading] = useState(false);
+  const [proposalFilter, setProposalFilter] = useState<string>('all');
+  const [proposalUpdating, setProposalUpdating] = useState<string | null>(null);
 
   // Redirect if not admin
   useEffect(() => {
@@ -379,6 +385,36 @@ const AdminDashboard = () => {
     setVerifyUpdating(null);
   };
 
+  // Proposals management
+  const fetchProposals = async () => {
+    setProposalsLoading(true);
+    const { data } = await supabase.from('proposals').select('*').order('created_at', { ascending: false });
+    const props = (data || []) as any[];
+    if (props.length > 0) {
+      const userIds = [...new Set(props.map(p => p.user_id))];
+      const { data: profileData } = await supabase.from('profiles').select('user_id, full_name, institution').in('user_id', userIds);
+      const profileMap = new Map((profileData || []).map(p => [p.user_id, p]));
+      props.forEach(p => {
+        const profile = profileMap.get(p.user_id);
+        p.user_name = profile?.full_name || 'Unknown';
+        p.user_institution = profile?.institution || '';
+      });
+    }
+    setProposals(props);
+    setProposalsLoading(false);
+  };
+
+  useEffect(() => { if (user && tab === 'proposals') fetchProposals(); }, [user, tab]);
+
+  const updateProposalStatus = async (id: string, status: string) => {
+    setProposalUpdating(id);
+    await supabase.from('proposals').update({ status: status as any }).eq('id', id);
+    setProposals(prev => prev.map(p => p.id === id ? { ...p, status } : p));
+    setProposalUpdating(null);
+  };
+
+  const filteredProposals = proposalFilter === 'all' ? proposals : proposals.filter(p => p.status === proposalFilter);
+
   if (authLoading || !user) return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="w-6 h-6 border-2 border-accent/30 border-t-accent rounded-full animate-spin" />
@@ -387,6 +423,7 @@ const AdminDashboard = () => {
 
   const tabs: { key: Tab; label: string; icon: React.ElementType; count?: number }[] = [
     { key: 'deals', label: 'Deals', icon: Shield, count: deals.length },
+    { key: 'proposals', label: 'Proposals', icon: Send, count: proposals.filter(p => p.status === 'submitted' || p.status === 'under_review').length || undefined },
     { key: 'users', label: 'User Roles', icon: Users },
     { key: 'inquiries', label: 'Inquiries', icon: MessageSquare, count: inquiries.length || undefined },
   ];
@@ -691,6 +728,129 @@ const AdminDashboard = () => {
                     </tbody>
                   </table>
                 </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── Proposals Tab ── */}
+        {tab === 'proposals' && (
+          <div>
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="font-serif text-foreground text-lg font-semibold">Submitted Proposals</h2>
+                <p className="text-muted-foreground text-sm mt-0.5">Review, approve, or reject deal/tender proposals</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <select value={proposalFilter} onChange={e => setProposalFilter(e.target.value)}
+                  className="bg-background border border-border rounded px-3 py-1.5 text-xs text-foreground">
+                  <option value="all">All ({proposals.length})</option>
+                  <option value="submitted">Submitted ({proposals.filter(p => p.status === 'submitted').length})</option>
+                  <option value="under_review">Under Review ({proposals.filter(p => p.status === 'under_review').length})</option>
+                  <option value="approved">Approved ({proposals.filter(p => p.status === 'approved').length})</option>
+                  <option value="rejected">Rejected ({proposals.filter(p => p.status === 'rejected').length})</option>
+                  <option value="draft">Drafts ({proposals.filter(p => p.status === 'draft').length})</option>
+                </select>
+                <button onClick={fetchProposals} className="text-xs text-accent hover:text-accent-light transition-colors">Refresh</button>
+              </div>
+            </div>
+
+            {proposalsLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+              </div>
+            ) : filteredProposals.length === 0 ? (
+              <div className="text-center py-16 text-muted-foreground">
+                <Send size={32} className="mx-auto mb-3 opacity-30" />
+                <p className="font-serif text-xl">No proposals {proposalFilter !== 'all' ? `with status "${proposalFilter}"` : 'yet'}</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {filteredProposals.map((prop, i) => {
+                  const statusColors: Record<string, string> = {
+                    draft: 'bg-muted-foreground/15 text-muted-foreground',
+                    submitted: 'bg-accent/15 text-accent',
+                    under_review: 'bg-primary/15 text-primary',
+                    approved: 'bg-secondary/15 text-secondary',
+                    rejected: 'bg-destructive/15 text-destructive',
+                    archived: 'bg-muted-foreground/10 text-muted-foreground',
+                  };
+                  const isUpdating = proposalUpdating === prop.id;
+
+                  return (
+                    <ScrollReveal key={prop.id} variant="fade-up" delay={i * 30}>
+                      <div className="bg-card border border-border rounded shadow-card p-5">
+                        <div className="flex items-start justify-between gap-4 flex-wrap">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap mb-2">
+                              <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${statusColors[prop.status] || ''}`}>
+                                {prop.status?.replace('_', ' ')}
+                              </span>
+                              <span className="label-caps text-[0.6rem] text-muted-foreground border border-border px-2 py-0.5 rounded">{prop.proposal_type}</span>
+                              <span className="label-caps text-[0.55rem] text-muted-foreground">{prop.sector}</span>
+                            </div>
+                            <h3 className="font-serif text-foreground font-semibold leading-snug mb-1">{prop.title}</h3>
+                            <p className="text-xs text-muted-foreground mb-1">
+                              By <strong>{prop.user_name}</strong> {prop.user_institution ? `· ${prop.user_institution}` : ''} · {prop.country}
+                            </p>
+                            <p className="text-xs text-muted-foreground line-clamp-2">{prop.summary}</p>
+                            {(prop.capital_requirement || prop.target_return || prop.timeline) && (
+                              <div className="flex flex-wrap gap-3 mt-2">
+                                {prop.capital_requirement && <span className="text-[0.65rem] text-foreground font-medium">💰 {prop.capital_requirement}</span>}
+                                {prop.target_return && <span className="text-[0.65rem] text-foreground font-medium">📈 {prop.target_return}</span>}
+                                {prop.timeline && <span className="text-[0.65rem] text-muted-foreground">🕐 {prop.timeline}</span>}
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                            {prop.status === 'submitted' && (
+                              <button onClick={() => updateProposalStatus(prop.id, 'under_review')} disabled={isUpdating}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-primary/40 text-primary hover:bg-primary/10 rounded transition-colors disabled:opacity-50">
+                                {isUpdating ? <Loader2 size={10} className="animate-spin" /> : <Eye size={10} />} Review
+                              </button>
+                            )}
+                            {(prop.status === 'submitted' || prop.status === 'under_review') && (
+                              <>
+                                <button onClick={() => updateProposalStatus(prop.id, 'approved')} disabled={isUpdating}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-secondary/40 text-secondary hover:bg-secondary/10 rounded transition-colors disabled:opacity-50">
+                                  {isUpdating ? <Loader2 size={10} className="animate-spin" /> : <CheckCircle2 size={10} />} Approve
+                                </button>
+                                <button onClick={() => updateProposalStatus(prop.id, 'rejected')} disabled={isUpdating}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-destructive/30 text-destructive hover:bg-destructive/10 rounded transition-colors disabled:opacity-50">
+                                  {isUpdating ? <Loader2 size={10} className="animate-spin" /> : <XCircle size={10} />} Reject
+                                </button>
+                              </>
+                            )}
+                            {prop.status === 'approved' && (
+                              <button onClick={() => updateProposalStatus(prop.id, 'archived')} disabled={isUpdating}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-border text-muted-foreground hover:text-foreground rounded transition-colors disabled:opacity-50">
+                                Archive
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        {/* AI Analysis Preview */}
+                        {prop.ai_analysis && Object.keys(prop.ai_analysis).length > 0 && prop.ai_analysis.risk_assessment && (
+                          <div className="mt-3 pt-3 border-t border-border">
+                            <p className="label-caps text-[0.55rem] text-muted-foreground mb-2">AI Risk Assessment</p>
+                            <div className="flex flex-wrap gap-3 text-xs">
+                              {['political_risk', 'market_risk', 'regulatory_risk', 'execution_risk'].map(key => {
+                                const level = prop.ai_analysis?.risk_assessment?.[key];
+                                const color = level === 'low' ? 'text-secondary' : level === 'high' ? 'text-destructive' : 'text-accent';
+                                return (
+                                  <span key={key} className="flex items-center gap-1">
+                                    <span className="text-muted-foreground capitalize">{key.replace('_', ' ')}:</span>
+                                    <span className={`font-medium ${color}`}>{level || '—'}</span>
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </ScrollReveal>
+                  );
+                })}
               </div>
             )}
           </div>

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Printer, ArrowLeft, Download, Shield, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Download, Shield, ExternalLink } from 'lucide-react';
 
 const REPORT_DATE = 'February 2026';
 const REPORT_NUMBER = 'SCI-RPT-2026-001';
@@ -30,8 +30,8 @@ const PremiumReport = () => {
               onClick={handlePrint}
               className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors"
             >
-              <Printer size={14} />
-              Print / Save PDF
+              <Download size={14} />
+              Download PDF
             </button>
           </div>
         </div>

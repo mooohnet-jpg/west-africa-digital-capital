@@ -1,11 +1,13 @@
-import { Lock } from 'lucide-react';
+import { Lock, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useAuth } from '@/hooks/useAuth';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 
 const Insights = () => {
   const { t } = useLanguage();
+  const { user } = useAuth();
   const ip = t.insightsPage;
 
   const stablecoinSections = [
@@ -94,8 +96,8 @@ const Insights = () => {
             <Lock className="text-accent mx-auto mb-5" size={28} />
             <h2 className="font-serif text-sand-50 text-2xl font-bold mb-3">{ip.premiumTitle}</h2>
             <p className="text-sand-400 text-sm max-w-md mx-auto mb-7">{ip.premiumBody}</p>
-            <Link to="/login" className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors">
-              <Lock size={14} />
+            <Link to={user ? "/portal/investor-dossiers" : "/login"} className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors">
+              {user ? <ArrowRight size={14} /> : <Lock size={14} />}
               {ip.premiumBtn}
             </Link>
           </ScrollReveal>

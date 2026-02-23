@@ -1,4 +1,4 @@
-import { Lock, TrendingUp, Landmark, Users, ShieldCheck, Sparkles } from 'lucide-react';
+import { Lock, TrendingUp, Landmark, Users, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
@@ -144,26 +144,47 @@ const RWADigital = () => {
         </section>
       ))}
 
-      {/* Sovereignty & Tokenization Narrative */}
-      <section className="py-20 bg-atlantic-900">
-        <div className="container mx-auto px-4">
+      {/* Sovereignty & Tokenization Narrative — Redesigned */}
+      <section className="py-24 bg-atlantic-900 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 30% 50%, hsl(38,62%,52%) 0%, transparent 40%), radial-gradient(circle at 80% 20%, hsl(155,45%,30%) 0%, transparent 35%)' }} />
+        <div className="container mx-auto px-4 relative z-10">
           <ScrollReveal variant="fade-up">
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="h-px w-8 bg-accent" />
-              <span className="label-caps text-accent text-[0.65rem]">{rp.sovereigntyLabel}</span>
-              <div className="h-px w-8 bg-accent" />
-            </div>
-            <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="font-serif text-sand-50 text-2xl md:text-3xl font-bold mb-5">{rp.sovereigntyTitle}</h2>
-              <p className="text-sand-300 text-sm leading-relaxed">{rp.sovereigntyBody}</p>
+            <div className="max-w-4xl mx-auto text-center mb-16">
+              <div className="inline-flex items-center gap-3 mb-6">
+                <div className="h-px w-12 bg-accent" />
+                <span className="label-caps text-accent text-[0.7rem] tracking-widest">{rp.sovereigntyLabel}</span>
+                <div className="h-px w-12 bg-accent" />
+              </div>
+              <h2 className="font-serif text-sand-50 text-3xl md:text-4xl font-bold mb-6 leading-tight">{rp.sovereigntyTitle}</h2>
+              <p className="text-sand-300 text-base leading-relaxed max-w-2xl mx-auto">{rp.sovereigntyBody}</p>
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {/* Three-pillar CTA hero */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 max-w-5xl mx-auto mb-16">
+            {[
+              { label: 'Financial Independence', desc: 'Tokenized assets unlock sovereign capital formation — reducing dependence on external financing and building local wealth pools.', gradient: 'from-accent/20 to-accent/5', border: 'border-accent/30', iconColor: 'text-accent' },
+              { label: 'Shared Opportunities', desc: 'Fractional ownership democratizes investment — enabling communities, diaspora, and local institutions to participate in national development.', gradient: 'from-secondary/20 to-secondary/5', border: 'border-secondary/30', iconColor: 'text-secondary' },
+              { label: 'New Development Path', desc: 'Digital capital markets create an alternative trajectory — leapfrogging legacy financial infrastructure for faster, more equitable growth.', gradient: 'from-primary/20 to-primary/5', border: 'border-primary/30', iconColor: 'text-primary' },
+            ].map((pillar, i) => (
+              <ScrollReveal key={pillar.label} variant="fade-up" delay={i * 120}>
+                <div className={`bg-gradient-to-b ${pillar.gradient} border ${pillar.border} p-8 h-full ${i === 0 ? 'rounded-l-xl' : i === 2 ? 'rounded-r-xl' : ''} ${i === 1 ? 'border-x-0 md:border-x' : ''}`}>
+                  <div className={`w-12 h-12 rounded-lg bg-atlantic-800 border border-sand-200/10 flex items-center justify-center mb-5 ${pillar.iconColor}`}>
+                    <span className="font-serif text-xl font-bold">{i + 1}</span>
+                  </div>
+                  <h3 className="font-serif text-sand-50 text-xl font-bold mb-3">{pillar.label}</h3>
+                  <p className="text-sand-300 text-sm leading-relaxed">{pillar.desc}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          {/* Detailed pillars */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {sovereigntyPillars.map((pillar, i) => (
               <ScrollReveal key={pillar.title} variant="fade-up" delay={i * 80}>
-                <div className={`bg-atlantic-800 border border-sand-200/10 rounded-lg p-6 h-full ${i === 4 ? 'md:col-span-2 lg:col-span-1' : ''}`}>
-                  <div className="w-10 h-10 bg-accent/10 border border-accent/30 rounded-lg flex items-center justify-center mb-4">
+                <div className={`bg-atlantic-800/80 backdrop-blur border border-sand-200/10 rounded-xl p-6 h-full hover:border-accent/30 transition-all duration-300 group ${i === 4 ? 'md:col-span-2 lg:col-span-1' : ''}`}>
+                  <div className="w-11 h-11 bg-accent/10 border border-accent/20 rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors">
                     <pillar.icon className="text-accent" size={18} />
                   </div>
                   <h3 className="font-serif text-sand-50 text-lg font-semibold mb-3">{pillar.title}</h3>
@@ -172,6 +193,16 @@ const RWADigital = () => {
               </ScrollReveal>
             ))}
           </div>
+
+          {/* CTA */}
+          <ScrollReveal variant="scale" delay={200}>
+            <div className="max-w-2xl mx-auto text-center mt-16">
+              <Link to="/portal/rwa-models" className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-atlantic-900 font-bold text-sm rounded-lg hover:bg-accent-light transition-colors shadow-lg shadow-accent/20">
+                Explore RWA Structuring Models <ArrowRight size={16} />
+              </Link>
+              <p className="text-sand-500 text-xs mt-4">Access detailed tokenization frameworks, regulatory blueprints, and institutional structuring guides.</p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
