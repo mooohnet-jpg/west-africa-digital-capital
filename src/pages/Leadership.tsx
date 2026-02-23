@@ -1,12 +1,14 @@
 import { Lock, Globe, Network, Briefcase, Award, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useAuth } from '@/hooks/useAuth';
 import AuthGate from '@/components/AuthGate';
 import ScrollReveal from '@/components/ScrollReveal';
 import carloPortrait from '@/assets/carlo-portrait.jpg';
 
 const Leadership = () => {
   const { t } = useLanguage();
+  const { user } = useAuth();
   const lp = t.leadershipPage;
 
   const leaders = [
@@ -209,8 +211,8 @@ const Leadership = () => {
             <Lock className="text-accent mx-auto mb-4" size={24} />
             <h2 className="font-serif text-sand-50 text-xl font-bold mb-3">{lp.dossiersTitle}</h2>
             <p className="text-sand-400 text-sm max-w-sm mx-auto mb-6">{lp.dossiersBody}</p>
-            <Link to="/login" className="inline-flex items-center gap-2 px-5 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors">
-              <Lock size={13} />
+            <Link to={user ? "/portal/investor-dossiers" : "/login"} className="inline-flex items-center gap-2 px-5 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors">
+              {user ? <ArrowRight size={13} /> : <Lock size={13} />}
               {lp.dossiersBtn}
             </Link>
           </ScrollReveal>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CheckCircle2, Clock, XCircle, FileText, MessageSquare, Sparkles, ArrowRight, Loader2, Shield, Download, Layers, Globe, BookOpen, Send } from 'lucide-react';
+import { CheckCircle2, Clock, XCircle, FileText, MessageSquare, Sparkles, ArrowRight, Loader2, Shield, Download, Layers, Globe, BookOpen, Send, User } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -275,6 +275,9 @@ const Portal = () => {
                   <div className="space-y-2">
                     <Link to="/deal-flow" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
                       <Shield size={12} /> {p.linkDealFlow}
+                    </Link>
+                    <Link to="/portal/profile" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
+                      <User size={12} /> My Profile
                     </Link>
                     <Link to="/portal/submit-proposal" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
                       <Send size={12} /> {p.linkSubmitProposal}

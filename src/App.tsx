@@ -28,6 +28,8 @@ import DigitalSettlement from "./pages/DigitalSettlement";
 import InvestorDossiers from "./pages/InvestorDossiers";
 import PremiumReportsPage from "./pages/PremiumReports";
 import ProposalSubmission from "./pages/ProposalSubmission";
+import UserProfile from "./pages/UserProfile";
+import RWAPdf from "./pages/RWAPdf";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -35,7 +37,7 @@ const queryClient = new QueryClient();
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const isAuthPage = location.pathname === '/login' || location.pathname === '/reset-password' || location.pathname === '/access-request';
-  const isReport = location.pathname === '/report';
+  const isReport = location.pathname === '/report' || location.pathname === '/rwa-pdf' || location.pathname.startsWith('/report/');
   return (
     <>
       {!isAuthPage && <Navbar />}
@@ -66,8 +68,10 @@ const App = () => (
                 <Route path="/deals/:id" element={<DealDetail />} />
                 <Route path="/report" element={<PremiumReport />} />
                 <Route path="/report/:dealId" element={<DealReport />} />
+                <Route path="/rwa-pdf" element={<RWAPdf />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/portal" element={<Portal />} />
+                <Route path="/portal/profile" element={<UserProfile />} />
                 <Route path="/portal/rwa-models" element={<RWAModels />} />
                 <Route path="/portal/digital-settlement" element={<DigitalSettlement />} />
                 <Route path="/portal/investor-dossiers" element={<InvestorDossiers />} />
