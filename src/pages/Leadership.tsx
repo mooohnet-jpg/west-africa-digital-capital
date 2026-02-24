@@ -18,6 +18,13 @@ const Leadership = () => {
     { name: lp.leader4Name, title: lp.leader4Title, context: lp.leader4Context, focus: lp.leader4Focus, locked: true },
   ];
 
+  const ministers = [
+    { name: lp.minister1Name, title: lp.minister1Title, context: lp.minister1Context, focus: lp.minister1Focus },
+    { name: lp.minister2Name, title: lp.minister2Title, context: lp.minister2Context, focus: lp.minister2Focus },
+    { name: lp.minister3Name, title: lp.minister3Title, context: lp.minister3Context, focus: lp.minister3Focus },
+    { name: lp.minister4Name, title: lp.minister4Title, context: lp.minister4Context, focus: lp.minister4Focus },
+  ];
+
   const services = [
     { icon: Globe, title: lp.svc1Title, desc: lp.svc1Desc, color: 'primary' },
     { icon: Network, title: lp.svc2Title, desc: lp.svc2Desc, color: 'secondary' },
@@ -100,6 +107,43 @@ const Leadership = () => {
               </p>
             </div>
           </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Ministers */}
+      <section className="py-20 bg-muted/40 border-y border-border">
+        <div className="container mx-auto px-4">
+          <ScrollReveal variant="fade-up">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="h-px w-10 bg-primary" />
+              <span className="label-caps text-primary text-[0.65rem]">{lp.ministersLabel}</span>
+            </div>
+            <h2 className="display-sm text-foreground mb-10">{lp.ministersLabel}</h2>
+          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {ministers.map((min, index) => (
+              <ScrollReveal key={min.name} variant="fade-up" delay={index * 80}>
+                <article className="bg-card border border-border rounded p-6 shadow-card h-full">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-full bg-secondary/10 border border-secondary/20 flex items-center justify-center shrink-0">
+                      <span className="font-serif text-secondary text-lg font-bold">
+                        {min.name.split(' ').slice(-1)[0][0]}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="font-serif font-bold text-foreground text-base mb-0.5">{min.name}</h3>
+                      <p className="text-xs text-accent font-medium">{min.title}</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{min.context}</p>
+                  <div className="data-callout">
+                    <p className="label-caps text-muted-foreground text-[0.6rem] mb-1">{lp.policyFocus}</p>
+                    <p className="text-sm text-foreground">{min.focus}</p>
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </section>
 

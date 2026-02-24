@@ -84,12 +84,16 @@ const Footer = () => {
         </p>
 
         {/* Credits */}
-        <div className="mb-6 text-center">
-          <p className="text-xs text-sand-400 leading-relaxed">
-            {language === 'fr' ? 'Plateforme conçue et initiée par' : language === 'zh' ? '平台由以下人员构建和发起' : 'Platform built and initiated by'}{' '}
-            <span className="text-accent font-semibold">Carlo Trotta</span>{' '}
-            — {language === 'fr' ? 'pionnier d\'une nouvelle économie pour l\'indépendance financière de l\'Afrique.' : language === 'zh' ? '非洲金融独立新经济的开拓者。' : 'pioneering a new economy empowering Africa\'s financial independence.'}
-          </p>
+        <div className="mb-6">
+          <div className="flex items-center justify-center gap-2 flex-wrap">
+            <div className="h-px w-8 bg-accent/40" />
+            <p className="text-sm text-sand-300 leading-relaxed text-center">
+              {language === 'fr' ? 'Plateforme conçue et initiée par' : language === 'zh' ? '平台由以下人员构建和发起' : 'Platform built and initiated by'}{' '}
+              <span className="text-accent font-bold">Carlo Trotta</span>{' '}
+              — {language === 'fr' ? 'pionnier d\'une nouvelle économie pour l\'indépendance financière de l\'Afrique.' : language === 'zh' ? '非洲金融独立新经济的开拓者。' : 'pioneering a new economy empowering Africa\'s financial independence.'}
+            </p>
+            <div className="h-px w-8 bg-accent/40" />
+          </div>
         </div>
 
         {/* Bottom */}

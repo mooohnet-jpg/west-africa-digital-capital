@@ -241,6 +241,12 @@ export interface TranslationSet {
     leader2Name: string; leader2Title: string; leader2Context: string; leader2Focus: string;
     leader3Name: string; leader3Title: string; leader3Context: string; leader3Focus: string;
     leader4Name: string; leader4Title: string; leader4Context: string; leader4Focus: string;
+    // Ministers
+    minister1Name: string; minister1Title: string; minister1Context: string; minister1Focus: string;
+    minister2Name: string; minister2Title: string; minister2Context: string; minister2Focus: string;
+    minister3Name: string; minister3Title: string; minister3Context: string; minister3Focus: string;
+    minister4Name: string; minister4Title: string; minister4Context: string; minister4Focus: string;
+    ministersLabel: string;
     svc1Title: string; svc1Desc: string;
     svc2Title: string; svc2Desc: string;
     svc3Title: string; svc3Desc: string;
@@ -754,6 +760,19 @@ const translations: Record<Language, TranslationSet> = {
       leader4Name: 'BCEAO Governor', leader4Title: 'Governor — Banque Centrale des États de l\'Afrique de l\'Ouest',
       leader4Context: 'The BCEAO Governor oversees monetary policy, banking regulation, and digital currency research for the eight-nation UEMOA zone. Monetary stability and regulatory posture on digital assets are critical institutional investment environment determinants.',
       leader4Focus: 'Monetary policy, digital asset regulation, financial system stability',
+      ministersLabel: 'Senegal Cabinet',
+      minister1Name: 'Cheikh Diba', minister1Title: 'Minister of Finance and Budget',
+      minister1Context: 'Appointed in April 2024, Cheikh Diba oversees Senegal\'s fiscal framework, public investment programming, and sovereign debt management. His ministry controls the PPP procurement pipeline, tax incentive structures under the PSE, and co-financing validation with multilateral development partners.',
+      minister1Focus: 'Fiscal policy, PPP procurement, sovereign debt management, tax incentives',
+      minister2Name: 'Alioune Sall', minister2Title: 'Minister of Digital Economy and Telecommunications',
+      minister2Context: 'Leading Senegal\'s digital transformation agenda, Minister Sall oversees the national broadband strategy, fintech regulatory framework development, and the government\'s ambition to connect one million citizens in remote areas via satellite by 2026. His ministry coordinates with BCEAO on digital payment infrastructure and mobile money regulation.',
+      minister2Focus: 'Digital infrastructure, fintech regulation, universal connectivity, e-government',
+      minister3Name: 'Birame Soulèye Diop', minister3Title: 'Minister of Energy, Petroleum and Mines',
+      minister3Context: 'Minister Diop manages Senegal\'s rapidly expanding hydrocarbon portfolio including the Greater Tortue Ahmeyim LNG project and Sangomar oil field. He oversees PETROSEN operations, mining code enforcement, and the country\'s energy transition strategy balancing fossil fuel revenues with renewable energy deployment.',
+      minister3Focus: 'Hydrocarbon governance, mining regulation, energy transition, PETROSEN oversight',
+      minister4Name: 'Mountaga Diao', minister4Title: 'Minister of Tourism and Crafts',
+      minister4Context: 'Minister Diao leads the positioning of tourism and handicrafts at the heart of Senegal\'s blue economy strategy. He oversees the development of Saly-Mbour coastal tourism corridor, eco-tourism frameworks, and artisanal craft export programs that serve as both cultural preservation and economic diversification instruments.',
+      minister4Focus: 'Tourism development, blue economy, artisanal crafts, cultural economy',
       svc1Title: 'Market Entry Strategy', svc1Desc: 'From regulatory navigation to partner identification and institutional stakeholder mapping — comprehensive market entry architecture for first-time investors in West Africa.',
       svc2Title: 'Deal Origination & Structuring', svc2Desc: 'PPP bid advisory, JV structuring, Sukuk issuance support, and blended finance arrangement with IFC, AfDB, and bilateral DFIs.',
       svc3Title: 'Institutional Relations', svc3Desc: 'Direct engagement with APIX, Ministries of Finance and Infrastructure, and senior officials across ECOWAS member states.',
@@ -1293,6 +1312,19 @@ const translations: Record<Language, TranslationSet> = {
       leader4Name: 'Gouverneur de la BCEAO', leader4Title: 'Gouverneur — Banque Centrale des États de l\'Afrique de l\'Ouest',
       leader4Context: 'Le Gouverneur de la BCEAO supervise la politique monétaire, la réglementation bancaire et la recherche sur les monnaies numériques pour la zone UEMOA à huit nations. La stabilité monétaire et la posture réglementaire sur les actifs numériques sont des déterminants critiques de l\'environnement d\'investissement institutionnel.',
       leader4Focus: 'Politique monétaire, réglementation des actifs numériques, stabilité du système financier',
+      ministersLabel: 'Cabinet du Sénégal',
+      minister1Name: 'Cheikh Diba', minister1Title: 'Ministre des Finances et du Budget',
+      minister1Context: 'Nommé en avril 2024, Cheikh Diba supervise le cadre budgétaire du Sénégal, la programmation des investissements publics et la gestion de la dette souveraine. Son ministère contrôle le pipeline des marchés PPP, les structures d\'incitations fiscales du PSE et la validation du co-financement avec les partenaires multilatéraux.',
+      minister1Focus: 'Politique budgétaire, marchés PPP, gestion de la dette souveraine, incitations fiscales',
+      minister2Name: 'Alioune Sall', minister2Title: 'Ministre de l\'Économie Numérique et des Télécommunications',
+      minister2Context: 'À la tête de l\'agenda de transformation numérique du Sénégal, le Ministre Sall supervise la stratégie nationale du haut débit, le développement du cadre réglementaire fintech et l\'ambition du gouvernement de connecter un million de citoyens dans les zones reculées par satellite d\'ici 2026.',
+      minister2Focus: 'Infrastructure numérique, réglementation fintech, connectivité universelle, e-gouvernement',
+      minister3Name: 'Birame Soulèye Diop', minister3Title: 'Ministre de l\'Énergie, du Pétrole et des Mines',
+      minister3Context: 'Le Ministre Diop gère le portefeuille d\'hydrocarbures en expansion rapide du Sénégal, incluant le projet GTA LNG et le champ pétrolier de Sangomar. Il supervise les opérations de PETROSEN, l\'application du code minier et la stratégie de transition énergétique du pays.',
+      minister3Focus: 'Gouvernance des hydrocarbures, réglementation minière, transition énergétique, supervision de PETROSEN',
+      minister4Name: 'Mountaga Diao', minister4Title: 'Ministre du Tourisme et de l\'Artisanat',
+      minister4Context: 'Le Ministre Diao positionne le tourisme et l\'artisanat au cœur de la stratégie d\'économie bleue du Sénégal. Il supervise le développement du corridor touristique côtier de Saly-Mbour, les cadres d\'écotourisme et les programmes d\'exportation artisanale.',
+      minister4Focus: 'Développement touristique, économie bleue, artisanat, économie culturelle',
       svc1Title: 'Stratégie d\'Entrée sur le Marché', svc1Desc: 'De la navigation réglementaire à l\'identification de partenaires et la cartographie des parties prenantes institutionnelles — architecture complète d\'entrée sur le marché pour les investisseurs en Afrique de l\'Ouest.',
       svc2Title: 'Origination & Structuration de Transactions', svc2Desc: 'Conseil en appels d\'offres PPP, structuration de JV, soutien à l\'émission de Sukuk et arrangement de finance mixte avec l\'IFC, la BAD et les IFD bilatérales.',
       svc3Title: 'Relations Institutionnelles', svc3Desc: 'Engagement direct avec l\'APIX, les Ministères des Finances et des Infrastructures, et les hauts responsables des États membres de la CEDEAO.',
@@ -1825,6 +1857,19 @@ const translations: Record<Language, TranslationSet> = {
       leader4Name: 'BCEAO行长', leader4Title: '西非中央银行行长',
       leader4Context: 'BCEAO行长监督UEMOA八国区域的货币政策、银行监管和数字货币研究。货币稳定性和对数字资产的监管立场是机构投资环境的关键决定因素。',
       leader4Focus: '货币政策、数字资产监管、金融体系稳定',
+      ministersLabel: '塞内加尔内阁',
+      minister1Name: '谢赫·迪巴', minister1Title: '财政和预算部长',
+      minister1Context: '2024年4月被任命，谢赫·迪巴负责监督塞内加尔的财政框架、公共投资规划和主权债务管理。其部门控制PPP采购管道、PSE税收优惠结构以及与多边发展伙伴的共同融资验证。',
+      minister1Focus: '财政政策、PPP采购、主权债务管理、税收优惠',
+      minister2Name: '阿利乌内·萨勒', minister2Title: '数字经济和电信部长',
+      minister2Context: '领导塞内加尔数字化转型议程，萨勒部长监督国家宽带战略、金融科技监管框架开发，以及政府到2026年通过卫星连接偏远地区100万公民的目标。',
+      minister2Focus: '数字基础设施、金融科技监管、普遍连接、电子政务',
+      minister3Name: '比拉姆·苏莱耶·迪奥普', minister3Title: '能源、石油和矿业部长',
+      minister3Context: '迪奥普部长管理塞内加尔快速扩张的油气组合，包括GTA液化天然气项目和Sangomar油田。他监督PETROSEN运营、矿业法规执行以及该国平衡化石燃料收入与可再生能源部署的能源转型战略。',
+      minister3Focus: '油气治理、矿业监管、能源转型、PETROSEN监督',
+      minister4Name: '蒙塔加·迪亚奥', minister4Title: '旅游和手工业部长',
+      minister4Context: '迪亚奥部长将旅游和手工业定位在塞内加尔蓝色经济战略的核心。他监督Saly-Mbour沿海旅游走廊的发展、生态旅游框架和手工艺出口项目。',
+      minister4Focus: '旅游发展、蓝色经济、手工艺、文化经济',
       svc1Title: '市场进入战略', svc1Desc: '从监管导航到合作伙伴识别和机构利益相关者映射——为西非首次投资者提供全面的市场进入架构。',
       svc2Title: '交易发起与结构化', svc2Desc: 'PPP投标咨询、合资结构化、Sukuk发行支持，以及与IFC、非洲开发银行和双边开发金融机构的混合融资安排。',
       svc3Title: '机构关系', svc3Desc: '与APIX、财政部和基础设施部以及西非经共体成员国高级官员的直接接触。',
