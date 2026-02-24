@@ -227,8 +227,8 @@ const DealDetail = () => {
 
   if (notFound || !deal) return (
     <div className="min-h-screen pt-16 flex flex-col items-center justify-center gap-4">
-      <p className="font-serif text-2xl text-foreground">Deal not found</p>
-      <Link to="/deal-flow" className="text-accent hover:text-accent-light text-sm transition-colors">← Back to Deal Flow</Link>
+      <p className="font-serif text-2xl text-foreground">{dl.dealNotFound}</p>
+      <Link to="/deal-flow" className="text-accent hover:text-accent-light text-sm transition-colors">{dl.backToDealFlow}</Link>
     </div>
   );
 
@@ -245,7 +245,7 @@ const DealDetail = () => {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-2 text-xs text-sand-400">
             <Link to="/deal-flow" className="hover:text-sand-200 transition-colors flex items-center gap-1">
-              <ArrowLeft size={11} /> Deal Flow
+              <ArrowLeft size={11} /> {dl.backToPipeline}
             </Link>
             <ChevronRight size={11} />
             <span className="text-sand-200 truncate max-w-xs">{deal.name}</span>
@@ -267,7 +267,7 @@ const DealDetail = () => {
               </span>
               {deal.institutional_only && (
                 <span className="label-caps text-[0.65rem] text-accent border border-accent/30 px-2.5 py-1 rounded flex items-center gap-1">
-                  <Shield size={9} /> Institutional Only
+                   <Shield size={9} /> {dl.institutionalOnly}
                 </span>
               )}
             </div>
@@ -276,9 +276,9 @@ const DealDetail = () => {
             </h1>
             <div className="grid grid-cols-3 md:grid-cols-3 gap-4 max-w-lg">
               {[
-                { label: 'Capital', value: deal.capital_requirement },
-                { label: 'Target Return', value: deal.target_return },
-                { label: 'Timeline', value: deal.timeline },
+                { label: dl.capital, value: deal.capital_requirement },
+                { label: dl.targetReturn, value: deal.target_return },
+                { label: dl.timeline, value: deal.timeline },
               ].map(m => (
                 <div key={m.label} className="bg-sand-50/5 border border-sand-200/10 rounded p-3">
                   <p className="label-caps text-sand-500 text-[0.55rem] mb-1">{m.label}</p>
@@ -317,12 +317,10 @@ const DealDetail = () => {
         <div className="py-24 bg-background">
           <div className="container mx-auto px-4 max-w-lg text-center">
             <Lock size={40} className="text-accent mx-auto mb-5 opacity-60" />
-            <h2 className="font-serif text-2xl font-bold text-foreground mb-3">Restricted Intelligence</h2>
-            <p className="text-muted-foreground text-sm mb-6">
-              Full deal analytics, capital stack, risk matrix, and institutional documents require an authenticated account.
-            </p>
+            <h2 className="font-serif text-2xl font-bold text-foreground mb-3">{dl.restricted}</h2>
+            <p className="text-muted-foreground text-sm mb-6">{dl.restrictedBody}</p>
             <Link to="/login" className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold rounded hover:bg-accent-light transition-colors">
-              Access Intelligence Portal
+              {dl.accessPortal}
             </Link>
           </div>
         </div>
@@ -336,7 +334,7 @@ const DealDetail = () => {
                 <section>
                   <div className="flex items-center gap-3 mb-5">
                     <div className="h-px flex-1 bg-border" />
-                    <span className="label-caps text-muted-foreground text-[0.65rem]">Executive Summary</span>
+                    <span className="label-caps text-muted-foreground text-[0.65rem]">{dl.execSummary}</span>
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <div className="bg-card border border-border rounded p-6 shadow-card">
@@ -355,14 +353,14 @@ const DealDetail = () => {
                 <section>
                   <div className="flex items-center gap-3 mb-5">
                     <div className="h-px flex-1 bg-border" />
-                    <span className="label-caps text-muted-foreground text-[0.65rem]">Capital Stack</span>
+                    <span className="label-caps text-muted-foreground text-[0.65rem]">{dl.capitalStack}</span>
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <div className="bg-card border border-border rounded p-6 shadow-card">
                     <div className="grid md:grid-cols-2 gap-8 items-center">
                       <div>
-                        <p className="font-serif text-foreground text-lg font-semibold mb-2">Financing Structure</p>
-                        <p className="text-muted-foreground text-sm mb-5">Total: {deal.capital_requirement}</p>
+                        <p className="font-serif text-foreground text-lg font-semibold mb-2">{dl.financingStructure}</p>
+                        <p className="text-muted-foreground text-sm mb-5">{dl.total}: {deal.capital_requirement}</p>
                         <div className="space-y-3">
                           {capitalStack.map(item => {
                             const pct = Math.round((item.amount / capitalStack.reduce((s, i) => s + i.amount, 0)) * 100);
@@ -411,7 +409,7 @@ const DealDetail = () => {
                 <section>
                   <div className="flex items-center gap-3 mb-5">
                     <div className="h-px flex-1 bg-border" />
-                    <span className="label-caps text-muted-foreground text-[0.65rem]">IRR Sensitivity Analysis</span>
+                    <span className="label-caps text-muted-foreground text-[0.65rem]">{dl.irrSensitivity}</span>
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <div className="bg-card border border-border rounded p-6 shadow-card">
@@ -427,19 +425,19 @@ const DealDetail = () => {
                               contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '4px', fontSize: 11 }}
                             />
                             <Legend wrapperStyle={{ fontSize: 11 }} />
-                            <Line type="monotone" dataKey="baseIRR" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} name="Base Case IRR" />
-                            <Line type="monotone" dataKey="stressIRR" stroke="hsl(var(--accent))" strokeWidth={2} strokeDasharray="4 2" dot={{ r: 3 }} name="Stressed IRR" />
+                            <Line type="monotone" dataKey="baseIRR" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} name={dl.baseIRR} />
+                            <Line type="monotone" dataKey="stressIRR" stroke="hsl(var(--accent))" strokeWidth={2} strokeDasharray="4 2" dot={{ r: 3 }} name={dl.stressedIRR} />
                           </LineChart>
                         </ResponsiveContainer>
                       </div>
                       <div>
-                        <p className="font-serif text-foreground font-semibold mb-3">Scenario Analysis</p>
+                        <p className="font-serif text-foreground font-semibold mb-3">{dl.scenarioAnalysis}</p>
                         <table className="w-full text-xs">
                           <thead>
                             <tr className="border-b border-border">
-                              <th className="text-left py-2 text-muted-foreground font-medium label-caps text-[0.6rem]">Scenario</th>
-                              <th className="text-right py-2 text-muted-foreground font-medium label-caps text-[0.6rem]">Base IRR</th>
-                              <th className="text-right py-2 text-muted-foreground font-medium label-caps text-[0.6rem]">Stressed IRR</th>
+                              <th className="text-left py-2 text-muted-foreground font-medium label-caps text-[0.6rem]">{dl.scenario}</th>
+                              <th className="text-right py-2 text-muted-foreground font-medium label-caps text-[0.6rem]">{dl.baseIRR}</th>
+                              <th className="text-right py-2 text-muted-foreground font-medium label-caps text-[0.6rem]">{dl.stressedIRR}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -452,9 +450,7 @@ const DealDetail = () => {
                             ))}
                           </tbody>
                         </table>
-                        <p className="text-muted-foreground text-[0.65rem] mt-3 leading-relaxed">
-                          Sensitivity modelled across macro, fx, and offtake stress scenarios. Base case assumes central bank rate environment as of Q1 2026.
-                        </p>
+                        <p className="text-muted-foreground text-[0.65rem] mt-3 leading-relaxed">{dl.sensitivityNote}</p>
                       </div>
                     </div>
                   </div>
@@ -466,17 +462,17 @@ const DealDetail = () => {
                 <section>
                   <div className="flex items-center gap-3 mb-5">
                     <div className="h-px flex-1 bg-border" />
-                    <span className="label-caps text-muted-foreground text-[0.65rem]">Risk Matrix</span>
+                    <span className="label-caps text-muted-foreground text-[0.65rem]">{dl.riskMatrix}</span>
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <div className="bg-card border border-border rounded shadow-card overflow-hidden">
                     <table className="w-full text-xs">
                       <thead className="bg-muted/60 border-b border-border">
                         <tr>
-                          <th className="text-left px-5 py-3 label-caps text-[0.6rem] text-muted-foreground w-[28%]">Risk Factor</th>
-                          <th className="text-center px-3 py-3 label-caps text-[0.6rem] text-muted-foreground w-[11%]">Likelihood</th>
-                          <th className="text-center px-3 py-3 label-caps text-[0.6rem] text-muted-foreground w-[11%]">Impact</th>
-                          <th className="text-left px-5 py-3 label-caps text-[0.6rem] text-muted-foreground">Mitigation</th>
+                          <th className="text-left px-5 py-3 label-caps text-[0.6rem] text-muted-foreground w-[28%]">{dl.riskFactor}</th>
+                          <th className="text-center px-3 py-3 label-caps text-[0.6rem] text-muted-foreground w-[11%]">{dl.likelihood}</th>
+                          <th className="text-center px-3 py-3 label-caps text-[0.6rem] text-muted-foreground w-[11%]">{dl.impact}</th>
+                          <th className="text-left px-5 py-3 label-caps text-[0.6rem] text-muted-foreground">{dl.mitigation}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -508,15 +504,15 @@ const DealDetail = () => {
                   <section>
                     <div className="flex items-center gap-3 mb-5">
                       <div className="h-px flex-1 bg-border" />
-                      <span className="label-caps text-muted-foreground text-[0.65rem]">Deal Documents</span>
+                      <span className="label-caps text-muted-foreground text-[0.65rem]">{dl.dealDocuments}</span>
                       <div className="h-px flex-1 bg-border" />
                     </div>
                     <div className="bg-card border border-border rounded shadow-card">
                       {documents.length === 0 ? (
                         <div className="p-8 text-center text-muted-foreground">
                           <FileText size={28} className="mx-auto mb-2 opacity-30" />
-                          <p className="text-sm">No documents attached yet.</p>
-                          <p className="text-xs mt-1">Documents are added by the deal team.</p>
+                           <p className="text-sm">{dl.noDocuments}</p>
+                           <p className="text-xs mt-1">{dl.documentsNote}</p>
                         </div>
                       ) : (
                         <div className="divide-y divide-border">
@@ -563,31 +559,29 @@ const DealDetail = () => {
                 <section>
                   <div className="flex items-center gap-3 mb-5">
                     <div className="h-px flex-1 bg-border" />
-                    <span className="label-caps text-muted-foreground text-[0.65rem]">Express Participation Interest</span>
+                    <span className="label-caps text-muted-foreground text-[0.65rem]">{dl.expressInterest}</span>
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <div className="bg-card border border-border rounded p-6 shadow-card">
                     {!user ? (
                       <div className="text-center py-6">
                         <Lock size={28} className="text-muted-foreground mx-auto mb-3 opacity-40" />
-                        <p className="text-muted-foreground text-sm mb-4">Sign in to express interest in this deal.</p>
+                        <p className="text-muted-foreground text-sm mb-4">{dl.signInRequired}</p>
                         <Link to="/login" className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors">
-                          Sign In
+                          {dl.signIn}
                         </Link>
                       </div>
                     ) : submitted ? (
                       <div className="text-center py-8">
                         <CheckCircle2 size={36} className="text-secondary mx-auto mb-3" />
-                        <p className="font-serif text-foreground text-lg font-semibold mb-2">Interest Registered</p>
-                        <p className="text-muted-foreground text-sm max-w-sm mx-auto">
-                          Your expression of interest has been submitted to the deal team. A relationship manager will contact you within 48 hours.
-                        </p>
+                        <p className="font-serif text-foreground text-lg font-semibold mb-2">{dl.interestRegistered}</p>
+                        <p className="text-muted-foreground text-sm max-w-sm mx-auto">{dl.interestBody}</p>
                       </div>
                     ) : (
                       <form onSubmit={handleSubmitInterest} className="space-y-4">
                         <div className="grid md:grid-cols-2 gap-4">
                           <div>
-                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">Full Name *</label>
+                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">{dl.fullName} *</label>
                             <input
                               className="w-full bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/20 transition-all"
                               value={formData.full_name}
@@ -597,7 +591,7 @@ const DealDetail = () => {
                             />
                           </div>
                           <div>
-                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">Institution *</label>
+                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">{dl.institution} *</label>
                             <input
                               className="w-full bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/20 transition-all"
                               value={formData.institution}
@@ -607,18 +601,18 @@ const DealDetail = () => {
                             />
                           </div>
                           <div className="md:col-span-2">
-                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">Indicative Commitment Range</label>
+                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">{dl.commitmentRange}</label>
                             <select
                               className="w-full bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary/60"
                               value={formData.commitment_range}
                               onChange={e => setFormData(f => ({ ...f, commitment_range: e.target.value }))}
                             >
-                              <option value="">Select range (optional)</option>
+                              <option value="">{dl.selectRange}</option>
                               {COMMITMENT_RANGES.map(r => <option key={r} value={r}>{r}</option>)}
                             </select>
                           </div>
                           <div className="md:col-span-2">
-                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">Message *</label>
+                            <label className="label-caps text-muted-foreground text-[0.65rem] block mb-1.5">{dl.message} *</label>
                             <textarea
                               className="w-full bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/20 transition-all min-h-[100px] resize-none"
                               value={formData.message}
@@ -634,14 +628,14 @@ const DealDetail = () => {
                           </p>
                         )}
                         <div className="flex items-center justify-between pt-1">
-                          <p className="text-xs text-muted-foreground">Confidential — not shared externally.</p>
+                          <p className="text-xs text-muted-foreground">{dl.confidential}</p>
                           <button
                             type="submit"
                             disabled={submitting || !formData.full_name || !formData.institution || !formData.message}
                             className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded hover:bg-primary/90 transition-colors disabled:opacity-50"
                           >
                             {submitting ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />}
-                            Submit Interest
+                            {dl.submitInterest}
                           </button>
                         </div>
                       </form>
@@ -653,13 +647,13 @@ const DealDetail = () => {
               {/* Footer nav */}
               <div className="flex items-center justify-between pt-4 border-t border-border">
                 <Link to="/deal-flow" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  <ArrowLeft size={13} /> Back to Pipeline
+                  <ArrowLeft size={13} /> {dl.backToPipeline}
                 </Link>
                 <Link
                   to={`/report/${deal.id}`}
                   className="inline-flex items-center gap-1.5 text-sm text-accent hover:text-accent-light transition-colors"
                 >
-                  <TrendingUp size={13} /> View PDF Report
+                  <TrendingUp size={13} /> {dl.viewReport}
                 </Link>
               </div>
             </div>
