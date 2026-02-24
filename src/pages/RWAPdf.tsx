@@ -1,28 +1,60 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Download, Shield } from 'lucide-react';
+import { ArrowLeft, Download, Shield, Loader2 } from 'lucide-react';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { useRef, useState } from 'react';
 
 const REPORT_DATE = 'February 2026';
 const REPORT_NUMBER = 'SCI-RWA-2026-001';
 
 const RWAPdf = () => {
+  const { t, language } = useLanguage();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [downloading, setDownloading] = useState(false);
+
+  const handleDownload = async () => {
+    if (!contentRef.current || downloading) return;
+    setDownloading(true);
+    try {
+      const html2pdf = (await import('html2pdf.js')).default;
+      const opt = {
+        margin: 0,
+        filename: `SCI-RWA-Report-${language.toUpperCase()}-2026.pdf`,
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true, logging: false },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
+      };
+      await html2pdf().set(opt).from(contentRef.current).save();
+    } catch (err) {
+      console.error('PDF download failed:', err);
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const labels = language === 'fr' ? { back: 'Retour à ARR & Numérique', download: 'Télécharger le PDF', downloading: 'Génération…' } :
+                 language === 'zh' ? { back: '返回实物资产与数字化', download: '下载PDF', downloading: '生成中…' } :
+                 { back: 'Back to RWA & Digital', download: 'Download PDF', downloading: 'Generating…' };
+
   return (
     <div className="min-h-screen bg-muted/60 pt-16">
       {/* Toolbar */}
       <div className="print:hidden bg-atlantic-900 border-b border-sand-200/10 py-3">
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link to="/rwa-digital" className="inline-flex items-center gap-2 text-sand-400 hover:text-sand-200 text-sm transition-colors">
-            <ArrowLeft size={14} /> Back to RWA & Digital
+            <ArrowLeft size={14} /> {labels.back}
           </Link>
           <div className="flex items-center gap-3">
             <span className="label-caps text-sand-500 text-[0.6rem]">{REPORT_NUMBER}</span>
-            <button onClick={() => window.print()} className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors">
-              <Download size={14} /> Download PDF
+            <button onClick={handleDownload} disabled={downloading} className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors disabled:opacity-60">
+              {downloading ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
+              {downloading ? labels.downloading : labels.download}
             </button>
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto my-8 print:my-0 print:max-w-none shadow-2xl print:shadow-none">
+      <div ref={contentRef} className="max-w-4xl mx-auto my-8 print:my-0 print:max-w-none shadow-2xl print:shadow-none">
         {/* COVER */}
         <div className="bg-atlantic-900 min-h-[900px] print:min-h-screen flex flex-col justify-between p-16 print:p-12 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 70% 30%, hsl(38,62%,52%) 0%, transparent 50%), radial-gradient(circle at 20% 80%, hsl(155,45%,30%) 0%, transparent 40%)' }} />
@@ -356,7 +388,7 @@ const RWAPdf = () => {
         </div>
       </div>
 
-      <style>{`@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .print\\:hidden { display: none !important; } }`}</style>
+      <style>{`@media print { body { display: none !important; } }`}</style>
     </div>
   );
 };

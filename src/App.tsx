@@ -30,6 +30,8 @@ import PremiumReportsPage from "./pages/PremiumReports";
 import ProposalSubmission from "./pages/ProposalSubmission";
 import UserProfile from "./pages/UserProfile";
 import RWAPdf from "./pages/RWAPdf";
+import SolarPdf from "./pages/SolarPdf";
+import SeoAudit from "./pages/SeoAudit";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -37,7 +39,7 @@ const queryClient = new QueryClient();
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const isAuthPage = location.pathname === '/login' || location.pathname === '/reset-password' || location.pathname === '/access-request';
-  const isReport = location.pathname === '/report' || location.pathname === '/rwa-pdf' || location.pathname.startsWith('/report/');
+  const isReport = location.pathname === '/report' || location.pathname === '/rwa-pdf' || location.pathname === '/solar-pdf' || location.pathname.startsWith('/report/');
   return (
     <>
       {!isAuthPage && <Navbar />}
@@ -69,6 +71,8 @@ const App = () => (
                 <Route path="/report" element={<PremiumReport />} />
                 <Route path="/report/:dealId" element={<DealReport />} />
                 <Route path="/rwa-pdf" element={<RWAPdf />} />
+                <Route path="/solar-pdf" element={<SolarPdf />} />
+                <Route path="/seo-audit" element={<SeoAudit />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/portal" element={<Portal />} />
                 <Route path="/portal/profile" element={<UserProfile />} />
