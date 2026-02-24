@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Download, ArrowLeft, Shield, AlertCircle } from 'lucide-react';
+import { Download, ArrowLeft, Shield, AlertCircle, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { downloadPdfFromElement } from '@/lib/pdf-utils';
 
 const REPORT_DATE = 'February 2026';
 
@@ -25,9 +27,24 @@ const reportNumber = (id: string) => `SCI-RPT-2026-${id.slice(0, 6).toUpperCase(
 
 const DealReport = () => {
   const { dealId } = useParams<{ dealId: string }>();
+  const { language } = useLanguage();
+  const contentRef = useRef<HTMLDivElement>(null);
   const [deal, setDeal] = useState<Deal | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState(false);
+
+  const handleDownload = async () => {
+    if (!contentRef.current || downloading) return;
+    setDownloading(true);
+    try {
+      await downloadPdfFromElement(
+        contentRef.current,
+        `SCI-Report-${deal?.name?.replace(/\s+/g, '-') || dealId}-${language.toUpperCase()}.pdf`,
+      );
+    } catch (err) { console.error('PDF failed:', err); }
+    finally { setDownloading(false); }
+  };
 
   useEffect(() => {
     if (!dealId) return;
@@ -101,22 +118,23 @@ const DealReport = () => {
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link to="/deal-flow" className="inline-flex items-center gap-2 text-sand-400 hover:text-sand-200 text-sm transition-colors">
             <ArrowLeft size={14} />
-            Back to Deal Flow
+            {language === 'fr' ? 'Retour aux Transactions' : language === 'zh' ? '返回交易流' : 'Back to Deal Flow'}
           </Link>
           <div className="flex items-center gap-3">
             <span className="label-caps text-sand-500 text-[0.6rem]">{rptNum}</span>
             <button
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors"
+              onClick={handleDownload}
+              disabled={downloading}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors disabled:opacity-60"
             >
-              <Download size={14} />
-              Download PDF
+              {downloading ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
+              {downloading ? (language === 'fr' ? 'Génération…' : language === 'zh' ? '生成中…' : 'Generating…') : (language === 'fr' ? 'Télécharger le PDF' : language === 'zh' ? '下载PDF' : 'Download PDF')}
             </button>
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto my-8 print:my-0 print:max-w-none shadow-2xl print:shadow-none">
+      <div ref={contentRef} className="max-w-4xl mx-auto my-8 print:my-0 print:max-w-none shadow-2xl print:shadow-none">
 
         {/* ===== COVER PAGE ===== */}
         <div className="bg-atlantic-900 min-h-[900px] print:min-h-screen flex flex-col justify-between p-16 print:p-12 relative overflow-hidden">

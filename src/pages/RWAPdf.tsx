@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, Shield, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useRef, useState } from 'react';
+import { downloadPdfFromElement } from '@/lib/pdf-utils';
 
 const REPORT_DATE = 'February 2026';
 const REPORT_NUMBER = 'SCI-RWA-2026-001';
@@ -15,16 +16,10 @@ const RWAPdf = () => {
     if (!contentRef.current || downloading) return;
     setDownloading(true);
     try {
-      const html2pdf = (await import('html2pdf.js')).default;
-      const opt = {
-        margin: 0,
-        filename: `SCI-RWA-Report-${language.toUpperCase()}-2026.pdf`,
-        image: { type: 'jpeg', quality: 0.95 },
-        html2canvas: { scale: 2, useCORS: true, logging: false },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
-      };
-      await html2pdf().set(opt).from(contentRef.current).save();
+      await downloadPdfFromElement(
+        contentRef.current,
+        `SCI-RWA-Report-${language.toUpperCase()}-2026.pdf`,
+      );
     } catch (err) {
       console.error('PDF download failed:', err);
     } finally {

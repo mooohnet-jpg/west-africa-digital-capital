@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, Shield, Sun, Zap, DollarSign, Users, TrendingUp, Globe, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useRef, useState } from 'react';
+import { downloadPdfFromElement } from '@/lib/pdf-utils';
 
 const REPORT_DATE = 'February 2026';
 const REPORT_NUMBER = 'SCI-SOLAR-2026-002';
@@ -15,15 +16,10 @@ const SolarPdf = () => {
     if (!contentRef.current || downloading) return;
     setDownloading(true);
     try {
-      const html2pdf = (await import('html2pdf.js')).default;
-      await html2pdf().set({
-        margin: 0,
-        filename: `SCI-Solar-Tokenization-${language.toUpperCase()}-2026.pdf`,
-        image: { type: 'jpeg', quality: 0.95 },
-        html2canvas: { scale: 2, useCORS: true, logging: false },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
-      }).from(contentRef.current).save();
+      await downloadPdfFromElement(
+        contentRef.current,
+        `SCI-Solar-Tokenization-${language.toUpperCase()}-2026.pdf`,
+      );
     } catch (err) { console.error('PDF failed:', err); }
     finally { setDownloading(false); }
   };
