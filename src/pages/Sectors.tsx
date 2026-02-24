@@ -28,8 +28,8 @@ const Sectors = () => {
     { icon: Anchor, id: 'logistics', label: t.sectors.portsLabel, title: t.sectors.portsTitle, body: sp.logisticsBody, opportunity: sp.logisticsOpp, risk: sp.logisticsRisk, alignment: sp.logisticsAlign, stat: sp.logisticsStat, statLabel: sp.logisticsStatLabel },
     { icon: Building2, id: 'realestate', label: t.sectors.realEstateLabel, title: t.sectors.realEstateTitle, body: sp.realestateBody, opportunity: sp.realestateOpp, risk: sp.realestateRisk, alignment: sp.realestateAlign, stat: sp.realestateStat, statLabel: sp.realestateStatLabel },
     { icon: Wheat, id: 'agriculture', label: t.sectors.agricultureLabel, title: t.sectors.agricultureTitle, body: sp.agricultureBody, opportunity: sp.agricultureOpp, risk: sp.agricultureRisk, alignment: sp.agricultureAlign, stat: sp.agricultureStat, statLabel: sp.agricultureStatLabel },
-    { icon: BarChart3, id: 'fintech', label: t.sectors.fintechLabel, title: t.sectors.fintechTitle, body: sp.fintechBody, opportunity: sp.fintechOpp, risk: sp.fintechRisk, alignment: sp.fintechAlign, stat: sp.fintechStat, statLabel: sp.fintechStatLabel, locked: true },
-    { icon: Globe2, id: 'mining', label: t.sectors.miningLabel, title: t.sectors.miningTitle, body: sp.miningBody, opportunity: sp.miningOpp, risk: sp.miningRisk, alignment: sp.miningAlign, stat: sp.miningStat, statLabel: sp.miningStatLabel, locked: true },
+    { icon: BarChart3, id: 'fintech', label: t.sectors.fintechLabel, title: t.sectors.fintechTitle, body: sp.fintechBody, opportunity: sp.fintechOpp, risk: sp.fintechRisk, alignment: sp.fintechAlign, stat: sp.fintechStat, statLabel: sp.fintechStatLabel },
+    { icon: Globe2, id: 'mining', label: t.sectors.miningLabel, title: t.sectors.miningTitle, body: sp.miningBody, opportunity: sp.miningOpp, risk: sp.miningRisk, alignment: sp.miningAlign, stat: sp.miningStat, statLabel: sp.miningStatLabel },
   ];
 
   return (
