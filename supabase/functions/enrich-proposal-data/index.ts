@@ -1,11 +1,11 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-// World Bank API - public, no key needed
 async function fetchWorldBankData(country: string) {
   const countryCode = getCountryCode(country);
   const indicators = [
@@ -44,7 +44,6 @@ async function fetchWorldBankData(country: string) {
   return results;
 }
 
-// IMF WEO public data endpoint
 async function fetchIMFData(country: string) {
   const isoCode = getCountryCode(country).toUpperCase();
   try {
@@ -86,6 +85,30 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Auth check
+  const authHeader = req.headers.get("Authorization");
+  if (!authHeader?.startsWith("Bearer ")) {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL") ?? "",
+    Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    { global: { headers: { Authorization: authHeader } } }
+  );
+
+  const token = authHeader.replace("Bearer ", "");
+  const { data: claimsData, error: authError } = await supabase.auth.getClaims(token);
+  if (authError || !claimsData?.claims) {
+    return new Response(JSON.stringify({ error: "Invalid token" }), {
+      status: 401,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
   try {
     const { country, sector } = await req.json();
 
@@ -94,7 +117,6 @@ serve(async (req) => {
       fetchIMFData(country),
     ]);
 
-    // Use Lovable AI to synthesize contextual intelligence
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     let sectorIntelligence = null;
 
@@ -132,7 +154,7 @@ serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
-    return new Response(JSON.stringify({ error: error.message }), {
+    return new Response(JSON.stringify({ error: "Enrichment failed" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
