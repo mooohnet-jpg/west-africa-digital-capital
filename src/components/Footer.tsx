@@ -100,9 +100,9 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
           <span className="text-xs text-sand-500">{f.copyright}</span>
           <div className="flex gap-4 text-xs text-sand-500">
-            <span>{f.privacyPolicy}</span>
-            <span>{f.termsOfUse}</span>
-            <span>{f.institutionalAccess}</span>
+            <Link to="/privacy-policy" className="hover:text-sand-300 transition-colors">{f.privacyPolicy}</Link>
+            <Link to="/terms-of-use" className="hover:text-sand-300 transition-colors">{f.termsOfUse}</Link>
+            <Link to="/institutional-access" className="hover:text-sand-300 transition-colors">{f.institutionalAccess}</Link>
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { ArrowRight, Zap, Anchor, Building2, Wheat, BarChart3, Globe2, Lock, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Zap, Anchor, Building2, Wheat, BarChart3, Globe2, Lock, Sun, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
 import AuthGate from '@/components/AuthGate';
@@ -20,7 +20,7 @@ interface SectorBlock {
 }
 
 const Sectors = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const sp = t.sectorsPage;
 
   const sectors: SectorBlock[] = [
@@ -30,6 +30,20 @@ const Sectors = () => {
     { icon: Wheat, id: 'agriculture', label: t.sectors.agricultureLabel, title: t.sectors.agricultureTitle, body: sp.agricultureBody, opportunity: sp.agricultureOpp, risk: sp.agricultureRisk, alignment: sp.agricultureAlign, stat: sp.agricultureStat, statLabel: sp.agricultureStatLabel },
     { icon: BarChart3, id: 'fintech', label: t.sectors.fintechLabel, title: t.sectors.fintechTitle, body: sp.fintechBody, opportunity: sp.fintechOpp, risk: sp.fintechRisk, alignment: sp.fintechAlign, stat: sp.fintechStat, statLabel: sp.fintechStatLabel },
     { icon: Globe2, id: 'mining', label: t.sectors.miningLabel, title: t.sectors.miningTitle, body: sp.miningBody, opportunity: sp.miningOpp, risk: sp.miningRisk, alignment: sp.miningAlign, stat: sp.miningStat, statLabel: sp.miningStatLabel },
+    { icon: Sun, id: 'solar',
+      label: language === 'fr' ? 'Énergie Solaire' : language === 'zh' ? '太阳能' : 'Solar Energy',
+      title: language === 'fr' ? 'Tokenisation Solaire & Électrification Rurale' : language === 'zh' ? '太阳能代币化与农村电气化' : 'Solar Tokenization & Rural Electrification',
+      body: language === 'fr'
+        ? 'Le Sénégal bénéficie d\'un rayonnement solaire exceptionnel (5,5–6,5 kWh/m²/jour), positionnant le pays parmi les marchés solaires les plus attractifs d\'Afrique. La tokenisation des projets solaires — des mini-réseaux ruraux aux fermes à l\'échelle industrielle — peut démocratiser l\'investissement, accélérer le déploiement et créer des flux de revenus durables pour les communautés locales, en coopération avec les producteurs solaires chinois.'
+        : language === 'zh'
+        ? '塞内加尔拥有5.5–6.5 kWh/m²/天的卓越太阳辐射量，是非洲最具吸引力的太阳能市场之一。太阳能项目代币化——从农村微电网到工业规模太阳能农场——可以民主化投资、加速部署，并与中国领先的太阳能制造商合作，为当地社区创造可持续收入流。'
+        : 'Senegal enjoys exceptional solar irradiation of 5.5–6.5 kWh/m²/day, positioning it among Africa\'s most attractive solar markets. Tokenization of solar projects — from rural mini-grids to utility-scale solar farms — can democratize investment, accelerate deployment, and create sustainable revenue streams for local communities in cooperation with Chinese solar manufacturers.',
+      opportunity: language === 'fr' ? 'Mini-réseaux tokenisés, obligations vertes, crédits carbone, stockage par batterie' : language === 'zh' ? '代币化微电网、绿色债券、碳信用、电池储能' : 'Tokenized mini-grids, green bonds, carbon credits, battery storage',
+      risk: language === 'fr' ? 'Cadre réglementaire en développement, risque d\'intermittence, intégration réseau' : language === 'zh' ? '监管框架发展中，间歇性风险，电网整合' : 'Regulatory framework in development, intermittency risk, grid integration',
+      alignment: language === 'fr' ? 'BCEAO, SENELEC, PERACOD, fabricants chinois (LONGi, JA Solar)' : language === 'zh' ? 'BCEAO、SENELEC、PERACOD、中国制造商（隆基、晶澳）' : 'BCEAO, SENELEC, PERACOD, Chinese manufacturers (LONGi, JA Solar)',
+      stat: '2 500 MW',
+      statLabel: language === 'fr' ? 'Capacité solaire installable estimée au Sénégal' : language === 'zh' ? '塞内加尔预估可安装太阳能容量' : 'Estimated installable solar capacity in Senegal',
+    },
   ];
 
   return (

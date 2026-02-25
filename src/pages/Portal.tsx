@@ -282,7 +282,7 @@ const Portal = () => {
                       <Shield size={12} /> {p.linkDealFlow}
                     </Link>
                     <Link to="/portal/profile" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
-                      <User size={12} /> My Profile
+                      <User size={12} /> {language === 'fr' ? 'Mon Profil' : language === 'zh' ? '我的资料' : 'My Profile'}
                     </Link>
                     <Link to="/portal/submit-proposal" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
                       <Send size={12} /> {p.linkSubmitProposal}

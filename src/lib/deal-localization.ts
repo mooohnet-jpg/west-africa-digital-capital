@@ -207,11 +207,37 @@ const DEAL_OVERRIDES: Record<string, Partial<Record<'fr' | 'zh', { name: string;
   },
 };
 
+const SCENARIO_MAP: Record<UiLanguage, Record<string, string>> = {
+  en: {},
+  fr: {
+    'Bear Case': 'Scénario Baissier',
+    Downside: 'Défavorable',
+    'Base Case': 'Scénario Central',
+    Upside: 'Favorable',
+    'Bull Case': 'Scénario Haussier',
+  },
+  zh: {
+    'Bear Case': '熊市情景',
+    Downside: '下行',
+    'Base Case': '基准情景',
+    Upside: '上行',
+    'Bull Case': '牛市情景',
+  },
+};
+
+const SEVERITY_MAP: Record<UiLanguage, Record<string, string>> = {
+  en: {},
+  fr: { Low: 'Faible', Medium: 'Moyenne', High: 'Élevée' },
+  zh: { Low: '低', Medium: '中', High: '高' },
+};
+
 export const translateDealStage = (stage: string, language: UiLanguage) => STAGE_MAP[language][stage] || stage;
 export const translateDealStatus = (status: string, language: UiLanguage) => STATUS_MAP[language][status] || status;
 export const translateDealSector = (sector: string, language: UiLanguage) => SECTOR_MAP[language][sector] || sector;
 export const translateDealCountry = (country: string, language: UiLanguage) => COUNTRY_MAP[language][country] || country;
 export const translateDealTag = (tag: string, language: UiLanguage) => TAG_MAP[language][tag] || tag;
+export const translateScenario = (scenario: string, language: UiLanguage) => SCENARIO_MAP[language][scenario] || scenario;
+export const translateSeverity = (severity: string, language: UiLanguage) => SEVERITY_MAP[language][severity] || severity;
 
 export function localizeDealContent<T extends DealLike>(deal: T, language: UiLanguage): T {
   const override = language !== 'en' ? DEAL_OVERRIDES[deal.id]?.[language] : undefined;

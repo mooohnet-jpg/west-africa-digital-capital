@@ -32,6 +32,9 @@ import UserProfile from "./pages/UserProfile";
 import RWAPdf from "./pages/RWAPdf";
 import SolarPdf from "./pages/SolarPdf";
 import SeoAudit from "./pages/SeoAudit";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfUse from "./pages/TermsOfUse";
+import InstitutionalAccessPage from "./pages/InstitutionalAccessPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -84,6 +87,9 @@ const App = () => (
                 <Route path="/login" element={<Login />} />
                 <Route path="/access-request" element={<AccessRequest />} />
                 <Route path="/reset-password" element={<ResetPassword />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/terms-of-use" element={<TermsOfUse />} />
+                <Route path="/institutional-access" element={<InstitutionalAccessPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Layout>
