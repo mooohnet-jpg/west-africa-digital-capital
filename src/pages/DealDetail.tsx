@@ -13,6 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/i18n/LanguageContext';
 import ScrollReveal from '@/components/ScrollReveal';
+import { localizeDealContent, translateDealStage, translateDealStatus } from '@/lib/deal-localization';
 
 type Stage = 'Origination' | 'Structuring' | 'Due Diligence' | 'Term Sheet' | 'Closing';
 type Status = 'Active' | 'Monitoring' | 'Closed';
@@ -120,9 +121,11 @@ const LIKELIHOOD_COLOR: Record<string, string> = {
   High: 'text-destructive bg-destructive/10 border-destructive/20',
 };
 
-const COMMITMENT_RANGES = [
-  'Under $5M', '$5M – $25M', '$25M – $50M', '$50M – $100M', '$100M+',
-];
+const getCommitmentRanges = (language: 'en' | 'fr' | 'zh') => {
+  if (language === 'fr') return ['Moins de 5M$', '5M$ – 25M$', '25M$ – 50M$', '50M$ – 100M$', '100M$+'];
+  if (language === 'zh') return ['低于500万美元', '500万–2500万美元', '2500万–5000万美元', '5000万–1亿美元', '1亿美元以上'];
+  return ['Under $5M', '$5M – $25M', '$25M – $50M', '$50M – $100M', '$100M+'];
+};
 
 const formatBytes = (bytes: number | null) => {
   if (!bytes) return '';
@@ -233,9 +236,11 @@ const DealDetail = () => {
   );
 
   const isLocked = deal.locked && !user;
+  const localizedDeal = localizeDealContent(deal, language);
   const capitalStack = getCapitalStack(deal);
   const irrData = getIRRSensitivity(deal);
   const risks = getRiskMatrix(deal);
+  const commitmentRanges = getCommitmentRanges(language);
   const unit = deal.capital_requirement.includes('B') ? 'B' : 'M';
 
   return (
@@ -244,11 +249,11 @@ const DealDetail = () => {
       <div className="bg-atlantic-900 border-b border-sand-200/10 print:hidden">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-2 text-xs text-sand-400">
-            <Link to="/deal-flow" className="hover:text-sand-200 transition-colors flex items-center gap-1">
+            <Link to="/deal-flow" className="text-sand-100 hover:text-accent transition-colors flex items-center gap-1.5 font-medium">
               <ArrowLeft size={11} /> {dl.backToPipeline}
             </Link>
-            <ChevronRight size={11} />
-            <span className="text-sand-200 truncate max-w-xs">{deal.name}</span>
+            <ChevronRight size={11} className="text-sand-500" />
+            <span className="text-sand-200 truncate max-w-xs">{localizedDeal.name}</span>
           </div>
         </div>
       </div>
@@ -259,11 +264,11 @@ const DealDetail = () => {
         <div className="container mx-auto px-4 relative z-10">
           <ScrollReveal variant="fade-up">
             <div className="flex flex-wrap items-center gap-2 mb-5">
-              <span className={`label-caps text-[0.65rem] px-2.5 py-1 rounded ${STAGE_COLORS[deal.stage]}`}>{deal.stage}</span>
-              <span className="label-caps text-[0.65rem] text-sand-400 border border-sand-200/20 px-2.5 py-1 rounded">{deal.status}</span>
-              <span className="label-caps text-[0.65rem] text-sand-400 border border-sand-200/20 px-2.5 py-1 rounded">{deal.sector}</span>
-              <span className="label-caps text-[0.65rem] text-sand-400 border border-sand-200/20 px-2.5 py-1 rounded flex items-center gap-1">
-                <Globe2 size={9} /> {deal.country}
+              <span className={`label-caps text-[0.65rem] px-2.5 py-1 rounded ${STAGE_COLORS[deal.stage]}`}>{translateDealStage(deal.stage, language)}</span>
+              <span className="label-caps text-[0.65rem] text-sand-200 border border-sand-200/20 px-2.5 py-1 rounded bg-atlantic-800/50">{translateDealStatus(deal.status, language)}</span>
+              <span className="label-caps text-[0.65rem] text-sand-200 border border-sand-200/20 px-2.5 py-1 rounded bg-atlantic-800/50">{localizedDeal.sector}</span>
+              <span className="label-caps text-[0.65rem] text-sand-200 border border-sand-200/20 px-2.5 py-1 rounded flex items-center gap-1 bg-atlantic-800/50">
+                <Globe2 size={9} /> {localizedDeal.country}
               </span>
               {deal.institutional_only && (
                 <span className="label-caps text-[0.65rem] text-accent border border-accent/30 px-2.5 py-1 rounded flex items-center gap-1">
@@ -272,7 +277,7 @@ const DealDetail = () => {
               )}
             </div>
             <h1 className="font-serif text-sand-50 text-3xl md:text-4xl font-bold max-w-3xl leading-tight mb-6">
-              {deal.name}
+              {localizedDeal.name}
             </h1>
             <div className="grid grid-cols-3 md:grid-cols-3 gap-4 max-w-lg">
               {[
@@ -306,7 +311,7 @@ const DealDetail = () => {
           </div>
           <div className="flex justify-between mt-1.5">
             {STAGE_ORDER.map(s => (
-              <span key={s} className={`label-caps text-[0.5rem] ${deal.stage === s ? 'text-accent' : 'text-sand-500'}`}>{s}</span>
+              <span key={s} className={`label-caps text-[0.5rem] ${deal.stage === s ? 'text-accent' : 'text-sand-500'}`}>{translateDealStage(s, language)}</span>
             ))}
           </div>
         </div>
@@ -338,9 +343,9 @@ const DealDetail = () => {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <div className="bg-card border border-border rounded p-6 shadow-card">
-                    <p className="text-foreground leading-relaxed body-editorial">{deal.summary}</p>
+                    <p className="text-foreground leading-relaxed body-editorial">{localizedDeal.summary}</p>
                     <div className="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-border">
-                      {deal.tags.map(t => (
+                      {localizedDeal.tags.map(t => (
                         <span key={t} className="label-caps text-[0.55rem] border border-border text-muted-foreground px-2 py-0.5 rounded">{t}</span>
                       ))}
                     </div>
@@ -481,12 +486,12 @@ const DealDetail = () => {
                             <td className="px-5 py-3.5 text-foreground font-medium leading-snug">{r.risk}</td>
                             <td className="px-3 py-3.5 text-center">
                               <span className={`label-caps text-[0.58rem] px-2 py-0.5 rounded border ${LIKELIHOOD_COLOR[r.likelihood]}`}>
-                                {r.likelihood}
+                                {r.likelihood === 'Low' ? (language === 'fr' ? 'Faible' : language === 'zh' ? '低' : 'Low') : r.likelihood === 'Medium' ? (language === 'fr' ? 'Moyenne' : language === 'zh' ? '中' : 'Medium') : (language === 'fr' ? 'Élevée' : language === 'zh' ? '高' : 'High')}
                               </span>
                             </td>
                             <td className="px-3 py-3.5 text-center">
                               <span className={`label-caps text-[0.58rem] px-2 py-0.5 rounded border ${LIKELIHOOD_COLOR[r.impact]}`}>
-                                {r.impact}
+                                {r.impact === 'Low' ? (language === 'fr' ? 'Faible' : language === 'zh' ? '低' : 'Low') : r.impact === 'Medium' ? (language === 'fr' ? 'Moyenne' : language === 'zh' ? '中' : 'Medium') : (language === 'fr' ? 'Élevée' : language === 'zh' ? '高' : 'High')}
                               </span>
                             </td>
                             <td className="px-5 py-3.5 text-muted-foreground leading-relaxed">{r.mitigation}</td>
@@ -537,7 +542,7 @@ const DealDetail = () => {
                                 {downloading === doc.id
                                   ? <Loader2 size={11} className="animate-spin" />
                                   : <Download size={11} />}
-                                Download
+                                {language === 'fr' ? 'Télécharger' : language === 'zh' ? '下载' : 'Download'}
                               </button>
                             </div>
                           ))}
@@ -546,7 +551,7 @@ const DealDetail = () => {
                       <div className="px-5 py-3 bg-muted/30 border-t border-border">
                         <p className="text-[0.65rem] text-muted-foreground flex items-center gap-1.5">
                           <Shield size={10} className="text-accent" />
-                          Documents are for authorized recipients only. Redistribution is strictly prohibited. Printing disabled on institutional documents.
+                          {language === 'fr' ? 'Documents réservés aux destinataires autorisés. Toute redistribution est strictement interdite. Impression désactivée pour les documents institutionnels.' : language === 'zh' ? '文件仅限授权接收方使用。严禁再次分发。机构文件已禁用打印。' : 'Documents are for authorized recipients only. Redistribution is strictly prohibited. Printing disabled on institutional documents.'}
                         </p>
                       </div>
                     </div>
@@ -587,7 +592,7 @@ const DealDetail = () => {
                               value={formData.full_name}
                               onChange={e => setFormData(f => ({ ...f, full_name: e.target.value }))}
                               required maxLength={100}
-                              placeholder="Your full name"
+                              placeholder={language === 'fr' ? 'Votre nom complet' : language === 'zh' ? '请输入您的姓名' : 'Your full name'}
                             />
                           </div>
                           <div>
@@ -597,7 +602,7 @@ const DealDetail = () => {
                               value={formData.institution}
                               onChange={e => setFormData(f => ({ ...f, institution: e.target.value }))}
                               required maxLength={100}
-                              placeholder="Fund / Bank / Institution"
+                              placeholder={language === 'fr' ? 'Fonds / Banque / Institution' : language === 'zh' ? '基金 / 银行 / 机构' : 'Fund / Bank / Institution'}
                             />
                           </div>
                           <div className="md:col-span-2">
@@ -608,7 +613,7 @@ const DealDetail = () => {
                               onChange={e => setFormData(f => ({ ...f, commitment_range: e.target.value }))}
                             >
                               <option value="">{dl.selectRange}</option>
-                              {COMMITMENT_RANGES.map(r => <option key={r} value={r}>{r}</option>)}
+                              {commitmentRanges.map(r => <option key={r} value={r}>{r}</option>)}
                             </select>
                           </div>
                           <div className="md:col-span-2">
@@ -618,7 +623,7 @@ const DealDetail = () => {
                               value={formData.message}
                               onChange={e => setFormData(f => ({ ...f, message: e.target.value }))}
                               required maxLength={1000}
-                              placeholder="Describe your interest, due diligence requirements, or questions for the deal team…"
+                              placeholder={language === 'fr' ? 'Décrivez votre intérêt, vos exigences de due diligence ou vos questions pour l’équipe transaction…' : language === 'zh' ? '请描述您的参与意向、尽调需求或希望与项目团队沟通的问题…' : 'Describe your interest, due diligence requirements, or questions for the deal team…'}
                             />
                           </div>
                         </div>
@@ -646,7 +651,7 @@ const DealDetail = () => {
 
               {/* Footer nav */}
               <div className="flex items-center justify-between pt-4 border-t border-border">
-                <Link to="/deal-flow" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/deal-flow" className="inline-flex items-center gap-1.5 text-sm text-primary hover:text-primary-light transition-colors font-medium">
                   <ArrowLeft size={13} /> {dl.backToPipeline}
                 </Link>
                 <Link

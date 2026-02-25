@@ -4,6 +4,7 @@ import { Download, ArrowLeft, Shield, AlertCircle, Loader2 } from 'lucide-react'
 import { supabase } from '@/integrations/supabase/client';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { downloadPdfFromElement } from '@/lib/pdf-utils';
+import { localizeDealContent, translateDealStage, translateDealStatus } from '@/lib/deal-localization';
 
 const REPORT_DATE = 'February 2026';
 
@@ -65,14 +66,83 @@ const DealReport = () => {
     <div className="min-h-screen flex items-center justify-center bg-muted/60 pt-16">
       <div className="text-center">
         <AlertCircle size={32} className="text-destructive mx-auto mb-4" />
-        <p className="font-serif text-xl text-foreground mb-2">Report Unavailable</p>
-        <p className="text-muted-foreground text-sm mb-6">{error || 'The requested deal report could not be loaded.'}</p>
-        <Link to="/deal-flow" className="text-sm text-accent hover:text-accent-light transition-colors">← Return to Deal Flow</Link>
+        <p className="font-serif text-xl text-foreground mb-2">{language === 'fr' ? 'Rapport indisponible' : language === 'zh' ? '报告不可用' : 'Report Unavailable'}</p>
+        <p className="text-muted-foreground text-sm mb-6">{error || (language === 'fr' ? 'Le rapport demandé n’a pas pu être chargé.' : language === 'zh' ? '无法加载所请求的项目报告。' : 'The requested deal report could not be loaded.')}</p>
+        <Link to="/deal-flow" className="text-sm text-accent hover:text-accent-light transition-colors">{language === 'fr' ? '← Retour aux Transactions' : language === 'zh' ? '← 返回交易流' : '← Return to Deal Flow'}</Link>
       </div>
     </div>
   );
 
   const rptNum = reportNumber(deal.id);
+  const localizedDeal = localizeDealContent(deal, language);
+  const rl = language === 'fr'
+    ? {
+        reportUnavailable: 'Rapport indisponible',
+        loadError: 'Le rapport demandé n’a pas pu être chargé.',
+        returnFlow: '← Retour aux Transactions',
+        institutionalResearch: 'Rapport de Recherche Institutionnel',
+        publicationDate: 'Date de Publication',
+        classification: 'Classification',
+        capitalSought: 'Capital Recherché',
+        classificationValue: 'Institutionnel — Restreint',
+        restrictedNote: 'Ce document est préparé uniquement pour les destinataires institutionnels. Ne pas redistribuer. Ne constitue pas un conseil en investissement.',
+        section1: '01 — Résumé Exécutif',
+        section1Title: 'Thèse d’Investissement & Résultats Clés',
+        section2: '02 — Structure Financière',
+        section2Title: 'Structure de Capital Indicative',
+        section3: '03 — Évaluation des Risques',
+        section3Title: 'Principaux Risques & Mesures d’Atténuation',
+        section4: '04 — Alignement Institutionnel',
+        section4Title: 'Cadre Souverain & Multilatéral',
+        irrSensitivity: 'Sensibilité IRR — Analyse de Scénarios',
+        footnotes: 'Notes & Avertissements',
+        sovereignResearch: 'Recherche d’Investissement de Niveau Souverain',
+      }
+    : language === 'zh'
+    ? {
+        reportUnavailable: '报告不可用',
+        loadError: '无法加载所请求的项目报告。',
+        returnFlow: '← 返回交易流',
+        institutionalResearch: '机构研究报告',
+        publicationDate: '发布日期',
+        classification: '分类',
+        capitalSought: '融资需求',
+        classificationValue: '机构级 — 受限',
+        restrictedNote: '本文件仅供机构接收方使用。不得公开分发。不构成任何投资建议。',
+        section1: '01 — 执行摘要',
+        section1Title: '投资逻辑与关键结论',
+        section2: '02 — 融资结构',
+        section2Title: '参考资本结构',
+        section3: '03 — 风险评估',
+        section3Title: '关键风险与缓释措施',
+        section4: '04 — 机构协同',
+        section4Title: '主权与多边框架',
+        irrSensitivity: 'IRR敏感性——情景分析',
+        footnotes: '脚注与免责声明',
+        sovereignResearch: '主权级投资研究',
+      }
+    : {
+        reportUnavailable: 'Report Unavailable',
+        loadError: 'The requested deal report could not be loaded.',
+        returnFlow: '← Return to Deal Flow',
+        institutionalResearch: 'Institutional Research Report',
+        publicationDate: 'Publication Date',
+        classification: 'Classification',
+        capitalSought: 'Capital Sought',
+        classificationValue: 'Institutional — Restricted',
+        restrictedNote: 'This document is prepared for institutional recipients only. Not for public distribution. Does not constitute investment advice.',
+        section1: '01 — Executive Summary',
+        section1Title: 'Investment Thesis & Key Findings',
+        section2: '02 — Financial Structure',
+        section2Title: 'Indicative Capital Stack',
+        section3: '03 — Risk Assessment',
+        section3Title: 'Key Risk Factors & Mitigants',
+        section4: '04 — Institutional Alignment',
+        section4Title: 'Sovereign & Multilateral Framework',
+        irrSensitivity: 'IRR Sensitivity — Scenario Analysis',
+        footnotes: 'Footnotes & Disclaimers',
+        sovereignResearch: 'Sovereign-Grade Investment Research',
+      };
 
   // Derive analytical content from deal data
   const capitalStack = (() => {
@@ -155,19 +225,19 @@ const DealReport = () => {
             <div className="h-px bg-gradient-to-r from-accent via-accent/40 to-transparent mb-12 w-48" />
 
             <div className="mb-4">
-              <span className="label-caps text-accent text-[0.65rem]">Institutional Research Report</span>
-              <span className="label-caps text-sand-500 text-[0.6rem] ml-4">{deal.sector} · {deal.country}</span>
+              <span className="label-caps text-accent text-[0.65rem]">{rl.institutionalResearch}</span>
+              <span className="label-caps text-sand-500 text-[0.6rem] ml-4">{localizedDeal.sector} · {localizedDeal.country}</span>
             </div>
             <h1 className="font-serif text-sand-50 text-4xl font-bold leading-tight mb-6 max-w-xl">
-              {deal.name}
+              {localizedDeal.name}
             </h1>
-            <p className="text-sand-400 text-sm leading-relaxed max-w-lg">{deal.summary}</p>
+            <p className="text-sand-400 text-sm leading-relaxed max-w-lg">{localizedDeal.summary}</p>
 
             {/* Stage & Tags */}
             <div className="flex flex-wrap gap-2 mt-8">
-              <span className="label-caps text-[0.6rem] text-accent border border-accent/40 px-2 py-1 rounded">{deal.stage}</span>
-              <span className="label-caps text-[0.6rem] text-sand-400 border border-sand-200/20 px-2 py-1 rounded">{deal.status}</span>
-              {deal.tags.map(t => (
+              <span className="label-caps text-[0.6rem] text-accent border border-accent/40 px-2 py-1 rounded">{translateDealStage(deal.stage, language)}</span>
+              <span className="label-caps text-[0.6rem] text-sand-400 border border-sand-200/20 px-2 py-1 rounded">{translateDealStatus(deal.status, language)}</span>
+              {localizedDeal.tags.map(t => (
                 <span key={t} className="label-caps text-[0.58rem] text-sand-600 border border-sand-200/10 px-2 py-1 rounded">{t}</span>
               ))}
             </div>
@@ -177,9 +247,9 @@ const DealReport = () => {
             <div className="h-px bg-sand-200/15 mb-8" />
             <div className="grid grid-cols-3 gap-8">
               {[
-                { label: 'Publication Date', value: REPORT_DATE },
-                { label: 'Classification', value: 'Institutional — Restricted' },
-                { label: 'Capital Sought', value: deal.capital_requirement },
+                  { label: rl.publicationDate, value: REPORT_DATE },
+                  { label: rl.classification, value: rl.classificationValue },
+                  { label: rl.capitalSought, value: deal.capital_requirement },
               ].map(m => (
                 <div key={m.label}>
                   <p className="label-caps text-sand-600 text-[0.58rem] mb-1">{m.label}</p>
@@ -189,7 +259,7 @@ const DealReport = () => {
             </div>
             <div className="mt-8 flex items-center gap-2">
               <Shield size={12} className="text-accent/60" />
-              <p className="text-[0.65rem] text-sand-600">This document is prepared for institutional recipients only. Not for public distribution. Does not constitute investment advice.</p>
+              <p className="text-[0.65rem] text-sand-600">{rl.restrictedNote}</p>
             </div>
           </div>
         </div>
@@ -209,12 +279,12 @@ const DealReport = () => {
             {/* Executive Summary */}
             <section>
               <div className="flex items-center gap-3 mb-5">
-                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">01 — Executive Summary</span>
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{rl.section1}</span>
               </div>
-              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">Investment Thesis & Key Findings</h2>
-              <p className="body-editorial text-muted-foreground mb-4">{deal.summary}</p>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{rl.section1Title}</h2>
+              <p className="body-editorial text-muted-foreground mb-4">{localizedDeal.summary}</p>
               <p className="body-editorial text-muted-foreground mb-6">
-                This deal represents a high-conviction investment opportunity within the Senegal and ECOWAS capital formation framework. The {deal.sector.toLowerCase()} sector is a primary allocation theme for institutional capital given sovereign mandate alignment, robust institutional co-financing infrastructure, and measurable developmental impact potential.
+                This deal represents a high-conviction investment opportunity within the Senegal and ECOWAS capital formation framework. The {localizedDeal.sector.toLowerCase()} sector is a primary allocation theme for institutional capital given sovereign mandate alignment, robust institutional co-financing infrastructure, and measurable developmental impact potential.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
                 {[
@@ -236,11 +306,11 @@ const DealReport = () => {
             {/* Capital Stack */}
             <section>
               <div className="flex items-center gap-3 mb-5">
-                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">02 — Financial Structure</span>
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{rl.section2}</span>
               </div>
-              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">Indicative Capital Stack</h2>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{rl.section2Title}</h2>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                The proposed capital structure follows the DFI-led blended finance architecture standard for {deal.sector.toLowerCase()} deals in the ECOWAS context, with modifications to optimize cost of capital and maximize institutional investor reach.
+                The proposed capital structure follows the DFI-led blended finance architecture standard for {localizedDeal.sector.toLowerCase()} deals in the ECOWAS context, with modifications to optimize cost of capital and maximize institutional investor reach.
               </p>
               <div className="overflow-x-auto rounded border border-border">
                 <table className="w-full text-sm">
@@ -266,7 +336,7 @@ const DealReport = () => {
 
               {/* IRR Table */}
               <div className="mt-6">
-                <p className="label-caps text-muted-foreground text-[0.65rem] mb-3">IRR Sensitivity — Scenario Analysis</p>
+                <p className="label-caps text-muted-foreground text-[0.65rem] mb-3">{rl.irrSensitivity}</p>
                 <div className="overflow-x-auto rounded border border-border">
                   <table className="w-full text-sm">
                     <thead>
@@ -296,9 +366,9 @@ const DealReport = () => {
             {/* Risk Matrix */}
             <section>
               <div className="flex items-center gap-3 mb-5">
-                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">03 — Risk Assessment</span>
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{rl.section3}</span>
               </div>
-              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">Key Risk Factors & Mitigants</h2>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{rl.section3Title}</h2>
               <div className="space-y-3">
                 {risks.map(r => (
                   <div key={r.risk} className="grid grid-cols-12 gap-4 border border-border rounded p-4 bg-card">
@@ -324,9 +394,9 @@ const DealReport = () => {
             {/* Institutional Alignment */}
             <section>
               <div className="flex items-center gap-3 mb-5">
-                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">04 — Institutional Alignment</span>
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{rl.section4}</span>
               </div>
-              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">Sovereign & Multilateral Framework</h2>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{rl.section4Title}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {institutions.map(inst => (
                   <div key={inst.name} className="flex gap-3 p-4 bg-card border border-border rounded">
@@ -352,7 +422,7 @@ const DealReport = () => {
             {/* Footnotes */}
             <section className="pt-4">
               <div className="border-t border-border pt-6">
-                <p className="label-caps text-muted-foreground text-[0.6rem] mb-4">Footnotes & Disclaimers</p>
+                <p className="label-caps text-muted-foreground text-[0.6rem] mb-4">{rl.footnotes}</p>
                 <div className="space-y-2 text-[0.7rem] text-muted-foreground leading-relaxed">
                   <p><sup>1</sup> All financial projections are based on publicly available data, industry benchmarks, and institutional analytical models. Actual outcomes may differ materially.</p>
                   <p><sup>2</sup> IRR estimates reflect unlevered project returns at base case assumptions. Equity IRR includes project-level leverage as described in the capital stack section.</p>
@@ -362,7 +432,7 @@ const DealReport = () => {
                 <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
                   <div>
                     <p className="label-caps text-muted-foreground text-[0.58rem]">Senegal Capital Intelligence</p>
-                    <p className="text-xs text-muted-foreground">Sovereign-Grade Investment Research · {REPORT_DATE}</p>
+                    <p className="text-xs text-muted-foreground">{rl.sovereignResearch} · {REPORT_DATE}</p>
                   </div>
                   <p className="font-mono text-muted-foreground text-[0.65rem]">{rptNum}</p>
                 </div>

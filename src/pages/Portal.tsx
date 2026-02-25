@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CheckCircle2, Clock, XCircle, FileText, MessageSquare, Sparkles, ArrowRight, Loader2, Shield, Download, Layers, Globe, BookOpen, Send, User } from 'lucide-react';
+import { CheckCircle2, Clock, XCircle, FileText, MessageSquare, Sparkles, ArrowRight, Loader2, Shield, Download, Layers, Globe, BookOpen, Send, User, Sun } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -35,7 +35,7 @@ interface DocAccess {
 const Portal = () => {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const p = t.portalPage;
   const [profile, setProfile] = useState<Profile | null>(null);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
@@ -43,6 +43,11 @@ const Portal = () => {
   const [aiSuggestions, setAiSuggestions] = useState<string[]>([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   const [loading, setLoading] = useState(true);
+  const reportLinks = language === 'fr'
+    ? { rwa: 'Rapport ARR Stratégique', solar: 'Rapport Tokenisation Solaire' }
+    : language === 'zh'
+    ? { rwa: 'RWA战略报告', solar: '太阳能代币化报告' }
+    : { rwa: 'RWA Strategic Report', solar: 'Solar Tokenization Report' };
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/login');
@@ -293,6 +298,12 @@ const Portal = () => {
                     </Link>
                     <Link to="/portal/premium-reports" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
                       <FileText size={12} /> {p.linkPremiumReports}
+                    </Link>
+                    <Link to="/rwa-pdf" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
+                      <FileText size={12} /> {reportLinks.rwa}
+                    </Link>
+                    <Link to="/solar-pdf" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
+                      <Sun size={12} /> {reportLinks.solar}
                     </Link>
                     <Link to="/insights" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
                       <ArrowRight size={12} /> {p.linkInsights}
