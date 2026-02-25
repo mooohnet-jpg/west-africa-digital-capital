@@ -13,7 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/i18n/LanguageContext';
 import ScrollReveal from '@/components/ScrollReveal';
-import { localizeDealContent, translateDealStage, translateDealStatus } from '@/lib/deal-localization';
+import { localizeDealContent, translateDealStage, translateDealStatus, translateScenario, translateSeverity } from '@/lib/deal-localization';
 
 type Stage = 'Origination' | 'Structuring' | 'Due Diligence' | 'Term Sheet' | 'Closing';
 type Status = 'Active' | 'Monitoring' | 'Closed';
@@ -238,7 +238,7 @@ const DealDetail = () => {
   const isLocked = deal.locked && !user;
   const localizedDeal = localizeDealContent(deal, language);
   const capitalStack = getCapitalStack(deal);
-  const irrData = getIRRSensitivity(deal);
+  const irrData = getIRRSensitivity(deal).map(d => ({ ...d, scenario: translateScenario(d.scenario, language) }));
   const risks = getRiskMatrix(deal);
   const commitmentRanges = getCommitmentRanges(language);
   const unit = deal.capital_requirement.includes('B') ? 'B' : 'M';
@@ -486,12 +486,12 @@ const DealDetail = () => {
                             <td className="px-5 py-3.5 text-foreground font-medium leading-snug">{r.risk}</td>
                             <td className="px-3 py-3.5 text-center">
                               <span className={`label-caps text-[0.58rem] px-2 py-0.5 rounded border ${LIKELIHOOD_COLOR[r.likelihood]}`}>
-                                {r.likelihood === 'Low' ? (language === 'fr' ? 'Faible' : language === 'zh' ? '低' : 'Low') : r.likelihood === 'Medium' ? (language === 'fr' ? 'Moyenne' : language === 'zh' ? '中' : 'Medium') : (language === 'fr' ? 'Élevée' : language === 'zh' ? '高' : 'High')}
+                                {translateSeverity(r.likelihood, language)}
                               </span>
                             </td>
                             <td className="px-3 py-3.5 text-center">
                               <span className={`label-caps text-[0.58rem] px-2 py-0.5 rounded border ${LIKELIHOOD_COLOR[r.impact]}`}>
-                                {r.impact === 'Low' ? (language === 'fr' ? 'Faible' : language === 'zh' ? '低' : 'Low') : r.impact === 'Medium' ? (language === 'fr' ? 'Moyenne' : language === 'zh' ? '中' : 'Medium') : (language === 'fr' ? 'Élevée' : language === 'zh' ? '高' : 'High')}
+                                {translateSeverity(r.impact, language)}
                               </span>
                             </td>
                             <td className="px-5 py-3.5 text-muted-foreground leading-relaxed">{r.mitigation}</td>

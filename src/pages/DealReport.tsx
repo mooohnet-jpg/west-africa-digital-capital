@@ -284,13 +284,17 @@ const DealReport = () => {
               <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{rl.section1Title}</h2>
               <p className="body-editorial text-muted-foreground mb-4">{localizedDeal.summary}</p>
               <p className="body-editorial text-muted-foreground mb-6">
-                This deal represents a high-conviction investment opportunity within the Senegal and ECOWAS capital formation framework. The {localizedDeal.sector.toLowerCase()} sector is a primary allocation theme for institutional capital given sovereign mandate alignment, robust institutional co-financing infrastructure, and measurable developmental impact potential.
+                {language === 'fr'
+                  ? `Cette transaction représente une opportunité d'investissement à haute conviction dans le cadre de formation de capital du Sénégal et de la CEDEAO. Le secteur ${localizedDeal.sector.toLowerCase()} constitue un thème d'allocation prioritaire pour le capital institutionnel.`
+                  : language === 'zh'
+                  ? `该交易代表了塞内加尔和西非经共体资本形成框架中的高信念投资机会。${localizedDeal.sector}领域是机构资本配置的首要主题。`
+                  : `This deal represents a high-conviction investment opportunity within the Senegal and ECOWAS capital formation framework. The ${localizedDeal.sector.toLowerCase()} sector is a primary allocation theme for institutional capital given sovereign mandate alignment, robust institutional co-financing infrastructure, and measurable developmental impact potential.`}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
                 {[
-                  { label: 'Capital Required', value: deal.capital_requirement, desc: 'Total financing requirement across capital stack tranches' },
-                  { label: 'Target Return', value: deal.target_return, desc: 'Risk-adjusted return target for senior and equity investors' },
-                  { label: 'Projected Close', value: deal.timeline, desc: 'Subject to regulatory approvals and institutional confirmation' },
+                  { label: language === 'fr' ? 'Capital Requis' : language === 'zh' ? '所需资本' : 'Capital Required', value: deal.capital_requirement, desc: language === 'fr' ? 'Besoin total de financement sur l\'ensemble des tranches' : language === 'zh' ? '各层级融资总需求' : 'Total financing requirement across capital stack tranches' },
+                  { label: language === 'fr' ? 'Rendement Cible' : language === 'zh' ? '目标回报' : 'Target Return', value: deal.target_return, desc: language === 'fr' ? 'Rendement ajusté au risque pour investisseurs senior et equity' : language === 'zh' ? '高级和股权投资者的风险调整回报目标' : 'Risk-adjusted return target for senior and equity investors' },
+                  { label: language === 'fr' ? 'Clôture Projetée' : language === 'zh' ? '预计交割' : 'Projected Close', value: deal.timeline, desc: language === 'fr' ? 'Sous réserve d\'approbations réglementaires' : language === 'zh' ? '须经监管审批和机构确认' : 'Subject to regulatory approvals and institutional confirmation' },
                 ].map(stat => (
                   <div key={stat.label} className="data-callout">
                     <span className="label-caps text-muted-foreground text-[0.6rem] block mb-1">{stat.label}</span>
@@ -442,7 +446,7 @@ const DealReport = () => {
         </div>
       </div>
 
-      <style>{`@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .print\\:hidden { display: none !important; } }`}</style>
+      <style>{`@media print { body { display: none !important; } }`}</style>
     </div>
   );
 };

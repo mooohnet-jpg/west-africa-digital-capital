@@ -7,10 +7,11 @@ export async function downloadPdfFromElement(
 ): Promise<void> {
   const A4_WIDTH_MM = 210;
   const A4_HEIGHT_MM = 297;
-  const MARGIN_MM = 10;
+  const MARGIN_MM = 12;
   const CONTENT_WIDTH_MM = A4_WIDTH_MM - MARGIN_MM * 2;
-  const SECTION_GAP_MM = 3;
+  const SECTION_GAP_MM = 2;
 
+  // Find sections or use full element
   const sections = Array.from(
     element.querySelectorAll<HTMLElement>('section, [data-pdf-section], .pdf-section'),
   ).filter((node) => node.offsetHeight > 0);
@@ -19,6 +20,7 @@ export async function downloadPdfFromElement(
 
   const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
   let currentY = MARGIN_MM;
+  let isFirstPage = true;
 
   for (let i = 0; i < targets.length; i += 1) {
     const section = targets[i];
@@ -28,7 +30,7 @@ export async function downloadPdfFromElement(
       useCORS: true,
       logging: false,
       allowTaint: true,
-      backgroundColor: '#ffffff',
+      backgroundColor: null,
       windowWidth: section.scrollWidth,
       windowHeight: section.scrollHeight,
     });
@@ -36,11 +38,24 @@ export async function downloadPdfFromElement(
     const pxToMm = CONTENT_WIDTH_MM / canvas.width;
     const imageHeightMm = canvas.height * pxToMm;
 
-    // Split tall sections into page slices to prevent overlap/cropped output
+    // If entire section fits on current page, render it whole
+    const availableOnPage = A4_HEIGHT_MM - MARGIN_MM - currentY;
+    if (imageHeightMm <= availableOnPage) {
+      if (!isFirstPage && i > 0) {
+        // don't add page, just render
+      }
+      const imgData = canvas.toDataURL('image/png');
+      pdf.addImage(imgData, 'PNG', MARGIN_MM, currentY, CONTENT_WIDTH_MM, imageHeightMm);
+      currentY += imageHeightMm + SECTION_GAP_MM;
+      isFirstPage = false;
+      continue;
+    }
+
+    // Section is taller than available space — slice it
     let renderedMm = 0;
     while (renderedMm < imageHeightMm) {
       const availableHeightMm = A4_HEIGHT_MM - MARGIN_MM - currentY;
-      if (availableHeightMm < 20) {
+      if (availableHeightMm < 15) {
         pdf.addPage();
         currentY = MARGIN_MM;
       }
@@ -56,22 +71,14 @@ export async function downloadPdfFromElement(
 
       const pageCtx = pageCanvas.getContext('2d');
       if (!pageCtx) break;
-      pageCtx.fillStyle = '#ffffff';
-      pageCtx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
       pageCtx.drawImage(
         canvas,
-        0,
-        sourceYpx,
-        canvas.width,
-        sourceHeightPx,
-        0,
-        0,
-        canvas.width,
-        sourceHeightPx,
+        0, sourceYpx, canvas.width, sourceHeightPx,
+        0, 0, canvas.width, sourceHeightPx,
       );
 
-      const imgData = pageCanvas.toDataURL('image/jpeg', 0.92);
-      pdf.addImage(imgData, 'JPEG', MARGIN_MM, currentY, CONTENT_WIDTH_MM, drawHeightMm);
+      const imgData = pageCanvas.toDataURL('image/png');
+      pdf.addImage(imgData, 'PNG', MARGIN_MM, currentY, CONTENT_WIDTH_MM, drawHeightMm);
 
       renderedMm += drawHeightMm;
       currentY += drawHeightMm + SECTION_GAP_MM;
@@ -82,7 +89,9 @@ export async function downloadPdfFromElement(
       }
     }
 
-    if (i < targets.length - 1 && currentY > A4_HEIGHT_MM - 30) {
+    isFirstPage = false;
+
+    if (i < targets.length - 1 && currentY > A4_HEIGHT_MM - 25) {
       pdf.addPage();
       currentY = MARGIN_MM;
     }
