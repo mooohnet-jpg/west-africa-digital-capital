@@ -10,6 +10,7 @@ import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
+import { localizeDealContent, translateDealSector, translateDealStatus } from '@/lib/deal-localization';
 
 type Stage = 'Origination' | 'Structuring' | 'Due Diligence' | 'Term Sheet' | 'Closing';
 type Status = 'Active' | 'Monitoring' | 'Closed';
@@ -46,7 +47,7 @@ const StageBar = ({ stage }: { stage: Stage }) => {
   );
 };
 
-const PendingGate = ({ deal, dp }: { deal: Deal; dp: any }) => (
+const PendingGate = ({ deal, dp, language }: { deal: Deal; dp: any; language: 'en' | 'fr' | 'zh' }) => (
   <article className="bg-card border border-primary/20 rounded shadow-card overflow-hidden relative">
     <div className="absolute inset-0 bg-primary/5 backdrop-blur-[1px] z-10 flex flex-col items-center justify-center p-6 text-center">
       <div className="w-10 h-10 bg-accent/10 border border-accent/30 rounded-full flex items-center justify-center mb-3">
@@ -58,18 +59,20 @@ const PendingGate = ({ deal, dp }: { deal: Deal; dp: any }) => (
     </div>
     <div className="blur-sm select-none pointer-events-none">
       <div className="p-5 border-b border-border">
-        <h3 className="font-serif text-foreground font-semibold text-[0.95rem]">{deal.name}</h3>
-        <p className="text-xs text-muted-foreground mt-1">{deal.sector} · {deal.country}</p>
+        <h3 className="font-serif text-foreground font-semibold text-[0.95rem]">{localizeDealContent(deal, language).name}</h3>
+        <p className="text-xs text-muted-foreground mt-1">{localizeDealContent(deal, language).sector} · {localizeDealContent(deal, language).country}</p>
       </div>
-      <div className="p-5"><p className="text-xs text-muted-foreground line-clamp-3">{deal.summary}</p></div>
+      <div className="p-5"><p className="text-xs text-muted-foreground line-clamp-3">{localizeDealContent(deal, language).summary}</p></div>
     </div>
   </article>
 );
 
-const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageDisplay }: {
-  deal: Deal; index: number; verificationStatus: VerificationStatus | null; isAuthenticated: boolean; dp: any; stageDisplay: (s: string) => string;
+const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageDisplay, language }: {
+  deal: Deal; index: number; verificationStatus: VerificationStatus | null; isAuthenticated: boolean; dp: any; stageDisplay: (s: string) => string; language: 'en' | 'fr' | 'zh';
 }) => {
   const Icon = SECTOR_ICONS[deal.sector] ?? Globe2;
+  const localizedDeal = localizeDealContent(deal, language);
+  const stageWord = language === 'fr' ? 'Étape' : language === 'zh' ? '阶段' : 'Stage';
   const isInstitutionalOnly = deal.institutional_only;
   const isVerified = verificationStatus === 'verified_institutional';
   const isPending = !!verificationStatus && verificationStatus === 'pending';
@@ -84,20 +87,20 @@ const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageD
                 <Shield size={11} className="text-accent" />
                 <span className="label-caps text-[0.6rem] text-accent">{dp.institutionalOnly}</span>
               </div>
-              <h3 className="font-serif text-foreground font-semibold">{deal.name}</h3>
-              <p className="text-xs text-muted-foreground mt-2">{deal.sector} · {deal.country}</p>
+              <h3 className="font-serif text-foreground font-semibold">{localizedDeal.name}</h3>
+              <p className="text-xs text-muted-foreground mt-2">{localizedDeal.sector} · {localizedDeal.country}</p>
             </div>
           </AuthGate>
         </ScrollReveal>
       );
     }
-    if (isPending) return <ScrollReveal variant="fade-up" delay={index * 80}><PendingGate deal={deal} dp={dp} /></ScrollReveal>;
+    if (isPending) return <ScrollReveal variant="fade-up" delay={index * 80}><PendingGate deal={deal} dp={dp} language={language} /></ScrollReveal>;
     return (
       <ScrollReveal variant="fade-up" delay={index * 80}>
         <AuthGate>
           <div className="p-5">
             <Shield size={11} className="text-accent mb-2" />
-            <h3 className="font-serif text-foreground font-semibold">{deal.name}</h3>
+            <h3 className="font-serif text-foreground font-semibold">{localizedDeal.name}</h3>
             <p className="text-xs text-muted-foreground mt-2">{dp.verifiedInstitutional}</p>
           </div>
         </AuthGate>
@@ -110,8 +113,8 @@ const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageD
       <ScrollReveal variant="fade-up" delay={index * 80}>
         <AuthGate>
           <div className="p-5">
-            <h3 className="font-serif text-foreground font-semibold">{deal.name}</h3>
-            <p className="text-xs text-muted-foreground mt-2">{deal.sector} · {deal.country}</p>
+            <h3 className="font-serif text-foreground font-semibold">{localizedDeal.name}</h3>
+            <p className="text-xs text-muted-foreground mt-2">{localizedDeal.sector} · {localizedDeal.country}</p>
           </div>
         </AuthGate>
       </ScrollReveal>
@@ -128,20 +131,20 @@ const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageD
                 <Icon size={15} className="text-primary" />
               </div>
               <div>
-                <p className="label-caps text-muted-foreground text-[0.6rem]">{deal.sector}</p>
-                <p className="text-[0.7rem] text-muted-foreground">{deal.country}</p>
+                <p className="label-caps text-muted-foreground text-[0.6rem]">{localizedDeal.sector}</p>
+                <p className="text-[0.7rem] text-muted-foreground">{localizedDeal.country}</p>
               </div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               {deal.institutional_only && <span title={dp.institutionalOnly}><Shield size={9} className="text-accent" /></span>}
               <Activity size={10} className={STATUS_COLORS[deal.status]} />
-              <span className={`label-caps text-[0.58rem] ${STATUS_COLORS[deal.status]}`}>{deal.status}</span>
+              <span className={`label-caps text-[0.58rem] ${STATUS_COLORS[deal.status]}`}>{translateDealStatus(deal.status, language)}</span>
             </div>
           </div>
-          <h3 className="font-serif text-foreground font-semibold text-[0.95rem] leading-snug group-hover:text-primary transition-colors">{deal.name}</h3>
+          <h3 className="font-serif text-foreground font-semibold text-[0.95rem] leading-snug group-hover:text-primary transition-colors">{localizedDeal.name}</h3>
         </div>
         <div className="p-5 space-y-4">
-          <p className="text-xs text-muted-foreground leading-relaxed">{deal.summary}</p>
+          <p className="text-xs text-muted-foreground leading-relaxed">{localizedDeal.summary}</p>
           <div className="grid grid-cols-3 gap-3">
             {[
               { label: dp.capital, value: deal.capital_requirement },
@@ -157,12 +160,12 @@ const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageD
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${STAGE_COLORS[deal.stage]}`}>{stageDisplay(deal.stage)}</span>
-              <span className="text-[0.65rem] text-muted-foreground">Stage {STAGE_ORDER.indexOf(deal.stage) + 1}/{STAGE_ORDER.length}</span>
+              <span className="text-[0.65rem] text-muted-foreground">{stageWord} {STAGE_ORDER.indexOf(deal.stage) + 1}/{STAGE_ORDER.length}</span>
             </div>
             <StageBar stage={deal.stage} />
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {deal.tags.map(tag => (
+            {localizedDeal.tags.map(tag => (
               <span key={tag} className="label-caps text-[0.55rem] border border-border text-muted-foreground px-2 py-0.5 rounded">{tag}</span>
             ))}
           </div>
@@ -181,7 +184,7 @@ const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageD
 };
 
 const DealFlow = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const dp = t.dealFlowPage;
   const { user } = useAuth();
   const [deals, setDeals] = useState<Deal[]>([]);
@@ -320,7 +323,7 @@ const DealFlow = () => {
                 {sectors.map(s => (
                   <button key={s} onClick={() => setFilterSector(s)}
                     className={`px-3 py-1 text-xs rounded border transition-colors ${filterSector === s ? 'bg-accent text-atlantic-900 border-accent font-semibold' : 'border-border text-muted-foreground hover:border-accent/50 hover:text-foreground'}`}>
-                    {s}
+                    {s === 'All' ? (language === 'fr' ? 'Tous' : language === 'zh' ? '全部' : 'All') : translateDealSector(s, language)}
                   </button>
                 ))}
               </div>
@@ -347,7 +350,7 @@ const DealFlow = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {visibleDeals.map((deal, i) => (
-                <DealCard key={deal.id} deal={deal} index={i} verificationStatus={verificationStatus} isAuthenticated={!!user} dp={dp} stageDisplay={stageDisplay} />
+                <DealCard key={deal.id} deal={deal} index={i} verificationStatus={verificationStatus} isAuthenticated={!!user} dp={dp} stageDisplay={stageDisplay} language={language} />
               ))}
             </div>
           )}
