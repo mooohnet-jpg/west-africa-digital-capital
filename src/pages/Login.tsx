@@ -176,24 +176,24 @@ const Login = () => {
             {mode === 'signup' && (
               <>
                 <div>
-                  <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">{l.fullNameLabel}</label>
+                  <label className="label-caps text-sand-200 text-[0.65rem] block mb-2">{l.fullNameLabel}</label>
                   <input type="text" value={fullName} onChange={e => setFullName(e.target.value)} placeholder={l.fullNamePlaceholder} required className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
                 </div>
                 <div>
-                  <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">{l.institutionLabel}</label>
+                  <label className="label-caps text-sand-200 text-[0.65rem] block mb-2">{l.institutionLabel}</label>
                   <input type="text" value={institution} onChange={e => setInstitution(e.target.value)} placeholder={l.institutionPlaceholder} className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
                 </div>
               </>
             )}
 
             <div>
-              <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">{l.emailLabel}</label>
+              <label className="label-caps text-sand-200 text-[0.65rem] block mb-2">{l.emailLabel}</label>
               <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={l.emailPlaceholder} required className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
             </div>
 
             {mode !== 'forgot' && (
               <div>
-                <label className="label-caps text-sand-400 text-[0.65rem] block mb-2">{l.passwordLabel}</label>
+                <label className="label-caps text-sand-200 text-[0.65rem] block mb-2">{l.passwordLabel}</label>
                 <div className="relative">
                   <input type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder={l.passwordPlaceholder} required className="w-full bg-atlantic-800 border border-sand-200/15 rounded px-4 py-3 pr-12 text-sand-100 text-sm placeholder-sand-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30 transition-all" />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-sand-500 hover:text-sand-300 transition-colors">
