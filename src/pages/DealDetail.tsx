@@ -57,27 +57,29 @@ const STAGE_COLORS: Record<Stage, string> = {
 };
 
 // Generate realistic capital stack data based on deal
-const getCapitalStack = (deal: Deal) => {
+const getCapitalStack = (deal: Deal, lang: 'en' | 'fr' | 'zh') => {
   const totalStr = deal.capital_requirement.replace(/[^0-9.]/g, '');
   const total = parseFloat(totalStr) || 100;
   const isMining = deal.sector === 'Mining';
   const isEnergy = deal.sector === 'Energy & Gas';
 
+  const n = (en: string, fr: string, zh: string) => lang === 'fr' ? fr : lang === 'zh' ? zh : en;
+
   if (isEnergy) return [
-    { name: 'DFI Senior Debt', amount: +(total * 0.40).toFixed(1), fill: 'hsl(var(--primary))' },
-    { name: 'ECA Guarantee', amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
-    { name: 'Commercial Tranche', amount: +(total * 0.20).toFixed(1), fill: 'hsl(var(--accent))' },
-    { name: 'Equity', amount: +(total * 0.15).toFixed(1), fill: 'hsl(var(--primary-light))' },
+    { name: n('DFI Senior Debt', 'Dette Senior DFI', 'DFI高级债务'), amount: +(total * 0.40).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: n('ECA Guarantee', 'Garantie ACE', 'ECA担保'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+    { name: n('Commercial Tranche', 'Tranche Commerciale', '商业分层'), amount: +(total * 0.20).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: n('Equity', 'Fonds Propres', '股权'), amount: +(total * 0.15).toFixed(1), fill: 'hsl(var(--primary-light))' },
   ];
   if (isMining) return [
-    { name: 'Royalty Stream', amount: +(total * 0.45).toFixed(1), fill: 'hsl(var(--accent))' },
-    { name: 'AfDB Guarantee', amount: +(total * 0.30).toFixed(1), fill: 'hsl(var(--primary))' },
-    { name: 'Commercial Debt', amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+    { name: n('Royalty Stream', 'Flux de Redevance', '特许权收益流'), amount: +(total * 0.45).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: n('AfDB Guarantee', 'Garantie BAD', 'AfDB担保'), amount: +(total * 0.30).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: n('Commercial Debt', 'Dette Commerciale', '商业债务'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
   ];
   return [
-    { name: 'Senior Debt', amount: +(total * 0.50).toFixed(1), fill: 'hsl(var(--primary))' },
-    { name: 'Mezzanine', amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--accent))' },
-    { name: 'Equity', amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+    { name: n('Senior Debt', 'Dette Senior', '高级债务'), amount: +(total * 0.50).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: n('Mezzanine', 'Mezzanine', '夹层融资'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: n('Equity', 'Fonds Propres', '股权'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
   ];
 };
 
@@ -100,17 +102,18 @@ const getIRRSensitivity = (deal: Deal) => {
   ];
 };
 
-const getRiskMatrix = (deal: Deal) => {
+const getRiskMatrix = (deal: Deal, lang: 'en' | 'fr' | 'zh') => {
+  const n = (en: string, fr: string, zh: string) => lang === 'fr' ? fr : lang === 'zh' ? zh : en;
   const base = [
-    { risk: 'Sovereign / Political Risk', likelihood: 'Low', impact: 'High', mitigation: 'Multilateral DFI co-investment provides implicit sovereign comfort; bilateral treaty protections in place.' },
-    { risk: 'Currency & FX Risk', likelihood: 'Medium', impact: 'Medium', mitigation: 'USD-denominated revenue streams with partial CFA franc hedging via BCEAO mechanisms.' },
-    { risk: 'Regulatory / Permitting Risk', likelihood: 'Low', impact: 'High', mitigation: 'Government of Senegal classified as strategic infrastructure; fast-track permitting engaged.' },
-    { risk: 'Construction / Completion Risk', likelihood: 'Medium', impact: 'High', mitigation: 'Fixed-price EPC contract with liquidated damages; performance bonds from Tier-1 contractor.' },
-    { risk: 'Offtake / Revenue Risk', likelihood: 'Low', impact: 'High', mitigation: 'Long-term offtake agreements with investment-grade counterparties; minimum revenue guarantees.' },
-    { risk: 'ESG / Reputational Risk', likelihood: 'Low', impact: 'Medium', mitigation: 'IFC Performance Standards compliance; independent environmental monitoring committee.' },
+    { risk: n('Sovereign / Political Risk', 'Risque Souverain / Politique', '主权/政治风险'), likelihood: 'Low', impact: 'High', mitigation: n('Multilateral DFI co-investment provides implicit sovereign comfort; bilateral treaty protections in place.', 'Le co-investissement multilatéral DFI offre un confort souverain implicite ; protections bilatérales en place.', '多边DFI联合投资提供隐性主权保障；双边条约保护已到位。') },
+    { risk: n('Currency & FX Risk', 'Risque de Change', '货币与外汇风险'), likelihood: 'Medium', impact: 'Medium', mitigation: n('USD-denominated revenue streams with partial CFA franc hedging via BCEAO mechanisms.', 'Flux de revenus libellés en USD avec couverture partielle en franc CFA via les mécanismes BCEAO.', '以美元计价的收入流，通过BCEAO机制进行部分CFA法郎对冲。') },
+    { risk: n('Regulatory / Permitting Risk', 'Risque Réglementaire / Permis', '监管/许可风险'), likelihood: 'Low', impact: 'High', mitigation: n('Government of Senegal classified as strategic infrastructure; fast-track permitting engaged.', 'Le Gouvernement du Sénégal a classé le projet comme infrastructure stratégique ; permis accélérés engagés.', '塞内加尔政府将其列为战略基础设施；快速审批已启动。') },
+    { risk: n('Construction / Completion Risk', 'Risque de Construction / Achèvement', '建设/完工风险'), likelihood: 'Medium', impact: 'High', mitigation: n('Fixed-price EPC contract with liquidated damages; performance bonds from Tier-1 contractor.', 'Contrat EPC à prix fixe avec dommages-intérêts ; cautions de bonne exécution d\'un entrepreneur de rang 1.', '固定价格EPC合同附违约金条款；一级承包商提供履约保函。') },
+    { risk: n('Offtake / Revenue Risk', 'Risque d\'Offtake / Revenu', '承购/收入风险'), likelihood: 'Low', impact: 'High', mitigation: n('Long-term offtake agreements with investment-grade counterparties; minimum revenue guarantees.', 'Contrats d\'achat à long terme avec des contreparties investment-grade ; garanties de revenu minimum.', '与投资级交易对手签订长期承购协议；最低收入保障。') },
+    { risk: n('ESG / Reputational Risk', 'Risque ESG / Réputation', 'ESG/声誉风险'), likelihood: 'Low', impact: 'Medium', mitigation: n('IFC Performance Standards compliance; independent environmental monitoring committee.', 'Conformité aux normes de performance IFC ; comité de surveillance environnementale indépendant.', '符合IFC绩效标准；独立环境监测委员会。') },
   ];
   if (deal.sector === 'Digital Finance') {
-    base[2] = { risk: 'Regulatory / Sandbox Risk', likelihood: 'Medium', impact: 'High', mitigation: 'BCEAO sandbox engagement ongoing; MAS co-regulatory dialogue provides dual jurisdiction comfort.' };
+    base[2] = { risk: n('Regulatory / Sandbox Risk', 'Risque Réglementaire / Sandbox', '监管/沙盒风险'), likelihood: 'Medium', impact: 'High', mitigation: n('BCEAO sandbox engagement ongoing; MAS co-regulatory dialogue provides dual jurisdiction comfort.', 'Engagement dans le sandbox BCEAO en cours ; le dialogue co-réglementaire MAS offre un confort de double juridiction.', 'BCEAO沙盒参与进行中；MAS协同监管对话提供双重管辖保障。') };
   }
   return base;
 };
@@ -237,9 +240,9 @@ const DealDetail = () => {
 
   const isLocked = deal.locked && !user;
   const localizedDeal = localizeDealContent(deal, language);
-  const capitalStack = getCapitalStack(deal);
+  const capitalStack = getCapitalStack(deal, language);
   const irrData = getIRRSensitivity(deal).map(d => ({ ...d, scenario: translateScenario(d.scenario, language) }));
-  const risks = getRiskMatrix(deal);
+  const risks = getRiskMatrix(deal, language);
   const commitmentRanges = getCommitmentRanges(language);
   const unit = deal.capital_requirement.includes('B') ? 'B' : 'M';
 
