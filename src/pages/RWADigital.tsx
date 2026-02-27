@@ -1,4 +1,4 @@
-import { Lock, TrendingUp, Landmark, Users, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+import { Lock, TrendingUp, Landmark, Users, ShieldCheck, Sparkles, ArrowRight, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
@@ -6,7 +6,7 @@ import ScrollReveal from '@/components/ScrollReveal';
 import rwaImage from '@/assets/rwa-digital.jpg';
 
 const RWADigital = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const rp = t.rwaPage;
 
   const subsections = [
@@ -197,10 +197,16 @@ const RWADigital = () => {
           {/* CTA */}
           <ScrollReveal variant="scale" delay={200}>
             <div className="max-w-2xl mx-auto text-center mt-16">
-              <Link to="/portal/rwa-models" className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-atlantic-900 font-bold text-sm rounded-lg hover:bg-accent-light transition-colors shadow-lg shadow-accent/20">
-                Explore RWA Structuring Models <ArrowRight size={16} />
-              </Link>
-              <p className="text-sand-500 text-xs mt-4">Access detailed tokenization frameworks, regulatory blueprints, and institutional structuring guides.</p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link to="/portal/rwa-models" className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-atlantic-900 font-bold text-sm rounded-lg hover:bg-accent-light transition-colors shadow-lg shadow-accent/20">
+                  {language === 'fr' ? 'Explorer les Modèles de Structuration ARR' : language === 'zh' ? '探索RWA结构化模型' : 'Explore RWA Structuring Models'} <ArrowRight size={16} />
+                </Link>
+                <Link to="/rwa-pdf" className="inline-flex items-center gap-2 px-8 py-4 border border-sand-200/30 text-sand-200 font-semibold text-sm rounded-lg hover:border-accent/60 hover:text-accent transition-colors">
+                  <Download size={16} />
+                  {language === 'fr' ? 'Rapport Stratégique RWA (PDF)' : language === 'zh' ? 'RWA战略报告 (PDF)' : 'RWA Strategic Report (PDF)'}
+                </Link>
+              </div>
+              <p className="text-sand-500 text-xs mt-4">{language === 'fr' ? 'Accédez aux cadres de tokenisation détaillés, aux guides réglementaires et aux guides de structuration institutionnelle.' : language === 'zh' ? '获取详细的代币化框架、监管蓝图和机构结构化指南。' : 'Access detailed tokenization frameworks, regulatory blueprints, and institutional structuring guides.'}</p>
             </div>
           </ScrollReveal>
         </div>

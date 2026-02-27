@@ -1,15 +1,22 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Download, Shield, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Download, Shield, ExternalLink, Loader2 } from 'lucide-react';
+import { downloadPdfFromElement } from '@/lib/pdf-utils';
 
 const REPORT_DATE = 'February 2026';
 const REPORT_NUMBER = 'SCI-RPT-2026-001';
 
 const PremiumReport = () => {
   const printRef = useRef<HTMLDivElement>(null);
+  const [downloading, setDownloading] = useState(false);
 
-  const handlePrint = () => {
-    window.print();
+  const handleDownload = async () => {
+    if (!printRef.current || downloading) return;
+    setDownloading(true);
+    try {
+      await downloadPdfFromElement(printRef.current, 'SCI-Premium-Report-2026.pdf');
+    } catch (err) { console.error('PDF download failed:', err); }
+    finally { setDownloading(false); }
   };
 
   return (
@@ -27,11 +34,12 @@ const PremiumReport = () => {
           <div className="flex items-center gap-3">
             <span className="label-caps text-sand-500 text-[0.6rem]">{REPORT_NUMBER}</span>
             <button
-              onClick={handlePrint}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors"
+              onClick={handleDownload}
+              disabled={downloading}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors disabled:opacity-60"
             >
-              <Download size={14} />
-              Download PDF
+              {downloading ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
+              {downloading ? 'Generating…' : 'Download PDF'}
             </button>
           </div>
         </div>
