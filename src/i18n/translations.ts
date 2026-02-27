@@ -233,9 +233,8 @@ export interface TranslationSet {
     institutionalContext: string; policyFocus: string; disclaimer: string;
     advisorLabel: string; carloSubtitle: string; carloBio1: string; carloBio2: string;
     carloQuote: string; requestSession: string;
-    yearsLabel: string; yearsSub: string; ecowasLabel: string; ecowasSub: string;
+    yearsLabel: string; yearsSub: string;
     servicesLabel: string; servicesTitle: string;
-    timelineLabel: string; timelineTitle: string;
     dossiersTitle: string; dossiersBody: string; dossiersBtn: string;
     leader1Name: string; leader1Title: string; leader1Context: string; leader1Focus: string;
     leader2Name: string; leader2Title: string; leader2Context: string; leader2Focus: string;
@@ -251,12 +250,10 @@ export interface TranslationSet {
     svc2Title: string; svc2Desc: string;
     svc3Title: string; svc3Desc: string;
     svc4Title: string; svc4Desc: string;
-    tl1Year: string; tl1Event: string;
-    tl2Year: string; tl2Event: string;
-    tl3Year: string; tl3Event: string;
-    tl4Year: string; tl4Event: string;
-    tl5Year: string; tl5Event: string;
-    tl6Year: string; tl6Event: string;
+    // Amar Niang
+    amarLabel: string; amarSubtitle: string; amarBio1: string; amarBio2: string;
+    amarQuote: string; amarYearsLabel: string; amarYearsSub: string;
+    collaborationTitle: string; collaborationBody: string;
   };
   // Deal Flow page
   dealFlowPage: {
@@ -735,19 +732,25 @@ const translations: Record<Language, TranslationSet> = {
       institutionalContext: 'Institutional Context',
       policyFocus: 'Policy Focus Areas',
       disclaimer: 'Leadership profiles are provided for informational and institutional context purposes only. All descriptions are based on publicly available information and analytical assessment.',
-      advisorLabel: 'Strategic Advisor',
+      advisorLabel: 'Strategic Advisors',
       carloSubtitle: 'West Africa–Asia Capital Bridge',
       carloBio1: 'For over two decades, Carlo Trotta has operated at the intersection of West African institutional relationships and Asian capital markets — a rare and high-demand position in an era when frontier market access determines alpha.',
       carloBio2: 'His advisory model is built on three pillars: deep government relationships cultivated over 20 years across Senegal, Côte d\'Ivoire, and the ECOWAS secretariat; direct capital market access through Hong Kong and Singapore family offices and institutional funds; and rigorous deal structuring capability spanning PPP, JV, Sukuk, and blended finance.',
       carloQuote: '"The highest-yielding opportunities in Africa aren\'t hidden — they\'re inaccessible without the right institutional architecture."',
       requestSession: 'Request an Advisory Session',
       yearsLabel: 'Years in West Africa', yearsSub: 'Advisory Mandates',
-      ecowasLabel: 'ECOWAS', ecowasSub: 'Certified Advisor',
       servicesLabel: 'Service Categories', servicesTitle: 'Advisory Model & Capabilities',
-      timelineLabel: 'Track Record', timelineTitle: 'Two Decades of Deal History',
       dossiersTitle: 'Investor Dossiers',
       dossiersBody: 'Comprehensive institutional dossiers on key decision-makers and policy trajectory analysis are available to verified institutional partners.',
       dossiersBtn: 'Access Investor Dossiers',
+      amarLabel: 'Senior Banking & Fintech Advisor',
+      amarSubtitle: 'Ministry of Finance — Banking & Digital Innovation',
+      amarBio1: 'With 25 years of experience across the Senegalese and West African banking sector, Amar Baila Niang is a recognized authority on the intersection of traditional financial institutions and emerging digital innovation. His career spans senior positions at BNP Paribas Senegal and a 15-year advisory relationship with the Ministry of Finance on banking policy and digital fintech strategy.',
+      amarBio2: 'Currently serving on the Board of Directors of Banque Islamique du Sénégal, Mr. Niang maintains active consultancy relationships with the BCEAO (Central Bank of West African States) and BOAD (West African Development Bank), providing strategic guidance on monetary innovation, regulatory modernization, and the integration of fintech solutions into the regional financial architecture.',
+      amarQuote: '"Financial innovation in West Africa must be built on institutional trust and sovereign alignment — technology alone is not sufficient."',
+      amarYearsLabel: 'Years in Banking & Finance', amarYearsSub: 'Senegal & West Africa',
+      collaborationTitle: 'Strategic Partnership',
+      collaborationBody: 'Amar Baila Niang and Carlo Trotta work in close collaboration to bring financial innovation and economic independence to Senegal, with the shared ambition of extending these benefits across West Africa and ECOWAS member states. Their complementary expertise — institutional banking relationships and international capital market access — creates a unique bridge between sovereign financial reform and global investment capital.',
       leader1Name: 'President Bassirou Diomaye Faye', leader1Title: 'President of the Republic of Senegal',
       leader1Context: 'Elected in March 2024, President Faye\'s administration has articulated a "Sénégal Vision 2050" framework centered on economic sovereignty, hydrocarbon revenue management, and accelerated industrialization. His government\'s positioning on natural resource governance and public investment strategy is a key variable for institutional investors.',
       leader1Focus: 'Economic sovereignty, hydrocarbon revenue governance, industrial policy',
@@ -777,12 +780,6 @@ const translations: Record<Language, TranslationSet> = {
       svc2Title: 'Deal Origination & Structuring', svc2Desc: 'PPP bid advisory, JV structuring, Sukuk issuance support, and blended finance arrangement with IFC, AfDB, and bilateral DFIs.',
       svc3Title: 'Institutional Relations', svc3Desc: 'Direct engagement with APIX, Ministries of Finance and Infrastructure, and senior officials across ECOWAS member states.',
       svc4Title: 'Investor Representation', svc4Desc: 'On-the-ground representation for international investors in Hong Kong, Singapore, and Geneva — navigating due diligence and regulatory approvals.',
-      tl1Year: '2004', tl1Event: 'First advisory mandate in West Africa — infrastructure financing for Côte d\'Ivoire post-crisis reconstruction',
-      tl2Year: '2009', tl2Event: 'Established Dakar presence during Senegal\'s IMF Article IV compliance — built BCEAO institutional network',
-      tl3Year: '2014', tl3Event: 'Led advisory on Senegal\'s inaugural Sukuk issuance — $200M sovereign Islamic bond, oversubscribed 2.5x',
-      tl4Year: '2018', tl4Event: 'Structured first Hong Kong–Senegal FDI channel for infrastructure fund — triggered subsequent Asian LP interest',
-      tl5Year: '2021', tl5Event: 'Appointed strategic advisor to APIX for Asia-Pacific investor outreach program during Grand Tortue LNG development',
-      tl6Year: '2024', tl6Event: 'Launched Senegal Investment Intelligence platform to systematize institutional-grade deal flow for global allocators',
     },
     dealFlowPage: {
       headerLabel: 'Premium Intelligence', headerTitle: 'Deal Flow Intelligence',
@@ -1287,19 +1284,25 @@ const translations: Record<Language, TranslationSet> = {
       institutionalContext: 'Contexte Institutionnel',
       policyFocus: 'Domaines de Politique',
       disclaimer: 'Les profils de leadership sont fournis à des fins d\'information et de contexte institutionnel uniquement. Toutes les descriptions sont basées sur des informations publiquement disponibles et une évaluation analytique.',
-      advisorLabel: 'Conseiller Stratégique',
+      advisorLabel: 'Conseillers Stratégiques',
       carloSubtitle: 'Pont Capital Afrique de l\'Ouest–Asie',
       carloBio1: 'Depuis plus de deux décennies, Carlo Trotta opère à l\'intersection des relations institutionnelles ouest-africaines et des marchés de capitaux asiatiques — une position rare et très recherchée à une époque où l\'accès aux marchés frontières détermine l\'alpha.',
       carloBio2: 'Son modèle de conseil repose sur trois piliers : des relations gouvernementales profondes cultivées sur 20 ans à travers le Sénégal, la Côte d\'Ivoire et le secrétariat de la CEDEAO ; un accès direct aux marchés de capitaux via les family offices et fonds institutionnels de Hong Kong et Singapour ; et une capacité rigoureuse de structuration de transactions couvrant PPP, JV, Sukuk et finance mixte.',
       carloQuote: '«Les opportunités les plus rentables en Afrique ne sont pas cachées — elles sont inaccessibles sans la bonne architecture institutionnelle.»',
       requestSession: 'Demander une Session de Conseil',
       yearsLabel: 'Années en Afrique de l\'Ouest', yearsSub: 'Mandats de Conseil',
-      ecowasLabel: 'CEDEAO', ecowasSub: 'Conseiller Certifié',
       servicesLabel: 'Catégories de Services', servicesTitle: 'Modèle de Conseil & Capacités',
-      timelineLabel: 'Parcours', timelineTitle: 'Deux Décennies d\'Historique de Transactions',
       dossiersTitle: 'Dossiers Investisseurs',
       dossiersBody: 'Des dossiers institutionnels complets sur les décideurs clés et l\'analyse de la trajectoire politique sont disponibles pour les partenaires institutionnels vérifiés.',
       dossiersBtn: 'Accéder aux Dossiers Investisseurs',
+      amarLabel: 'Conseiller Senior Banque & Fintech',
+      amarSubtitle: 'Ministère des Finances — Banque & Innovation Numérique',
+      amarBio1: 'Fort de 25 ans d\'expérience dans le secteur bancaire sénégalais et ouest-africain, Amar Baila Niang est une autorité reconnue à l\'intersection des institutions financières traditionnelles et de l\'innovation numérique émergente. Sa carrière comprend des postes de direction chez BNP Paribas Sénégal et 15 années de conseil auprès du Ministère des Finances en matière de politique bancaire et de stratégie fintech numérique.',
+      amarBio2: 'Actuellement membre du Conseil d\'Administration de la Banque Islamique du Sénégal, M. Niang entretient des relations de conseil actives avec la BCEAO (Banque Centrale des États de l\'Afrique de l\'Ouest) et la BOAD (Banque Ouest Africaine de Développement), fournissant des orientations stratégiques sur l\'innovation monétaire, la modernisation réglementaire et l\'intégration des solutions fintech dans l\'architecture financière régionale.',
+      amarQuote: '«L\'innovation financière en Afrique de l\'Ouest doit être construite sur la confiance institutionnelle et l\'alignement souverain — la technologie seule ne suffit pas.»',
+      amarYearsLabel: 'Années dans la Banque & Finance', amarYearsSub: 'Sénégal & Afrique de l\'Ouest',
+      collaborationTitle: 'Partenariat Stratégique',
+      collaborationBody: 'Amar Baila Niang et Carlo Trotta collaborent étroitement pour apporter l\'innovation financière et l\'indépendance économique au Sénégal, avec l\'ambition partagée d\'étendre ces bénéfices à l\'Afrique de l\'Ouest et aux États membres de la CEDEAO. Leur expertise complémentaire — relations bancaires institutionnelles et accès aux marchés de capitaux internationaux — crée un pont unique entre la réforme financière souveraine et le capital d\'investissement mondial.',
       leader1Name: 'Président Bassirou Diomaye Faye', leader1Title: 'Président de la République du Sénégal',
       leader1Context: 'Élu en mars 2024, l\'administration du Président Faye a articulé un cadre « Sénégal Vision 2050 » centré sur la souveraineté économique, la gestion des revenus des hydrocarbures et l\'industrialisation accélérée. Le positionnement de son gouvernement sur la gouvernance des ressources naturelles est une variable clé pour les investisseurs institutionnels.',
       leader1Focus: 'Souveraineté économique, gouvernance des revenus pétroliers, politique industrielle',
@@ -1329,12 +1332,6 @@ const translations: Record<Language, TranslationSet> = {
       svc2Title: 'Origination & Structuration de Transactions', svc2Desc: 'Conseil en appels d\'offres PPP, structuration de JV, soutien à l\'émission de Sukuk et arrangement de finance mixte avec l\'IFC, la BAD et les IFD bilatérales.',
       svc3Title: 'Relations Institutionnelles', svc3Desc: 'Engagement direct avec l\'APIX, les Ministères des Finances et des Infrastructures, et les hauts responsables des États membres de la CEDEAO.',
       svc4Title: 'Représentation des Investisseurs', svc4Desc: 'Représentation sur le terrain pour les investisseurs internationaux à Hong Kong, Singapour et Genève — navigation dans la due diligence et les approbations réglementaires.',
-      tl1Year: '2004', tl1Event: 'Premier mandat de conseil en Afrique de l\'Ouest — financement d\'infrastructure pour la reconstruction post-crise de la Côte d\'Ivoire',
-      tl2Year: '2009', tl2Event: 'Établissement de la présence à Dakar lors de la conformité Article IV du FMI du Sénégal — construction du réseau institutionnel BCEAO',
-      tl3Year: '2014', tl3Event: 'Direction du conseil pour l\'émission inaugurale de Sukuk du Sénégal — obligation islamique souveraine de 200M$, sursouscrite 2,5×',
-      tl4Year: '2018', tl4Event: 'Structuration du premier canal d\'IDE Hong Kong–Sénégal pour un fonds d\'infrastructure — déclenchement de l\'intérêt ultérieur des LP asiatiques',
-      tl5Year: '2021', tl5Event: 'Nommé conseiller stratégique de l\'APIX pour le programme de sensibilisation des investisseurs Asie-Pacifique lors du développement du GNL Grand Tortue',
-      tl6Year: '2024', tl6Event: 'Lancement de la plateforme Senegal Investment Intelligence pour systématiser le flux de transactions de qualité institutionnelle pour les allocateurs mondiaux',
     },
     dealFlowPage: {
       headerLabel: 'Intelligence Premium', headerTitle: 'Intelligence sur les Flux de Transactions',
@@ -1839,12 +1836,18 @@ const translations: Record<Language, TranslationSet> = {
       carloQuote: '"非洲最高收益的机会并非隐藏——它们需要正确的机构架构才能进入。"',
       requestSession: '申请顾问咨询',
       yearsLabel: '在西非的年数', yearsSub: '顾问授权',
-      ecowasLabel: '西非经共体', ecowasSub: '认证顾问',
       servicesLabel: '服务类别', servicesTitle: '顾问模式与能力',
-      timelineLabel: '业绩记录', timelineTitle: '二十年交易历史',
       dossiersTitle: '投资者档案',
       dossiersBody: '关于关键决策者和政策轨迹分析的全面机构档案面向经验证的机构合作伙伴开放。',
       dossiersBtn: '访问投资者档案',
+      amarLabel: '高级银行与金融科技顾问',
+      amarSubtitle: '财政部——银行与数字创新',
+      amarBio1: '凭借25年横跨塞内加尔和西非银行业的经验，Amar Baila Niang是传统金融机构与新兴数字创新交汇领域的公认权威。他的职业生涯包括在法国巴黎银行塞内加尔分行的高级职位，以及15年来为财政部提供银行政策和数字金融科技战略咨询。',
+      amarBio2: '目前担任塞内加尔伊斯兰银行董事会成员，Niang先生与BCEAO（西非中央银行）和BOAD（西非开发银行）保持活跃的咨询关系，在货币创新、监管现代化以及金融科技解决方案融入区域金融架构方面提供战略指导。',
+      amarQuote: '"西非的金融创新必须建立在机构信任和主权对齐的基础上——仅靠技术是不够的。"',
+      amarYearsLabel: '银行与金融从业年数', amarYearsSub: '塞内加尔与西非',
+      collaborationTitle: '战略合作',
+      collaborationBody: 'Amar Baila Niang和Carlo Trotta密切合作，为塞内加尔带来金融创新和经济独立，并共同致力于将这些成果扩展到西非和西非经共体成员国。他们互补的专业能力——机构银行关系和国际资本市场准入——在主权金融改革与全球投资资本之间架起了独特的桥梁。',
       leader1Name: '总统巴西鲁·迪奥马耶·法耶', leader1Title: '塞内加尔共和国总统',
       leader1Context: '2024年3月当选，法耶总统的政府提出了以经济主权、油气收入管理和加速工业化为核心的"塞内加尔2050愿景"框架。其政府在自然资源治理和公共投资战略上的定位是机构投资者的关键变量。',
       leader1Focus: '经济主权、油气收入治理、产业政策',
@@ -1874,12 +1877,6 @@ const translations: Record<Language, TranslationSet> = {
       svc2Title: '交易发起与结构化', svc2Desc: 'PPP投标咨询、合资结构化、Sukuk发行支持，以及与IFC、非洲开发银行和双边开发金融机构的混合融资安排。',
       svc3Title: '机构关系', svc3Desc: '与APIX、财政部和基础设施部以及西非经共体成员国高级官员的直接接触。',
       svc4Title: '投资者代表', svc4Desc: '为香港、新加坡和日内瓦的国际投资者提供实地代表——协助尽职调查和监管审批。',
-      tl1Year: '2004', tl1Event: '西非首个顾问授权——科特迪瓦危机后重建的基础设施融资',
-      tl2Year: '2009', tl2Event: '在塞内加尔IMF第四条款合规期间建立达喀尔业务——构建BCEAO机构网络',
-      tl3Year: '2014', tl3Event: '领导塞内加尔首次Sukuk发行顾问工作——2亿美元主权伊斯兰债券，超额认购2.5倍',
-      tl4Year: '2018', tl4Event: '构建首个香港-塞内加尔基础设施基金FDI渠道——引发后续亚洲LP兴趣',
-      tl5Year: '2021', tl5Event: '被任命为APIX亚太投资者外联项目战略顾问，参与Grand Tortue液化天然气开发',
-      tl6Year: '2024', tl6Event: '启动塞内加尔投资情报平台，为全球配置者系统化机构级交易流',
     },
     dealFlowPage: {
       headerLabel: '高级情报', headerTitle: '交易流情报',
