@@ -32,15 +32,6 @@ const Leadership = () => {
     { icon: Award, title: lp.svc4Title, desc: lp.svc4Desc, color: 'primary' },
   ];
 
-  const timeline = [
-    { year: lp.tl1Year, event: lp.tl1Event },
-    { year: lp.tl2Year, event: lp.tl2Event },
-    { year: lp.tl3Year, event: lp.tl3Event },
-    { year: lp.tl4Year, event: lp.tl4Event },
-    { year: lp.tl5Year, event: lp.tl5Event },
-    { year: lp.tl6Year, event: lp.tl6Event },
-  ];
-
   return (
     <div className="min-h-screen pt-16">
       {/* Header */}
@@ -177,10 +168,6 @@ const Leadership = () => {
                   <div className="text-xs font-semibold text-foreground/80 mt-1">{lp.yearsLabel}</div>
                   <div className="text-[0.6rem] text-muted-foreground uppercase tracking-wide">{lp.yearsSub}</div>
                 </div>
-                <div className="absolute -top-4 -right-4 bg-secondary text-secondary-foreground shadow-card p-4 rounded">
-                  <div className="font-serif font-bold text-xl">{lp.ecowasLabel}</div>
-                  <div className="text-[0.6rem] font-semibold uppercase tracking-wide opacity-80">{lp.ecowasSub}</div>
-                </div>
               </div>
             </ScrollReveal>
           </div>
@@ -217,33 +204,38 @@ const Leadership = () => {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="py-20 bg-muted/40 border-y border-border">
+      {/* Amar Baila Niang Profile */}
+      <section className="py-20 bg-background border-y border-border">
         <div className="container mx-auto px-4">
           <ScrollReveal variant="fade-up">
-            <div className="flex items-center gap-3 mb-5">
+            <div className="flex items-center gap-3 mb-8">
               <div className="h-px w-10 bg-accent" />
-              <span className="label-caps text-muted-foreground text-[0.6rem]">{lp.timelineLabel}</span>
+              <span className="label-caps text-accent text-[0.65rem]">{lp.amarLabel}</span>
             </div>
-            <h2 className="display-sm text-foreground mb-12">{lp.timelineTitle}</h2>
           </ScrollReveal>
-          <div className="relative max-w-3xl">
-            <div className="absolute left-16 top-0 bottom-0 w-px bg-border" />
-            {timeline.map((item, i) => (
-              <ScrollReveal key={item.year} variant="fade-up" delay={i * 100}>
-                <div className="relative flex gap-8 mb-10">
-                  <div className="flex-shrink-0 w-32 text-right">
-                    <span className="font-serif font-bold text-lg text-primary">{item.year}</span>
-                  </div>
-                  <div className="relative flex-shrink-0 w-0">
-                    <div className="absolute -left-2 top-1.5 w-4 h-4 rounded-full bg-accent border-2 border-card shadow" />
-                  </div>
-                  <div className="flex-1 pb-2">
-                    <p className="text-sm text-muted-foreground leading-relaxed pl-6">{item.event}</p>
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <ScrollReveal variant="fade-up" delay={80}>
+              <div>
+                <h2 className="display-md text-foreground mb-3">Amar Baila Niang</h2>
+                <p className="text-sm font-semibold text-secondary uppercase tracking-wider mb-6">{lp.amarSubtitle}</p>
+                <p className="body-editorial text-muted-foreground mb-5">{lp.amarBio1}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-8">{lp.amarBio2}</p>
+                <blockquote className="pullquote mb-10">{lp.amarQuote}</blockquote>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal variant="scale" delay={160}>
+              <div className="space-y-6">
+                <div className="bg-card border border-border rounded p-8 shadow-card">
+                  <div className="font-serif font-bold text-3xl text-primary">25+</div>
+                  <div className="text-xs font-semibold text-foreground/80 mt-1">{lp.amarYearsLabel}</div>
+                  <div className="text-[0.6rem] text-muted-foreground uppercase tracking-wide">{lp.amarYearsSub}</div>
                 </div>
-              </ScrollReveal>
-            ))}
+                <div className="bg-card border border-border rounded p-6 shadow-card">
+                  <h3 className="font-serif text-foreground font-semibold text-base mb-3">{lp.collaborationTitle}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{lp.collaborationBody}</p>
+                </div>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

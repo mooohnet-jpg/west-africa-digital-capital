@@ -238,7 +238,7 @@ const DealReport = () => {
               <span className="label-caps text-[0.6rem] text-accent border border-accent/40 px-2 py-1 rounded">{translateDealStage(deal.stage, language)}</span>
               <span className="label-caps text-[0.6rem] text-sand-400 border border-sand-200/20 px-2 py-1 rounded">{translateDealStatus(deal.status, language)}</span>
               {localizedDeal.tags.map(t => (
-                <span key={t} className="label-caps text-[0.58rem] text-sand-600 border border-sand-200/10 px-2 py-1 rounded">{t}</span>
+                <span key={t} className="label-caps text-[0.58rem] text-sand-400 border border-sand-200/20 px-2 py-1 rounded">{t}</span>
               ))}
             </div>
           </div>
