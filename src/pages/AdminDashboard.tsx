@@ -467,7 +467,7 @@ const AdminDashboard = () => {
                 className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-t transition-colors ${
                   tab === t.key
                     ? 'bg-background text-foreground'
-                    : 'text-sand-400 hover:text-sand-200'
+                    : 'text-sand-300 hover:text-sand-100 bg-sand-200/5'
                 }`}
               >
                 <t.icon size={13} />

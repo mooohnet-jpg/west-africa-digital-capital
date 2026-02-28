@@ -98,6 +98,7 @@ const Portal = () => {
             institution: profile.institution,
             inquiry_count: inquiries.length,
             doc_count: documents.length,
+            language,
           },
         });
         if (!error && data?.suggestions) {

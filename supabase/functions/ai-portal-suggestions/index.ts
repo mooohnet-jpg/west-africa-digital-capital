@@ -36,11 +36,17 @@ serve(async (req) => {
   }
 
   try {
-    const { verification_status, institution, inquiry_count, doc_count } = await req.json();
+    const { verification_status, institution, inquiry_count, doc_count, language } = await req.json();
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!apiKey) throw new Error("Missing LOVABLE_API_KEY");
 
-    const prompt = `You are an AI advisor for an institutional investment platform focused on Senegal and West Africa (ECOWAS). 
+    const langInstruction = language === 'fr'
+      ? 'Respond entirely in French.'
+      : language === 'zh'
+      ? 'Respond entirely in Simplified Chinese.'
+      : 'Respond in English.';
+
+    const prompt = `You are an AI advisor for an institutional investment platform focused on Senegal and West Africa (ECOWAS). ${langInstruction}
 Given this investor profile:
 - Verification status: ${verification_status}
 - Institution: ${institution || 'Unknown'}

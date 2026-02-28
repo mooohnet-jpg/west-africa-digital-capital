@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, TrendingUp, Shield, Globe2, BarChart3, Zap, Wheat, Building2, Anchor } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useAuth } from '@/hooks/useAuth';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import heroImage from '@/assets/hero-senegal.jpg';
 
 const Index = () => {
   const { t } = useLanguage();
+  const { user } = useAuth();
 
   const sectorData = [
     { icon: Zap, label: t.sectors.energyLabel, title: t.sectors.energyTitle, summary: t.sectors.energySummary, tag: t.sectors.energyTag, tagColor: 'text-accent' },
@@ -203,19 +205,21 @@ const Index = () => {
       </section>
 
       {/* ===== INSTITUTIONAL CTA ===== */}
-      <section className="py-16 bg-primary">
-        <div className="container mx-auto px-4 text-center">
-          <ScrollReveal variant="fade-up">
-            <span className="label-caps text-accent text-[0.65rem] block mb-4">{t.institutionalCta.label}</span>
-            <h2 className="font-serif text-sand-50 text-3xl font-bold mb-4">{t.institutionalCta.title}</h2>
-            <p className="text-sand-300 text-sm max-w-xl mx-auto mb-8">{t.institutionalCta.body}</p>
-            <Link to="/login" className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-atlantic-900 font-bold text-sm rounded hover:bg-accent-light transition-all hover:shadow-gold">
-              <Shield size={15} />
-              {t.institutionalCta.btn}
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
+      {!user && (
+        <section className="py-16 bg-primary">
+          <div className="container mx-auto px-4 text-center">
+            <ScrollReveal variant="fade-up">
+              <span className="label-caps text-accent text-[0.65rem] block mb-4">{t.institutionalCta.label}</span>
+              <h2 className="font-serif text-sand-50 text-3xl font-bold mb-4">{t.institutionalCta.title}</h2>
+              <p className="text-sand-300 text-sm max-w-xl mx-auto mb-8">{t.institutionalCta.body}</p>
+              <Link to="/login" className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-atlantic-900 font-bold text-sm rounded hover:bg-accent-light transition-all hover:shadow-gold">
+                <Shield size={15} />
+                {t.institutionalCta.btn}
+              </Link>
+            </ScrollReveal>
+          </div>
+        </section>
+      )}
     </div>
   );
 };

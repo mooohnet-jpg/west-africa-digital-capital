@@ -226,7 +226,7 @@ const Login = () => {
           <div className="mt-8 pt-6 border-t border-sand-200/10">
             <div className="flex items-start gap-3 p-4 bg-atlantic-800 rounded border border-sand-200/10">
               <Shield className="text-accent/60 shrink-0 mt-0.5" size={15} />
-              <p className="text-xs text-sand-400 leading-relaxed">{l.accessDisclaimer}</p>
+              <p className="text-xs text-sand-300 leading-relaxed">{l.accessDisclaimer}</p>
             </div>
           </div>
         </div>
