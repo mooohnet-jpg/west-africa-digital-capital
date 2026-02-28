@@ -205,6 +205,10 @@ const RWADigital = () => {
                   <Download size={16} />
                   {language === 'fr' ? 'Rapport Stratégique RWA (PDF)' : language === 'zh' ? 'RWA战略报告 (PDF)' : 'RWA Strategic Report (PDF)'}
                 </Link>
+                <Link to="/solar-pdf" className="inline-flex items-center gap-2 px-8 py-4 border border-sand-200/30 text-sand-200 font-semibold text-sm rounded-lg hover:border-accent/60 hover:text-accent transition-colors">
+                  <Download size={16} />
+                  {language === 'fr' ? 'Rapport Tokenisation Solaire (PDF)' : language === 'zh' ? '太阳能代币化报告 (PDF)' : 'Solar Tokenization Report (PDF)'}
+                </Link>
               </div>
               <p className="text-sand-500 text-xs mt-4">{language === 'fr' ? 'Accédez aux cadres de tokenisation détaillés, aux guides réglementaires et aux guides de structuration institutionnelle.' : language === 'zh' ? '获取详细的代币化框架、监管蓝图和机构结构化指南。' : 'Access detailed tokenization frameworks, regulatory blueprints, and institutional structuring guides.'}</p>
             </div>
