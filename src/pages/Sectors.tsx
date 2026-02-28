@@ -137,10 +137,16 @@ const Sectors = () => {
             </div>
             <h2 className="font-serif text-sand-50 text-2xl font-bold mb-3">{sp.dealFlowTitle}</h2>
             <p className="text-sand-400 text-sm max-w-md mx-auto mb-7">{sp.dealFlowBody}</p>
-            <Link to="/deal-flow" className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors">
-              <ArrowRight size={14} />
-              {sp.dealFlowBtn}
-            </Link>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link to="/deal-flow" className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-atlantic-900 font-semibold text-sm rounded hover:bg-accent-light transition-colors">
+                <ArrowRight size={14} />
+                {sp.dealFlowBtn}
+              </Link>
+              <Link to="/solar-pdf" className="inline-flex items-center gap-2 px-6 py-3 border border-sand-200/30 text-sand-200 font-semibold text-sm rounded hover:border-accent/60 hover:text-accent transition-colors">
+                <Sun size={14} />
+                {language === 'fr' ? 'Rapport Tokenisation Solaire (PDF)' : language === 'zh' ? '太阳能代币化报告 (PDF)' : 'Solar Tokenization Report (PDF)'}
+              </Link>
+            </div>
           </ScrollReveal>
         </div>
       </section>

@@ -108,7 +108,7 @@ const Portal = () => {
       setLoadingSuggestions(false);
     };
     fetchSuggestions();
-  }, [profile, inquiries.length, documents.length]);
+  }, [profile, inquiries.length, documents.length, language]);
 
   const handleDownload = async (filePath: string, fileName: string) => {
     const { data } = await supabase.storage.from('deal-documents').createSignedUrl(filePath, 60);

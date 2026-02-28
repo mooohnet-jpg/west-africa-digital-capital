@@ -207,7 +207,7 @@ const DealReport = () => {
       <div ref={contentRef} className="max-w-4xl mx-auto my-8 print:my-0 print:max-w-none shadow-2xl print:shadow-none">
 
         {/* ===== COVER PAGE ===== */}
-        <div className="bg-atlantic-900 min-h-[900px] print:min-h-screen flex flex-col justify-between p-16 print:p-12 relative overflow-hidden">
+        <div className="bg-atlantic-900 min-h-[700px] sm:min-h-[900px] print:min-h-screen flex flex-col justify-between p-6 sm:p-16 print:p-12 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 70% 30%, hsl(38,62%,52%) 0%, transparent 50%), radial-gradient(circle at 20% 80%, hsl(155,45%,30%) 0%, transparent 40%)' }} />
 
           <div className="relative z-10">
@@ -236,16 +236,16 @@ const DealReport = () => {
             {/* Stage & Tags */}
             <div className="flex flex-wrap gap-2 mt-8">
               <span className="label-caps text-[0.6rem] text-accent border border-accent/40 px-2 py-1 rounded">{translateDealStage(deal.stage, language)}</span>
-              <span className="label-caps text-[0.6rem] text-sand-400 border border-sand-200/20 px-2 py-1 rounded">{translateDealStatus(deal.status, language)}</span>
+              <span className="label-caps text-[0.6rem] text-sand-200 border border-sand-200/30 px-2 py-1 rounded">{translateDealStatus(deal.status, language)}</span>
               {localizedDeal.tags.map(t => (
-                <span key={t} className="label-caps text-[0.58rem] text-sand-400 border border-sand-200/20 px-2 py-1 rounded">{t}</span>
+                <span key={t} className="label-caps text-[0.58rem] text-sand-200 border border-sand-200/30 px-2 py-1 rounded">{t}</span>
               ))}
             </div>
           </div>
 
           <div className="relative z-10">
             <div className="h-px bg-sand-200/15 mb-8" />
-            <div className="grid grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8">
               {[
                   { label: rl.publicationDate, value: REPORT_DATE },
                   { label: rl.classification, value: rl.classificationValue },
@@ -266,7 +266,7 @@ const DealReport = () => {
 
         {/* ===== BODY ===== */}
         <div className="bg-white print:bg-white">
-          <div className="bg-muted/50 border-b border-border px-16 print:px-12 py-5 flex items-center justify-between">
+          <div className="bg-muted/50 border-b border-border px-4 sm:px-16 print:px-12 py-5 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="h-4 w-1 bg-accent rounded-full" />
               <span className="label-caps text-muted-foreground text-[0.6rem]">Senegal Capital Intelligence · {rptNum}</span>
@@ -274,7 +274,7 @@ const DealReport = () => {
             <span className="label-caps text-muted-foreground text-[0.6rem]">{REPORT_DATE}</span>
           </div>
 
-          <div className="px-16 print:px-12 py-12 space-y-12">
+          <div className="px-4 sm:px-16 print:px-12 py-12 space-y-12">
 
             {/* Executive Summary */}
             <section>
@@ -316,12 +316,12 @@ const DealReport = () => {
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                 The proposed capital structure follows the DFI-led blended finance architecture standard for {localizedDeal.sector.toLowerCase()} deals in the ECOWAS context, with modifications to optimize cost of capital and maximize institutional investor reach.
               </p>
-              <div className="overflow-x-auto rounded border border-border">
-                <table className="w-full text-sm">
+              <div className="overflow-x-auto rounded border border-border -mx-2 sm:mx-0">
+                <table className="w-full text-sm min-w-[480px]">
                   <thead>
                     <tr className="bg-primary text-primary-foreground">
-                      {['Tranche', 'Share', 'Tenor', 'Indicative Pricing'].map(h => (
-                        <th key={h} className={`${h === 'Tranche' ? 'text-left' : 'text-right'} px-4 py-3 font-semibold text-[0.8rem]`}>{h}</th>
+                      {(language === 'fr' ? ['Tranche', 'Part', 'Durée', 'Tarification Indicative'] : language === 'zh' ? ['层级', '份额', '期限', '参考定价'] : ['Tranche', 'Share', 'Tenor', 'Indicative Pricing']).map((h, idx) => (
+                        <th key={h} className={`${idx === 0 ? 'text-left' : 'text-right'} px-4 py-3 font-semibold text-[0.8rem]`}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -341,12 +341,12 @@ const DealReport = () => {
               {/* IRR Table */}
               <div className="mt-6">
                 <p className="label-caps text-muted-foreground text-[0.65rem] mb-3">{rl.irrSensitivity}</p>
-                <div className="overflow-x-auto rounded border border-border">
-                  <table className="w-full text-sm">
+                <div className="overflow-x-auto rounded border border-border -mx-2 sm:mx-0">
+                  <table className="w-full text-sm min-w-[400px]">
                     <thead>
                       <tr className="bg-muted/50">
-                        {['Scenario', 'Project IRR', 'Equity IRR Premium', 'DSCR (min)'].map(h => (
-                          <th key={h} className={`${h === 'Scenario' ? 'text-left' : 'text-right'} px-4 py-2.5 font-semibold text-[0.75rem] text-muted-foreground`}>{h}</th>
+                        {(language === 'fr' ? ['Scénario', 'IRR Projet', 'Prime IRR Equity', 'DSCR (min)'] : language === 'zh' ? ['情景', '项目IRR', '股权IRR溢价', 'DSCR (最低)'] : ['Scenario', 'Project IRR', 'Equity IRR Premium', 'DSCR (min)']).map((h, idx) => (
+                          <th key={h} className={`${idx === 0 ? 'text-left' : 'text-right'} px-4 py-2.5 font-semibold text-[0.75rem] text-muted-foreground`}>{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -376,16 +376,16 @@ const DealReport = () => {
               <div className="space-y-3">
                 {risks.map(r => (
                   <div key={r.risk} className="grid grid-cols-12 gap-4 border border-border rounded p-4 bg-card">
-                    <div className="col-span-4">
-                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">Risk Factor</p>
+                    <div className="sm:col-span-4 col-span-12">
+                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{language === 'fr' ? 'Facteur de Risque' : language === 'zh' ? '风险因素' : 'Risk Factor'}</p>
                       <p className="text-sm font-medium text-foreground">{r.risk}</p>
                     </div>
-                    <div className="col-span-2">
-                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">Severity</p>
+                    <div className="sm:col-span-2 col-span-12">
+                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{language === 'fr' ? 'Sévérité' : language === 'zh' ? '严重程度' : 'Severity'}</p>
                       <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${SEVERITY_STYLE[r.severity]}`}>{r.severity}</span>
                     </div>
-                    <div className="col-span-6">
-                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">Key Mitigant</p>
+                    <div className="sm:col-span-6 col-span-12">
+                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{language === 'fr' ? 'Mesure d\'Atténuation' : language === 'zh' ? '缓解措施' : 'Key Mitigant'}</p>
                       <p className="text-xs text-muted-foreground leading-relaxed">{r.mitigant}</p>
                     </div>
                   </div>

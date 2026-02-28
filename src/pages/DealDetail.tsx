@@ -473,8 +473,8 @@ const DealDetail = () => {
                     <span className="label-caps text-muted-foreground text-[0.65rem]">{dl.riskMatrix}</span>
                     <div className="h-px flex-1 bg-border" />
                   </div>
-                  <div className="bg-card border border-border rounded shadow-card overflow-hidden">
-                    <table className="w-full text-xs">
+                  <div className="bg-card border border-border rounded shadow-card overflow-x-auto">
+                    <table className="w-full text-xs min-w-[600px]">
                       <thead className="bg-muted/60 border-b border-border">
                         <tr>
                           <th className="text-left px-5 py-3 label-caps text-[0.6rem] text-muted-foreground w-[28%]">{dl.riskFactor}</th>
