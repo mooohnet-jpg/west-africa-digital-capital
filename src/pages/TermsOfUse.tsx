@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, FileText } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import SEOHead from '@/components/SEOHead';
 
 const TermsOfUse = () => {
   const { language } = useLanguage();
@@ -33,6 +34,7 @@ const TermsOfUse = () => {
 
   return (
     <div className="min-h-screen pt-16">
+      <SEOHead title="Terms of Use — Senegal Capital Intelligence" description="Terms of use governing access to Senegal Capital Intelligence — institutional compliance and platform usage guidelines." />
       <section className="py-20 bg-atlantic-900">
         <div className="container mx-auto px-4">
           <Link to="/" className="inline-flex items-center gap-2 text-sand-400 hover:text-sand-200 text-sm mb-8 transition-colors">

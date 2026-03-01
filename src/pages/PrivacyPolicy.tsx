@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Shield } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import SEOHead from '@/components/SEOHead';
 
 const PrivacyPolicy = () => {
   const { language } = useLanguage();
@@ -60,6 +61,7 @@ const PrivacyPolicy = () => {
 
   return (
     <div className="min-h-screen pt-16">
+      <SEOHead title="Privacy Policy — Senegal Capital Intelligence" description="Privacy policy for Senegal Capital Intelligence platform — data handling, institutional confidentiality, and user rights." />
       <section className="py-20 bg-atlantic-900">
         <div className="container mx-auto px-4">
           <Link to="/" className="inline-flex items-center gap-2 text-sand-400 hover:text-sand-200 text-sm mb-8 transition-colors">

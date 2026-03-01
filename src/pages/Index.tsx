@@ -4,6 +4,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { useAuth } from '@/hooks/useAuth';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
+import SEOHead from '@/components/SEOHead';
 import heroImage from '@/assets/hero-senegal.jpg';
 
 const Index = () => {
@@ -21,6 +22,18 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Senegal Capital Intelligence — Sovereign Investment Research"
+        description="Institutional-grade investment intelligence for Senegal and ECOWAS — deal flow, RWA tokenization, digital settlement frameworks, and sovereign capital formation."
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'Senegal Capital Intelligence',
+          url: 'https://west-africa-digital-capital.lovable.app',
+          description: 'Institutional-grade investment intelligence for Senegal and ECOWAS.',
+          founder: { '@type': 'Person', name: 'Carlo Trotta' },
+        }}
+      />
       {/* ===== HERO ===== */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0 hero-image-overlay">

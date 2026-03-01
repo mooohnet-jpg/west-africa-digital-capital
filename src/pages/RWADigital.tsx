@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
+import SEOHead from '@/components/SEOHead';
 import rwaImage from '@/assets/rwa-digital.jpg';
 
 const RWADigital = () => {
@@ -46,10 +47,11 @@ const RWADigital = () => {
 
   return (
     <div className="min-h-screen pt-16">
+      <SEOHead title="RWA & Digital Assets — Tokenization" description="Real world asset tokenization for West African sovereignty — infrastructure bonds, mining royalties, and digital settlement frameworks." jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: 'RWA & Digital Assets — Tokenization' }} />
       {/* Header */}
       <section className="relative py-24 bg-atlantic-900 overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <img src={rwaImage} alt="RWA Digital Infrastructure" className="w-full h-full object-cover" />
+          <img src={rwaImage} alt="RWA Digital Infrastructure" loading="lazy" className="w-full h-full object-cover" />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, hsl(218,42%,10%) 0%, hsl(218,42%,10%,0.7) 70%, transparent 100%)' }} />
         </div>
         <div className="container mx-auto px-4 relative z-10">
@@ -163,9 +165,9 @@ const RWADigital = () => {
           {/* Three-pillar CTA hero */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0 max-w-5xl mx-auto mb-16">
             {[
-              { label: 'Financial Independence', desc: 'Tokenized assets unlock sovereign capital formation — reducing dependence on external financing and building local wealth pools.', gradient: 'from-accent/20 to-accent/5', border: 'border-accent/30', iconColor: 'text-accent' },
-              { label: 'Shared Opportunities', desc: 'Fractional ownership democratizes investment — enabling communities, diaspora, and local institutions to participate in national development.', gradient: 'from-secondary/20 to-secondary/5', border: 'border-secondary/30', iconColor: 'text-secondary' },
-              { label: 'New Development Path', desc: 'Digital capital markets create an alternative trajectory — leapfrogging legacy financial infrastructure for faster, more equitable growth.', gradient: 'from-primary/20 to-primary/5', border: 'border-primary/30', iconColor: 'text-primary' },
+              { label: rp.ctaPillar1Title, desc: rp.ctaPillar1Desc, gradient: 'from-accent/20 to-accent/5', border: 'border-accent/30', iconColor: 'text-accent' },
+              { label: rp.ctaPillar2Title, desc: rp.ctaPillar2Desc, gradient: 'from-secondary/20 to-secondary/5', border: 'border-secondary/30', iconColor: 'text-secondary' },
+              { label: rp.ctaPillar3Title, desc: rp.ctaPillar3Desc, gradient: 'from-primary/20 to-primary/5', border: 'border-primary/30', iconColor: 'text-primary' },
             ].map((pillar, i) => (
               <ScrollReveal key={pillar.label} variant="fade-up" delay={i * 120}>
                 <div className={`bg-gradient-to-b ${pillar.gradient} border ${pillar.border} p-8 h-full ${i === 0 ? 'rounded-l-xl' : i === 2 ? 'rounded-r-xl' : ''} ${i === 1 ? 'border-x-0 md:border-x' : ''}`}>

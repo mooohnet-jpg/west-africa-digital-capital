@@ -4,6 +4,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
+import SEOHead from '@/components/SEOHead';
 
 interface SectorBlock {
   icon: LucideIcon;
@@ -48,6 +49,7 @@ const Sectors = () => {
 
   return (
     <div className="min-h-screen pt-16">
+      <SEOHead title="Sectors — Senegal Investment Sectors" description="Explore key investment sectors in Senegal — energy, ports, real estate, agriculture, fintech, and mining opportunities in West Africa." jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: 'Senegal Investment Sectors' }} />
       {/* Header */}
       <section className="py-20 bg-atlantic-900 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 40px, hsl(38,62%,52%) 40px, hsl(38,62%,52%) 41px)' }} />

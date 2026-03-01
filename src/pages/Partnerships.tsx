@@ -2,6 +2,7 @@ import { Building2, Coins, Globe2, Handshake, LineChart, Scale } from 'lucide-re
 import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
+import SEOHead from '@/components/SEOHead';
 
 const colorMap = {
   primary: { bar: 'bg-gradient-primary', icon: 'bg-primary/10 text-primary', role: 'text-primary', dot: 'bg-primary' },
@@ -42,6 +43,7 @@ const Partnerships = () => {
 
   return (
     <div className="min-h-screen pt-16">
+      <SEOHead title="Partnerships — Institutional Framework" description="Institutional architecture supporting investment in Senegal — government ministries, multilateral development banks, and regional financial authorities." />
       {/* Header */}
       <section className="py-24 bg-atlantic-900">
         <div className="container mx-auto px-4">

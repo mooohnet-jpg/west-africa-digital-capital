@@ -4,6 +4,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { useAuth } from '@/hooks/useAuth';
 import AuthGate from '@/components/AuthGate';
 import ScrollReveal from '@/components/ScrollReveal';
+import SEOHead from '@/components/SEOHead';
 import carloPortrait from '@/assets/carlo-portrait.jpg';
 
 const Leadership = () => {
@@ -34,6 +35,7 @@ const Leadership = () => {
 
   return (
     <div className="min-h-screen pt-16">
+      <SEOHead title="Leadership — Senegal Capital Intelligence" description="Meet the leadership driving sovereign investment research and financial innovation for Senegal and West Africa." jsonLd={{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Leadership' }} />
       {/* Header */}
       <section className="py-24 bg-atlantic-900">
         <div className="container mx-auto px-4">
@@ -162,7 +164,7 @@ const Leadership = () => {
             </ScrollReveal>
             <ScrollReveal variant="scale" delay={160}>
               <div className="relative">
-                <img src={carloPortrait} alt="Carlo Trotta — Strategic Advisor" className="w-full h-96 lg:h-[520px] object-cover rounded shadow-card" />
+                <img src={carloPortrait} alt="Carlo Trotta — Strategic Advisor" loading="lazy" className="w-full h-96 lg:h-[520px] object-cover rounded shadow-card" />
                 <div className="absolute -bottom-6 -left-6 bg-card border border-border shadow-card p-6 rounded">
                   <div className="font-serif font-bold text-3xl text-primary">20+</div>
                   <div className="text-xs font-semibold text-foreground/80 mt-1">{lp.yearsLabel}</div>
