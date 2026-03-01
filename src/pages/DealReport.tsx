@@ -147,31 +147,66 @@ const DealReport = () => {
   // Derive analytical content from deal data
   const capitalStack = (() => {
     const total = deal.capital_requirement || 'N/A';
+    const tr = language === 'fr'
+      ? { t1: 'AfDB / DFI Dette Senior', t2: 'Syndicat Bancaire Commercial', t3: 'Agence de Crédit Export (ECA)', t4: 'Finance Mixte / Garantie', t5: 'Capitaux Propres / Apport Sponsor', t6: 'Total' }
+      : language === 'zh'
+      ? { t1: 'AfDB / DFI 优先债', t2: '商业银行银团', t3: '出口信贷机构 (ECA)', t4: '混合融资 / 担保安排', t5: '股权 / 发起人出资', t6: '合计' }
+      : { t1: 'AfDB / DFI Senior Debt', t2: 'Commercial Bank Syndicate', t3: 'Export Credit Agency (ECA)', t4: 'Blended Finance / Guarantee Facility', t5: 'Equity / Sponsor Contribution', t6: 'Total' };
     return [
-      { tranche: 'AfDB / DFI Senior Debt', pct: '30%', tenor: '15–18yr', pricing: 'SOFR + 175–200bps' },
-      { tranche: 'Commercial Bank Syndicate', pct: '30%', tenor: '10–12yr', pricing: 'SOFR + 220–260bps' },
-      { tranche: 'Export Credit Agency (ECA)', pct: '20%', tenor: '12–15yr', pricing: 'Guaranteed rate' },
-      { tranche: 'Blended Finance / Guarantee Facility', pct: '10%', tenor: 'N/A', pricing: 'Concessional' },
-      { tranche: 'Equity / Sponsor Contribution', pct: '10%', tenor: 'N/A', pricing: 'Target 18–22% ROE' },
-      { tranche: 'Total', pct: '100%', tenor: '—', pricing: `Total: ${total}` },
+      { tranche: tr.t1, pct: '30%', tenor: '15–18yr', pricing: 'SOFR + 175–200bps' },
+      { tranche: tr.t2, pct: '30%', tenor: '10–12yr', pricing: 'SOFR + 220–260bps' },
+      { tranche: tr.t3, pct: '20%', tenor: '12–15yr', pricing: language === 'fr' ? 'Taux garanti' : language === 'zh' ? '担保利率' : 'Guaranteed rate' },
+      { tranche: tr.t4, pct: '10%', tenor: 'N/A', pricing: language === 'fr' ? 'Concessionnel' : language === 'zh' ? '优惠' : 'Concessional' },
+      { tranche: tr.t5, pct: '10%', tenor: 'N/A', pricing: language === 'fr' ? 'Cible 18–22% ROE' : language === 'zh' ? '目标 18–22% ROE' : 'Target 18–22% ROE' },
+      { tranche: tr.t6, pct: '100%', tenor: '—', pricing: `Total: ${total}` },
     ];
   })();
 
+  const irrScenarios = language === 'fr'
+    ? { down: 'Défavorable', base: 'Scénario Central', up: 'Favorable' }
+    : language === 'zh'
+    ? { down: '下行', base: '基准情景', up: '上行' }
+    : { down: 'Downside', base: 'Base Case', up: 'Upside' };
+
   const irrTable = [
-    { scenario: 'Downside', pirr: `${parseFloat(deal.target_return) - 2 || 'N/A'}%`, eirr: 'Est. -3%', dscr: '1.18x' },
-    { scenario: 'Base Case', pirr: deal.target_return, eirr: `Est. +6%`, dscr: '1.45x' },
-    { scenario: 'Upside', pirr: `${deal.target_return} +`, eirr: `Est. +10%`, dscr: '1.72x' },
+    { scenario: irrScenarios.down, pirr: `${parseFloat(deal.target_return) - 2 || 'N/A'}%`, eirr: 'Est. -3%', dscr: '1.18x' },
+    { scenario: irrScenarios.base, pirr: deal.target_return, eirr: `Est. +6%`, dscr: '1.45x' },
+    { scenario: irrScenarios.up, pirr: `${deal.target_return} +`, eirr: `Est. +10%`, dscr: '1.72x' },
   ];
+
+  const riskLabels = language === 'fr'
+    ? { r1: 'Risque d\'exécution / achèvement', r2: 'Risque souverain / politique', r3: 'Risque de change', r4: 'Risque réglementaire / permis', r5: 'Risque de marché / offtake' }
+    : language === 'zh'
+    ? { r1: '执行 / 完工风险', r2: '主权 / 政治风险', r3: '外汇 / 货币风险', r4: '监管 / 许可风险', r5: '市场 / 承购风险' }
+    : { r1: 'Execution / completion risk', r2: 'Sovereign / political risk', r3: 'FX / currency risk', r4: 'Regulatory / permit risk', r5: 'Market / offtake risk' };
+
+  const riskMitigants = language === 'fr'
+    ? { m1: 'Sponsors expérimentés avec un historique dans des projets d\'infrastructure et de secteur comparables en CEDEAO.', m2: 'Le Sénégal maintient de solides indicateurs de gouvernance ; assurance risque politique MIGA disponible. Cadre de traité bilatéral actif.', m3: 'Revenus et service de la dette libellés en USD. Exposition au franc CFA limitée aux coûts d\'exploitation locaux.', m4: 'Engagement réglementaire principal via l\'APIX et le ministère sectoriel concerné. Mécanismes de sandbox disponibles.', m5: 'Structures d\'offtake et de concession à long terme en cours de développement. L\'implication des DFI apporte un confort au marché.' }
+    : language === 'zh'
+    ? { m1: '经验丰富的项目发起人，在西非经共体基础设施和行业项目中有可比业绩记录。', m2: '塞内加尔保持良好的治理指标；MIGA政治风险保险可用。双边条约框架有效。', m3: '以美元计价的收入和偿债。CFA法郎敞口仅限于当地运营成本。', m4: '通过APIX和相关行业部委进行主要监管对接。沙盒机制可用。', m5: '长期承购和特许经营结构正在开发中。DFI参与为市场提供信心。' }
+    : { m1: 'Experienced project sponsors with track record in comparable ECOWAS infrastructure and sector projects.', m2: 'Senegal maintains strong governance indicators; MIGA political risk insurance available. Bilateral treaty framework active.', m3: 'USD-denominated revenue and debt service. CFA franc exposure limited to local operating costs.', m4: 'Primary regulatory engagement through APIX and relevant sectoral ministry. Sandbox mechanisms available.', m5: 'Long-term offtake and concession structures under development. DFI involvement provides market comfort.' };
 
   const risks = [
-    { risk: 'Execution / completion risk', severity: 'Low' as const, mitigant: 'Experienced project sponsors with track record in comparable ECOWAS infrastructure and sector projects.' },
-    { risk: 'Sovereign / political risk', severity: 'Low' as const, mitigant: 'Senegal maintains strong governance indicators; MIGA political risk insurance available. Bilateral treaty framework active.' },
-    { risk: 'FX / currency risk', severity: 'Medium' as const, mitigant: 'USD-denominated revenue and debt service. CFA franc exposure limited to local operating costs.' },
-    { risk: 'Regulatory / permit risk', severity: 'Low' as const, mitigant: 'Primary regulatory engagement through APIX and relevant sectoral ministry. Sandbox mechanisms available.' },
-    { risk: 'Market / offtake risk', severity: 'Medium' as const, mitigant: 'Long-term offtake and concession structures under development. DFI involvement provides market comfort.' },
+    { risk: riskLabels.r1, severity: 'Low' as const, mitigant: riskMitigants.m1 },
+    { risk: riskLabels.r2, severity: 'Low' as const, mitigant: riskMitigants.m2 },
+    { risk: riskLabels.r3, severity: 'Medium' as const, mitigant: riskMitigants.m3 },
+    { risk: riskLabels.r4, severity: 'Low' as const, mitigant: riskMitigants.m4 },
+    { risk: riskLabels.r5, severity: 'Medium' as const, mitigant: riskMitigants.m5 },
   ];
 
-  const institutions = [
+  const institutions = language === 'fr' ? [
+    { name: 'PETROSEN / Gouvernement du Sénégal', role: 'Ancrage souverain et facilitateur de politique', type: 'Souverain' },
+    { name: 'AfDB / IFC', role: 'Co-financement dette senior et confort risque politique', type: 'DFI' },
+    { name: 'BOAD', role: 'Co-prêteur finance de développement régional', type: 'DFI' },
+    { name: 'APIX', role: 'Facilitation des investissements et coordination des permis', type: 'Réglementaire' },
+    { name: 'Banque Commerciale Chef de File TBD', role: 'Teneur de livre tranche commerciale', type: 'Commercial' },
+  ] : language === 'zh' ? [
+    { name: 'PETROSEN / 塞内加尔政府', role: '主权锚点和政策推动者', type: '主权' },
+    { name: 'AfDB / IFC', role: '优先债共融资和政治风险保障', type: 'DFI' },
+    { name: 'BOAD', role: '区域发展金融共贷方', type: 'DFI' },
+    { name: 'APIX', role: '投资促进和许可协调', type: '监管' },
+    { name: '主承销商待定', role: '商业分层簿记管理人', type: '商业' },
+  ] : [
     { name: 'PETROSEN / Government of Senegal', role: 'Sovereign anchor and policy enabler', type: 'Sovereign' },
     { name: 'AfDB / IFC', role: 'Senior debt co-financing and political risk comfort', type: 'DFI' },
     { name: 'BOAD', role: 'Regional development finance co-lender', type: 'DFI' },
@@ -186,7 +221,7 @@ const DealReport = () => {
       {/* Print toolbar */}
       <div className="print:hidden bg-atlantic-900 border-b border-sand-200/10 py-3">
         <div className="container mx-auto px-4 flex items-center justify-between">
-          <Link to="/deal-flow" className="inline-flex items-center gap-2 text-sand-400 hover:text-sand-200 text-sm transition-colors">
+          <Link to="/deal-flow" className="inline-flex items-center gap-2 text-sand-200 hover:text-accent text-sm transition-colors">
             <ArrowLeft size={14} />
             {language === 'fr' ? 'Retour aux Transactions' : language === 'zh' ? '返回交易流' : 'Back to Deal Flow'}
           </Link>
@@ -314,7 +349,11 @@ const DealReport = () => {
               </div>
               <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{rl.section2Title}</h2>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                The proposed capital structure follows the DFI-led blended finance architecture standard for {localizedDeal.sector.toLowerCase()} deals in the ECOWAS context, with modifications to optimize cost of capital and maximize institutional investor reach.
+                {language === 'fr'
+                  ? `La structure de capital proposée suit l'architecture standard de finance mixte pilotée par les DFI pour les transactions du secteur ${localizedDeal.sector.toLowerCase()} dans le contexte CEDEAO, avec des ajustements pour optimiser le coût du capital et maximiser la portée des investisseurs institutionnels.`
+                  : language === 'zh'
+                  ? `拟议的资本结构遵循DFI主导的混合融资架构标准，适用于西非经共体背景下的${localizedDeal.sector}交易，并进行了优化以降低资本成本并最大化机构投资者覆盖。`
+                  : `The proposed capital structure follows the DFI-led blended finance architecture standard for ${localizedDeal.sector.toLowerCase()} deals in the ECOWAS context, with modifications to optimize cost of capital and maximize institutional investor reach.`}
               </p>
               <div className="overflow-x-auto rounded border border-border -mx-2 sm:mx-0">
                 <table className="w-full text-sm min-w-[480px]">
@@ -382,7 +421,7 @@ const DealReport = () => {
                     </div>
                     <div className="sm:col-span-2 col-span-12">
                       <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{language === 'fr' ? 'Sévérité' : language === 'zh' ? '严重程度' : 'Severity'}</p>
-                      <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${SEVERITY_STYLE[r.severity]}`}>{r.severity}</span>
+                      <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${SEVERITY_STYLE[r.severity]}`}>{language === 'fr' ? (r.severity === 'Low' ? 'Faible' : r.severity === 'Medium' ? 'Moyenne' : 'Élevée') : language === 'zh' ? (r.severity === 'Low' ? '低' : r.severity === 'Medium' ? '中' : '高') : r.severity}</span>
                     </div>
                     <div className="sm:col-span-6 col-span-12">
                       <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{language === 'fr' ? 'Mesure d\'Atténuation' : language === 'zh' ? '缓解措施' : 'Key Mitigant'}</p>
@@ -428,10 +467,22 @@ const DealReport = () => {
               <div className="border-t border-border pt-6">
                 <p className="label-caps text-muted-foreground text-[0.6rem] mb-4">{rl.footnotes}</p>
                 <div className="space-y-2 text-[0.7rem] text-muted-foreground leading-relaxed">
-                  <p><sup>1</sup> All financial projections are based on publicly available data, industry benchmarks, and institutional analytical models. Actual outcomes may differ materially.</p>
-                  <p><sup>2</sup> IRR estimates reflect unlevered project returns at base case assumptions. Equity IRR includes project-level leverage as described in the capital stack section.</p>
-                  <p><sup>3</sup> Regulatory alignment references are analytical and do not represent legal advice or confirmed regulatory positions of any authority.</p>
-                  <p><sup>4</sup> This document has been prepared by Senegal Capital Intelligence for informational and analytical purposes only. It does not constitute a solicitation, offer, or recommendation to buy, sell, or invest in any security or financial instrument.</p>
+                  {language === 'fr' ? (<>
+                    <p><sup>1</sup> Toutes les projections financières sont basées sur des données publiques, des références sectorielles et des modèles analytiques institutionnels. Les résultats réels peuvent différer sensiblement.</p>
+                    <p><sup>2</sup> Les estimations d'IRR reflètent les rendements du projet sans effet de levier selon les hypothèses du scénario central. L'IRR equity inclut l'effet de levier au niveau du projet tel que décrit dans la section structure de capital.</p>
+                    <p><sup>3</sup> Les références à l'alignement réglementaire sont analytiques et ne constituent pas un conseil juridique ni des positions réglementaires confirmées d'une autorité.</p>
+                    <p><sup>4</sup> Ce document a été préparé par Senegal Capital Intelligence à des fins d'information et d'analyse uniquement. Il ne constitue pas une sollicitation, une offre ou une recommandation d'achat, de vente ou d'investissement dans un titre ou instrument financier.</p>
+                  </>) : language === 'zh' ? (<>
+                    <p><sup>1</sup> 所有财务预测基于公开数据、行业基准和机构分析模型。实际结果可能存在重大差异。</p>
+                    <p><sup>2</sup> IRR估算反映基准情景假设下的项目无杠杆回报。股权IRR包含资本结构部分所述的项目层面杠杆。</p>
+                    <p><sup>3</sup> 监管对齐引用为分析性质，不代表法律建议或任何机构确认的监管立场。</p>
+                    <p><sup>4</sup> 本文件由塞内加尔资本情报机构仅为信息和分析目的编制。不构成任何证券或金融工具的招揽、要约或买卖建议。</p>
+                  </>) : (<>
+                    <p><sup>1</sup> All financial projections are based on publicly available data, industry benchmarks, and institutional analytical models. Actual outcomes may differ materially.</p>
+                    <p><sup>2</sup> IRR estimates reflect unlevered project returns at base case assumptions. Equity IRR includes project-level leverage as described in the capital stack section.</p>
+                    <p><sup>3</sup> Regulatory alignment references are analytical and do not represent legal advice or confirmed regulatory positions of any authority.</p>
+                    <p><sup>4</sup> This document has been prepared by Senegal Capital Intelligence for informational and analytical purposes only. It does not constitute a solicitation, offer, or recommendation to buy, sell, or invest in any security or financial instrument.</p>
+                  </>)}
                 </div>
                 <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
                   <div>

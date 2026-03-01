@@ -186,6 +186,9 @@ export interface TranslationSet {
     sov1Title: string; sov1Body: string; sov2Title: string; sov2Body: string;
     sov3Title: string; sov3Body: string; sov4Title: string; sov4Body: string;
     sov5Title: string; sov5Body: string;
+    ctaPillar1Title: string; ctaPillar1Desc: string;
+    ctaPillar2Title: string; ctaPillar2Desc: string;
+    ctaPillar3Title: string; ctaPillar3Desc: string;
   };
   // Partnerships page
   partnershipsPage: {
@@ -641,6 +644,9 @@ const translations: Record<Language, TranslationSet> = {
       sov4Body: 'Programmable token structures enable direct revenue sharing with local communities affected by infrastructure development, mining operations, and agricultural commercialization. Smart contracts can automatically distribute a percentage of asset returns to community development funds, local government budgets, and social infrastructure programs — creating a transparent, accountable, and equitable mechanism for ensuring that economic growth translates into broad-based welfare improvement rather than concentrated elite capture.',
       sov5Title: 'Independence & Self-Determined Development',
       sov5Body: 'The ultimate promise of West African tokenization is a development path defined by the region itself — not dictated by external conditionality, foreign monetary policy dependence, or extractive capital arrangements. By building sovereign digital capital market infrastructure, Senegal positions itself as a pioneer of a new model: one where frontier economies leverage technology to achieve financial independence, attract investment on their own terms, and retain the value created by their resources, labor, and strategic geographic position within their own borders and for the benefit of their own citizens.',
+      ctaPillar1Title: 'Financial Independence', ctaPillar1Desc: 'Tokenized assets unlock sovereign capital formation — reducing dependence on external financing and building local wealth pools.',
+      ctaPillar2Title: 'Shared Opportunities', ctaPillar2Desc: 'Fractional ownership democratizes investment — enabling communities, diaspora, and local institutions to participate in national development.',
+      ctaPillar3Title: 'New Development Path', ctaPillar3Desc: 'Digital capital markets create an alternative trajectory — leapfrogging legacy financial infrastructure for faster, more equitable growth.',
     },
     partnershipsPage: {
       headerLabel: 'Institutional Ecosystem',
@@ -1193,6 +1199,9 @@ const translations: Record<Language, TranslationSet> = {
       sov4Body: 'Les structures de tokens programmables permettent le partage direct des revenus avec les communautés locales affectées par le développement d\'infrastructures, les opérations minières et la commercialisation agricole. Les contrats intelligents distribuent automatiquement un pourcentage des rendements aux fonds de développement communautaire et aux budgets des gouvernements locaux — créant un mécanisme transparent et équitable.',
       sov5Title: 'Indépendance & Développement Auto-Déterminé',
       sov5Body: 'La promesse ultime de la tokenisation ouest-africaine est une voie de développement définie par la région elle-même — non dictée par des conditionnalités externes, la dépendance à la politique monétaire étrangère ou des arrangements capitalistiques extractifs. En construisant une infrastructure de marché des capitaux numériques souveraine, le Sénégal se positionne comme pionnier d\'un nouveau modèle où les économies frontières exploitent la technologie pour atteindre l\'indépendance financière.',
+      ctaPillar1Title: 'Indépendance Financière', ctaPillar1Desc: 'Les actifs tokenisés libèrent la formation de capital souverain — réduisant la dépendance au financement externe et construisant des réserves de richesse locales.',
+      ctaPillar2Title: 'Opportunités Partagées', ctaPillar2Desc: 'La propriété fractionnée démocratise l\'investissement — permettant aux communautés, à la diaspora et aux institutions locales de participer au développement national.',
+      ctaPillar3Title: 'Nouvelle Voie de Développement', ctaPillar3Desc: 'Les marchés de capitaux numériques créent une trajectoire alternative — devançant l\'infrastructure financière héritée pour une croissance plus rapide et plus équitable.',
     },
     partnershipsPage: {
       headerLabel: 'Écosystème Institutionnel',
@@ -1738,6 +1747,9 @@ const translations: Record<Language, TranslationSet> = {
       sov4Body: '可编程代币结构使基础设施开发、矿业运营和农业商业化影响到的当地社区能够直接分享收入。智能合约可以自动将资产回报的一定比例分配给社区发展基金、地方政府预算和社会基础设施计划——创造透明、负责任和公平的机制，确保经济增长转化为广泛的福利改善。',
       sov5Title: '独立与自主发展道路',
       sov5Body: '西非代币化的终极承诺是由该地区自身定义的发展道路——不受外部条件约束、不依赖外国货币政策、不受掠夺性资本安排的支配。通过建设主权数字资本市场基础设施，塞内加尔将自己定位为新模式的先驱：前沿经济体利用技术实现金融独立，按自己的条件吸引投资，并将其资源、劳动力和战略地理位置创造的价值留在自己的边界内，造福自己的公民。',
+      ctaPillar1Title: '金融独立', ctaPillar1Desc: '代币化资产释放主权资本形成——减少对外部融资的依赖，构建本地财富池。',
+      ctaPillar2Title: '共享机遇', ctaPillar2Desc: '分额所有权使投资民主化——让社区、侨民和本地机构参与国家发展。',
+      ctaPillar3Title: '全新发展道路', ctaPillar3Desc: '数字资本市场创造替代路径——跨越传统金融基础设施，实现更快速、更公平的增长。',
     },
     partnershipsPage: {
       headerLabel: '机构生态系统',

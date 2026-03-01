@@ -2,6 +2,7 @@ import { Globe2, Shield, TrendingUp, Users, MapPin, BarChart2 } from 'lucide-rea
 import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
+import SEOHead from '@/components/SEOHead';
 
 const WhySenegal = () => {
   const { t } = useLanguage();
@@ -25,6 +26,7 @@ const WhySenegal = () => {
 
   return (
     <div className="min-h-screen pt-16">
+      <SEOHead title="Why Senegal — Investment Case" description="Discover why Senegal is West Africa's premier investment destination — political stability, Atlantic positioning, and ECOWAS gateway status." jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: 'Why Senegal — Investment Case', author: { '@type': 'Organization', name: 'Senegal Capital Intelligence' } }} />
       {/* Header */}
       <section className="py-24 bg-atlantic-900">
         <div className="container mx-auto px-4">

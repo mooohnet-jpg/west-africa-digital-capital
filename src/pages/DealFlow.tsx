@@ -8,6 +8,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
+import SEOHead from '@/components/SEOHead';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { localizeDealContent, translateDealSector, translateDealStatus } from '@/lib/deal-localization';
@@ -236,6 +237,7 @@ const DealFlow = () => {
 
   return (
     <div className="min-h-screen pt-16">
+      <SEOHead title="Deal Flow — Active Transactions" description="Institutional deal flow for Senegal and ECOWAS — active infrastructure, energy, mining, and fintech transactions with sovereign alignment." jsonLd={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Deal Flow' }} />
       {/* Header */}
       <section className="py-24 bg-atlantic-900 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 30% 50%, hsl(38,62%,52%) 0%, transparent 60%)' }} />
