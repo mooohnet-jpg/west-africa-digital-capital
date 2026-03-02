@@ -177,26 +177,26 @@ const Navbar = () => {
                   {userOpen && (
                     <div className="absolute right-0 top-full mt-2 w-52 bg-atlantic-800 border border-sand-200/10 rounded shadow-xl overflow-hidden z-50">
                       <div className="px-4 py-3 border-b border-sand-200/10">
-                        <p className="label-caps text-accent text-[0.55rem] mb-0.5">Authenticated</p>
+                        <p className="label-caps text-accent text-[0.55rem] mb-0.5">{t.nav.authenticated}</p>
                         <p className="text-sand-300 text-xs truncate">{user.email}</p>
                       </div>
                       <Link
                         to="/portal"
                         className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-sand-200 hover:bg-atlantic-700 hover:text-sand-50 transition-colors"
                       >
-                        My Portal
+                        {t.nav.myPortal}
                       </Link>
                       <Link
                         to="/deal-flow"
                         className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-sand-200 hover:bg-atlantic-700 hover:text-sand-50 transition-colors"
                       >
-                        Deal Flow Intelligence
+                        {t.nav.dealFlowIntelligence}
                       </Link>
                       <Link
                         to="/report"
                         className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-sand-200 hover:bg-atlantic-700 hover:text-sand-50 transition-colors"
                       >
-                        Premium Reports
+                        {t.nav.premiumReports}
                       </Link>
                       {isAdmin && (
                         <Link
@@ -218,7 +218,7 @@ const Navbar = () => {
                           className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-400 hover:bg-red-950/30 transition-colors"
                         >
                           <LogOut size={13} />
-                          Sign Out
+                          {t.nav.signOut}
                         </button>
                       </div>
                     </div>
@@ -287,8 +287,8 @@ const Navbar = () => {
             {!loading && (
               user ? (
                 <div className="space-y-2 mt-3">
-                  <Link to="/portal" className="flex items-center justify-center gap-2 px-4 py-3 border border-primary/30 text-sand-200 text-sm font-medium rounded">
-                    My Portal
+                   <Link to="/portal" className="flex items-center justify-center gap-2 px-4 py-3 border border-primary/30 text-sand-200 text-sm font-medium rounded">
+                    {t.nav.myPortal}
                   </Link>
                   {isAdmin && (
                     <Link to="/admin" className="flex items-center justify-center gap-2 px-4 py-3 border border-accent/30 text-accent text-sm font-medium rounded">
@@ -301,7 +301,7 @@ const Navbar = () => {
                     className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-red-500/30 text-red-400 text-sm font-medium rounded"
                   >
                     <LogOut size={14} />
-                    Sign Out
+                    {t.nav.signOut}
                   </button>
                 </div>
               ) : (

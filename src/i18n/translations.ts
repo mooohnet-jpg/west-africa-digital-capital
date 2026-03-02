@@ -12,6 +12,11 @@ export interface TranslationSet {
     leadership: string;
     login: string;
     signIn: string;
+    myPortal: string;
+    dealFlowIntelligence: string;
+    premiumReports: string;
+    signOut: string;
+    authenticated: string;
   };
   // Hero
   hero: {
@@ -406,6 +411,8 @@ const translations: Record<Language, TranslationSet> = {
       home: 'Home', whySenegal: 'Why Senegal', sectors: 'Sectors', rwa: 'RWA & Digital',
       partnerships: 'Partnerships', insights: 'Insights', leadership: 'Leadership',
       login: 'Login', signIn: 'Sign In',
+      myPortal: 'My Portal', dealFlowIntelligence: 'Deal Flow Intelligence',
+      premiumReports: 'Premium Reports', signOut: 'Sign Out', authenticated: 'Authenticated',
     },
     hero: {
       kicker: 'Sovereign-Grade Investment Intelligence',
@@ -961,6 +968,8 @@ const translations: Record<Language, TranslationSet> = {
       home: 'Accueil', whySenegal: 'Pourquoi le Sénégal', sectors: 'Secteurs', rwa: 'ARR & Numérique',
       partnerships: 'Partenariats', insights: 'Analyses', leadership: 'Leadership',
       login: 'Connexion', signIn: 'Se connecter',
+      myPortal: 'Mon Portail', dealFlowIntelligence: 'Intelligence Deal Flow',
+      premiumReports: 'Rapports Premium', signOut: 'Déconnexion', authenticated: 'Authentifié',
     },
     hero: {
       kicker: 'Intelligence d\'Investissement Souverain',
@@ -1516,6 +1525,8 @@ const translations: Record<Language, TranslationSet> = {
       home: '首页', whySenegal: '为何选择塞内加尔', sectors: '战略行业', rwa: '实物资产与数字化',
       partnerships: '机构合作', insights: '深度研究', leadership: '领导力',
       login: '登录', signIn: '登录系统',
+      myPortal: '我的门户', dealFlowIntelligence: '交易流情报',
+      premiumReports: '高级报告', signOut: '退出登录', authenticated: '已认证',
     },
     hero: {
       kicker: '主权级投资情报',

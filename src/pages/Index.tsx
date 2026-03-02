@@ -52,10 +52,12 @@ const Index = () => {
                 {t.hero.cta}
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link to="/login" className="inline-flex items-center gap-2 px-7 py-3.5 border border-sand-200/40 text-sand-200 font-medium text-sm rounded hover:border-accent/60 hover:text-accent transition-colors">
-                <Shield size={14} />
-                {t.hero.ctaSecondary}
-              </Link>
+              {!user && (
+                <Link to="/login" className="inline-flex items-center gap-2 px-7 py-3.5 border border-sand-200/40 text-sand-200 font-medium text-sm rounded hover:border-accent/60 hover:text-accent transition-colors">
+                  <Shield size={14} />
+                  {t.hero.ctaSecondary}
+                </Link>
+              )}
             </div>
           </div>
           <div className="mt-16 grid grid-cols-3 gap-4 max-w-xl animate-fade-in-up animate-delay-500">

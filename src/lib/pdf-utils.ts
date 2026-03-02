@@ -7,99 +7,111 @@ export async function downloadPdfFromElement(
 ): Promise<void> {
   const A4_WIDTH_MM = 210;
   const A4_HEIGHT_MM = 297;
+  const MARGIN_MM = 0;
+  const CONTENT_WIDTH_MM = A4_WIDTH_MM - MARGIN_MM * 2;
+  const SECTION_GAP_MM = 2;
 
-  // Force consistent text rendering before capture
+  // Inject rendering stabilization styles
   const style = document.createElement('style');
   style.textContent = `
     [data-pdf-rendering] * {
-      word-spacing: 0px !important;
-      letter-spacing: 0px !important;
-      text-rendering: geometricPrecision !important;
+      word-spacing: normal !important;
+      letter-spacing: normal !important;
+      text-rendering: optimizeLegibility !important;
       -webkit-font-smoothing: antialiased !important;
-      font-kerning: none !important;
-      text-size-adjust: none !important;
-      -webkit-text-size-adjust: none !important;
-    }
-    [data-pdf-rendering] p,
-    [data-pdf-rendering] span,
-    [data-pdf-rendering] td,
-    [data-pdf-rendering] th,
-    [data-pdf-rendering] li,
-    [data-pdf-rendering] div,
-    [data-pdf-rendering] h1,
-    [data-pdf-rendering] h2,
-    [data-pdf-rendering] h3,
-    [data-pdf-rendering] h4,
-    [data-pdf-rendering] h5,
-    [data-pdf-rendering] h6 {
-      word-spacing: 0px !important;
-      letter-spacing: 0px !important;
+      font-kerning: auto !important;
+      text-size-adjust: 100% !important;
+      -webkit-text-size-adjust: 100% !important;
     }
   `;
   document.head.appendChild(style);
   element.setAttribute('data-pdf-rendering', 'true');
 
-  // Small delay to let styles apply
-  await new Promise(r => setTimeout(r, 200));
+  // Let styles apply
+  await new Promise(r => setTimeout(r, 300));
 
   try {
-    const canvas = await html2canvas(element, {
-      scale: 2,
-      useCORS: true,
-      logging: false,
-      allowTaint: true,
-      backgroundColor: '#ffffff',
-      width: element.scrollWidth,
-      height: element.scrollHeight,
-      windowWidth: element.scrollWidth,
-      windowHeight: element.scrollHeight,
-    });
+    // Gather sections — if data-pdf-section markers exist, use them; otherwise full element
+    const sectionEls = Array.from(
+      element.querySelectorAll('[data-pdf-section]')
+    ) as HTMLElement[];
 
-    const imgWidth = A4_WIDTH_MM;
-    const imgHeight = (canvas.height * imgWidth) / canvas.width;
-    const pageHeight = A4_HEIGHT_MM;
+    const sections = sectionEls.length > 0 ? sectionEls : [element];
 
-    const pdf = new jsPDF('p', 'mm', 'a4');
-
-    let heightLeft = imgHeight;
-    let position = 0;
-
-    // Render pages by slicing the canvas
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    let currentY = MARGIN_MM;
     let pageIndex = 0;
-    while (heightLeft > 0) {
-      if (pageIndex > 0) {
+
+    for (let i = 0; i < sections.length; i++) {
+      const section = sections[i];
+
+      const canvas = await html2canvas(section, {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        allowTaint: true,
+        backgroundColor: null,
+        width: section.scrollWidth,
+        height: section.scrollHeight,
+        windowWidth: element.scrollWidth,
+      });
+
+      const scaleFactor = CONTENT_WIDTH_MM / (canvas.width / 2);
+      const heightMM = (canvas.height / 2) * scaleFactor;
+
+      // Check if section fits on current page
+      const remainingSpace = A4_HEIGHT_MM - MARGIN_MM - currentY;
+      if (heightMM > remainingSpace && currentY > MARGIN_MM) {
         pdf.addPage();
+        pageIndex++;
+        currentY = MARGIN_MM;
       }
 
-      // Calculate the portion of the canvas for this page
-      const sourceY = pageIndex * (canvas.height * (pageHeight / imgHeight));
-      const sourceHeight = Math.min(
-        canvas.height * (pageHeight / imgHeight),
-        canvas.height - sourceY
-      );
+      // If section is taller than a full page, tile it across pages
+      if (heightMM > A4_HEIGHT_MM - MARGIN_MM * 2) {
+        const maxContentHeight = A4_HEIGHT_MM - MARGIN_MM * 2;
+        const totalSourcePx = canvas.height;
+        let sourceY = 0;
 
-      if (sourceHeight <= 0) break;
+        while (sourceY < totalSourcePx) {
+          if (currentY > MARGIN_MM) {
+            pdf.addPage();
+            pageIndex++;
+            currentY = MARGIN_MM;
+          }
 
-      // Create a page-sized canvas
-      const pageCanvas = document.createElement('canvas');
-      pageCanvas.width = canvas.width;
-      pageCanvas.height = sourceHeight;
-      const ctx = pageCanvas.getContext('2d');
-      if (!ctx) break;
+          const availableMM = maxContentHeight;
+          const sliceHeightPx = Math.min(
+            (availableMM / scaleFactor) * 2,
+            totalSourcePx - sourceY
+          );
+          const sliceHeightMM = (sliceHeightPx / 2) * scaleFactor;
 
-      ctx.drawImage(
-        canvas,
-        0, sourceY, canvas.width, sourceHeight,
-        0, 0, canvas.width, sourceHeight
-      );
+          if (sliceHeightPx <= 0) break;
 
-      const pageImgData = pageCanvas.toDataURL('image/png');
-      const pageImgHeight = (sourceHeight * imgWidth) / canvas.width;
+          const pageCanvas = document.createElement('canvas');
+          pageCanvas.width = canvas.width;
+          pageCanvas.height = sliceHeightPx;
+          const ctx = pageCanvas.getContext('2d');
+          if (!ctx) break;
 
-      pdf.addImage(pageImgData, 'PNG', 0, 0, imgWidth, pageImgHeight);
+          ctx.drawImage(
+            canvas,
+            0, sourceY, canvas.width, sliceHeightPx,
+            0, 0, canvas.width, sliceHeightPx
+          );
 
-      heightLeft -= pageHeight;
-      pageIndex++;
+          const imgData = pageCanvas.toDataURL('image/png');
+          pdf.addImage(imgData, 'PNG', MARGIN_MM, currentY, CONTENT_WIDTH_MM, sliceHeightMM);
+
+          sourceY += sliceHeightPx;
+          currentY = MARGIN_MM + sliceHeightMM;
+        }
+      } else {
+        const imgData = canvas.toDataURL('image/png');
+        pdf.addImage(imgData, 'PNG', MARGIN_MM, currentY, CONTENT_WIDTH_MM, heightMM);
+        currentY += heightMM + SECTION_GAP_MM;
+      }
     }
 
     pdf.save(filename);
