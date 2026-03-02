@@ -128,7 +128,7 @@ const SolarPdf = () => {
     <div className="min-h-screen bg-muted/60 pt-16">
       <div className="print:hidden bg-atlantic-900 border-b border-sand-200/10 py-3">
         <div className="container mx-auto px-4 flex items-center justify-between">
-          <Link to="/rwa-digital" className="inline-flex items-center gap-2 text-sand-400 hover:text-sand-200 text-sm transition-colors">
+          <Link to="/rwa-digital" className="inline-flex items-center gap-2 text-sand-200 text-sm transition-colors hover:text-accent">
             <ArrowLeft size={14} /> {labels.back}
           </Link>
           <div className="flex items-center gap-3">
