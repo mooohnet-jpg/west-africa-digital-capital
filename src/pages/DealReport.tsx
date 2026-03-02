@@ -242,7 +242,7 @@ const DealReport = () => {
       <div ref={contentRef} className="max-w-4xl mx-auto my-8 print:my-0 print:max-w-none shadow-2xl print:shadow-none">
 
         {/* ===== COVER PAGE ===== */}
-        <div className="bg-atlantic-900 min-h-[700px] sm:min-h-[900px] print:min-h-screen flex flex-col justify-between p-6 sm:p-16 print:p-12 relative overflow-hidden">
+        <div data-pdf-section className="bg-atlantic-900 min-h-[700px] sm:min-h-[900px] print:min-h-screen flex flex-col justify-between p-6 sm:p-16 print:p-12 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 70% 30%, hsl(38,62%,52%) 0%, transparent 50%), radial-gradient(circle at 20% 80%, hsl(155,45%,30%) 0%, transparent 40%)' }} />
 
           <div className="relative z-10">
@@ -312,7 +312,7 @@ const DealReport = () => {
           <div className="px-4 sm:px-16 print:px-12 py-12 space-y-12">
 
             {/* Executive Summary */}
-            <section>
+            <section data-pdf-section>
               <div className="flex items-center gap-3 mb-5">
                 <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{rl.section1}</span>
               </div>
@@ -343,7 +343,7 @@ const DealReport = () => {
             <div className="section-divider" />
 
             {/* Capital Stack */}
-            <section>
+            <section data-pdf-section>
               <div className="flex items-center gap-3 mb-5">
                 <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{rl.section2}</span>
               </div>
@@ -407,7 +407,7 @@ const DealReport = () => {
             <div className="section-divider" />
 
             {/* Risk Matrix */}
-            <section>
+            <section data-pdf-section>
               <div className="flex items-center gap-3 mb-5">
                 <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{rl.section3}</span>
               </div>
@@ -435,7 +435,7 @@ const DealReport = () => {
             <div className="section-divider" />
 
             {/* Institutional Alignment */}
-            <section>
+            <section data-pdf-section>
               <div className="flex items-center gap-3 mb-5">
                 <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{rl.section4}</span>
               </div>
@@ -463,7 +463,7 @@ const DealReport = () => {
             <div className="section-divider" />
 
             {/* Footnotes */}
-            <section className="pt-4">
+            <section data-pdf-section className="pt-4">
               <div className="border-t border-border pt-6">
                 <p className="label-caps text-muted-foreground text-[0.6rem] mb-4">{rl.footnotes}</p>
                 <div className="space-y-2 text-[0.7rem] text-muted-foreground leading-relaxed">
