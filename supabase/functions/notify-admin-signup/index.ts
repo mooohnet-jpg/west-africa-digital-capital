@@ -6,12 +6,44 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function validateSignupInput(data: unknown): { valid: true; data: { fullName: string; institution: string; email: string } } | { valid: false; error: string } {
+  if (!data || typeof data !== 'object') return { valid: false, error: 'Invalid request body' };
+  const d = data as Record<string, unknown>;
+
+  const fullName = String(d.fullName ?? '').trim().slice(0, 200);
+  const institution = String(d.institution ?? '').trim().slice(0, 200);
+  const email = String(d.email ?? '').trim().slice(0, 255);
+
+  if (!email) return { valid: false, error: 'Email is required' };
+
+  // Basic email format check
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return { valid: false, error: 'Invalid email format' };
+  }
+
+  // Check for email header injection
+  if (/[\r\n]/.test(email) || /[\r\n]/.test(fullName) || /[\r\n]/.test(institution)) {
+    return { valid: false, error: 'Invalid characters in input' };
+  }
+
+  return { valid: true, data: { fullName, institution, email } };
+}
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Auth check
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
@@ -45,7 +77,20 @@ serve(async (req) => {
       });
     }
 
-    const { fullName, institution, email } = await req.json();
+    const rawBody = await req.json();
+    const validation = validateSignupInput(rawBody);
+    if (!validation.valid) {
+      return new Response(JSON.stringify({ error: validation.error }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const { fullName, institution, email } = validation.data;
+
+    // Escape all user input before embedding in HTML
+    const safeFullName = escapeHtml(fullName || 'Not provided');
+    const safeInstitution = escapeHtml(institution || 'Not provided');
+    const safeEmail = escapeHtml(email);
 
     const htmlBody = `
 <!DOCTYPE html>
@@ -76,11 +121,11 @@ serve(async (req) => {
       <span class="badge">Pending Review</span>
       <br/><br/>
       <div class="label">Full Name</div>
-      <div class="value">${fullName || 'Not provided'}</div>
+      <div class="value">${safeFullName}</div>
       <div class="label">Institution</div>
-      <div class="value">${institution || 'Not provided'}</div>
+      <div class="value">${safeInstitution}</div>
       <div class="label">Email Address</div>
-      <div class="value">${email}</div>
+      <div class="value">${safeEmail}</div>
       <div class="label">Requested At</div>
       <div class="value">${new Date().toLocaleString('en-GB', { timeZone: 'Africa/Dakar', dateStyle: 'full', timeStyle: 'short' })} (Dakar)</div>
       <a class="cta" href="https://west-africa-digital-capital.lovable.app/admin">Review in Admin Dashboard →</a>
@@ -102,7 +147,7 @@ serve(async (req) => {
       body: JSON.stringify({
         from: 'Senegal Capital <notifications@resend.dev>',
         to: ['thanksfromcarlo@gmail.com'],
-        subject: `New Access Request: ${fullName || email} — ${institution || 'Unknown Institution'}`,
+        subject: `New Access Request: ${safeFullName} — ${safeInstitution || 'Unknown Institution'}`,
         html: htmlBody,
       }),
     });
