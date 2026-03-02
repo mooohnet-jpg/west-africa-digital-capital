@@ -6,12 +6,38 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+function validateProposalInput(data: unknown): { valid: true; data: Record<string, string> } | { valid: false; error: string } {
+  if (!data || typeof data !== 'object') return { valid: false, error: 'Invalid request body' };
+  const d = data as Record<string, unknown>;
+  
+  const title = String(d.title ?? '').trim().slice(0, 200);
+  const sector = String(d.sector ?? '').trim().slice(0, 100);
+  const country = String(d.country ?? '').trim().slice(0, 100);
+  const summary = String(d.summary ?? '').trim().slice(0, 2000);
+  const detailed_description = String(d.detailed_description ?? '').trim().slice(0, 5000);
+  const capital_requirement = String(d.capital_requirement ?? '').trim().slice(0, 100);
+  const target_return = String(d.target_return ?? '').trim().slice(0, 100);
+  const timeline = String(d.timeline ?? '').trim().slice(0, 200);
+  const proposal_type = String(d.proposal_type ?? '').trim().slice(0, 50);
+
+  if (!title) return { valid: false, error: 'Title is required' };
+  if (!sector) return { valid: false, error: 'Sector is required' };
+  if (!country) return { valid: false, error: 'Country is required' };
+  if (!summary) return { valid: false, error: 'Summary is required' };
+
+  const validTypes = ['deal', 'tender', 'partnership', 'infrastructure'];
+  if (proposal_type && !validTypes.includes(proposal_type)) {
+    return { valid: false, error: 'Invalid proposal type' };
+  }
+
+  return { valid: true, data: { title, sector, country, summary, detailed_description, capital_requirement, target_return, timeline, proposal_type } };
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Auth check
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
@@ -36,7 +62,16 @@ serve(async (req) => {
   }
 
   try {
-    const { title, sector, country, summary, detailed_description, capital_requirement, target_return, timeline, proposal_type } = await req.json();
+    const rawBody = await req.json();
+    const validation = validateProposalInput(rawBody);
+    if (!validation.valid) {
+      return new Response(JSON.stringify({ error: validation.error }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const { title, sector, country, summary, detailed_description, capital_requirement, target_return, timeline, proposal_type } = validation.data;
+
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!apiKey) throw new Error("Missing LOVABLE_API_KEY");
 
@@ -110,19 +145,13 @@ Return ONLY valid JSON, no markdown or other text.`;
           "Include comparable deal precedents from the ECOWAS region"
         ],
         risk_assessment: {
-          overall_level: "medium",
-          political_risk: "medium",
-          market_risk: "medium",
-          regulatory_risk: "medium",
-          execution_risk: "medium",
-          fx_risk: "medium",
+          overall_level: "medium", political_risk: "medium", market_risk: "medium",
+          regulatory_risk: "medium", execution_risk: "medium", fx_risk: "medium",
           summary: "Standard risk profile for West African investment. Political stability in Senegal is relatively strong. Currency risk mitigated by CFA Franc peg."
         },
         financial_projections: {
-          estimated_irr: "12-18%",
-          estimated_npv: "Requires detailed cash flow analysis",
-          payback_period: "5-7 years",
-          confidence: "low",
+          estimated_irr: "12-18%", estimated_npv: "Requires detailed cash flow analysis",
+          payback_period: "5-7 years", confidence: "low",
           assumptions: "Based on sector averages for West African investments. Detailed financial modeling required."
         },
         sector_context: "Analysis requires more detailed sector data.",

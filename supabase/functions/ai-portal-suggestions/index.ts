@@ -6,12 +6,32 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+function validateSuggestionsInput(data: unknown): { valid: true; data: Record<string, string | number> } | { valid: false; error: string } {
+  if (!data || typeof data !== 'object') return { valid: false, error: 'Invalid request body' };
+  const d = data as Record<string, unknown>;
+
+  const verification_status = String(d.verification_status ?? '').trim().slice(0, 50);
+  const institution = String(d.institution ?? '').trim().slice(0, 200);
+  const inquiry_count = Math.max(0, Math.min(Number(d.inquiry_count) || 0, 99999));
+  const doc_count = Math.max(0, Math.min(Number(d.doc_count) || 0, 99999));
+  const language = String(d.language ?? 'en').trim().slice(0, 5);
+
+  const validStatuses = ['pending', 'verified_institutional', 'rejected', 'under_review', ''];
+  if (verification_status && !validStatuses.includes(verification_status)) {
+    return { valid: false, error: 'Invalid verification status' };
+  }
+
+  const validLanguages = ['en', 'fr', 'zh'];
+  const safeLang = validLanguages.includes(language) ? language : 'en';
+
+  return { valid: true, data: { verification_status, institution, inquiry_count, doc_count, language: safeLang } };
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Auth check
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
@@ -36,7 +56,16 @@ serve(async (req) => {
   }
 
   try {
-    const { verification_status, institution, inquiry_count, doc_count, language } = await req.json();
+    const rawBody = await req.json();
+    const validation = validateSuggestionsInput(rawBody);
+    if (!validation.valid) {
+      return new Response(JSON.stringify({ error: validation.error }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const { verification_status, institution, inquiry_count, doc_count, language } = validation.data;
+
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!apiKey) throw new Error("Missing LOVABLE_API_KEY");
 
