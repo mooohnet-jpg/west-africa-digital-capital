@@ -1,4 +1,4 @@
-import { Lock, Globe, Network, Briefcase, Award, ArrowRight } from 'lucide-react';
+import { Lock, Globe, Briefcase, Award, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useAuth } from '@/hooks/useAuth';
@@ -28,7 +28,6 @@ const Leadership = () => {
 
   const services = [
     { icon: Globe, title: lp.svc1Title, desc: lp.svc1Desc, color: 'primary' },
-    { icon: Network, title: lp.svc2Title, desc: lp.svc2Desc, color: 'secondary' },
     { icon: Briefcase, title: lp.svc3Title, desc: lp.svc3Desc, color: 'accent' },
     { icon: Award, title: lp.svc4Title, desc: lp.svc4Desc, color: 'primary' },
   ];
