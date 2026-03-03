@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Shield, ArrowRight, ArrowLeft, CheckCircle, Building2, User, Target, FileCheck, Send } from 'lucide-react';
+import { Shield, ArrowRight, ArrowLeft, CheckCircle, Building2, User, Target, FileCheck, Send, ChevronDown } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { useLanguage } from '@/i18n/LanguageContext';
@@ -24,6 +24,60 @@ interface FormData {
   ndaAccepted: boolean;
 }
 
+/* ─── Custom Select Dropdown ─── */
+const CustomSelect = ({
+  value,
+  placeholder,
+  options,
+  onChange,
+}: {
+  value: string;
+  placeholder: string;
+  options: string[];
+  onChange: (val: string) => void;
+}) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, []);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        className={`w-full px-4 py-3 text-sm bg-atlantic-800 border rounded text-left flex items-center justify-between transition-all
+          ${open ? 'border-accent/60 ring-1 ring-accent/30' : 'border-sand-200/15'}
+          ${value ? 'text-sand-100' : 'text-sand-500'}`}
+      >
+        <span className="truncate">{value || placeholder}</span>
+        <ChevronDown size={14} className={`text-sand-400 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="absolute z-50 mt-1 w-full bg-atlantic-800 border border-sand-200/20 rounded shadow-lg max-h-60 overflow-y-auto">
+          {options.map(opt => (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => { onChange(opt); setOpen(false); }}
+              className={`w-full text-left px-4 py-2.5 text-sm transition-colors
+                ${opt === value ? 'bg-accent/15 text-accent font-medium' : 'text-sand-300 hover:bg-atlantic-700 hover:text-sand-100'}`}
+            >
+              {opt}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
 const AccessRequest = () => {
   const { signUp } = useAuth();
   const navigate = useNavigate();
@@ -40,6 +94,8 @@ const AccessRequest = () => {
     { num: 4, label: ar.step4, icon: FileCheck },
     { num: 5, label: ar.step5, icon: Send },
   ];
+
+  const HORIZONS = [ar.horizon1, ar.horizon2, ar.horizon3, ar.horizon4];
 
   const [step, setStep] = useState<Step>(1);
   const [submitted, setSubmitted] = useState(false);
@@ -104,9 +160,8 @@ const AccessRequest = () => {
 
   const inputClass = `w-full px-4 py-3 text-sm bg-atlantic-800 border border-sand-200/15 rounded
     focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/30
-    text-sand-100 placeholder-sand-600 transition-all`;
+    text-sand-100 placeholder-sand-500 transition-all`;
 
-  const selectClass = `${inputClass} cursor-pointer appearance-none`;
   const labelClass = 'label-caps text-sand-400 text-[0.65rem] block mb-1.5';
 
   return (
@@ -162,7 +217,7 @@ const AccessRequest = () => {
                           {isDone ? <CheckCircle size={14} /> : <Icon size={14} />}
                         </div>
                         <span className={`mt-1 text-[0.6rem] font-medium whitespace-nowrap
-                          ${isActive ? 'text-accent' : 'text-sand-600'}`}>
+                          ${isActive ? 'text-accent' : 'text-sand-500'}`}>
                           {s.label}
                         </span>
                       </div>
@@ -196,10 +251,12 @@ const AccessRequest = () => {
                     </div>
                     <div>
                       <label className={labelClass}>{ar.instTypeLabel}</label>
-                      <select className={selectClass} value={form.orgType} onChange={e => set('orgType', e.target.value)}>
-                        <option value="">{ar.instTypePlaceholder}</option>
-                        {INSTITUTION_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
-                      </select>
+                      <CustomSelect
+                        value={form.orgType}
+                        placeholder={ar.instTypePlaceholder}
+                        options={INSTITUTION_TYPES}
+                        onChange={val => set('orgType', val)}
+                      />
                     </div>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
@@ -241,16 +298,18 @@ const AccessRequest = () => {
                     </div>
                     <div>
                       <label className={labelClass}>{ar.roleCatLabel}</label>
-                      <select className={selectClass} value={form.role} onChange={e => set('role', e.target.value)}>
-                        <option value="">{ar.roleCatPlaceholder}</option>
-                        {ROLES.map(r => <option key={r} value={r}>{r}</option>)}
-                      </select>
+                      <CustomSelect
+                        value={form.role}
+                        placeholder={ar.roleCatPlaceholder}
+                        options={ROLES}
+                        onChange={val => set('role', val)}
+                      />
                     </div>
                     <div>
                       <label className={labelClass}>{ar.instEmailLabel}</label>
                       <input type="email" className={inputClass} placeholder={ar.instEmailPlaceholder}
                         value={form.email} onChange={e => set('email', e.target.value)} maxLength={255} />
-                      <p className="mt-1 text-[0.7rem] text-sand-600">{ar.instEmailNote}</p>
+                      <p className="mt-1 text-[0.7rem] text-sand-500">{ar.instEmailNote}</p>
                     </div>
                     <div>
                       <label className={labelClass}>{ar.passwordLabel}</label>
@@ -292,14 +351,12 @@ const AccessRequest = () => {
                     </div>
                     <div>
                       <label className={labelClass}>{ar.horizonLabel}</label>
-                      <select className={selectClass} value={form.investmentHorizon}
-                        onChange={e => set('investmentHorizon', e.target.value)}>
-                        <option value="">{ar.horizonPlaceholder}</option>
-                        <option>{ar.horizon1}</option>
-                        <option>{ar.horizon2}</option>
-                        <option>{ar.horizon3}</option>
-                        <option>{ar.horizon4}</option>
-                      </select>
+                      <CustomSelect
+                        value={form.investmentHorizon}
+                        placeholder={ar.horizonPlaceholder}
+                        options={HORIZONS}
+                        onChange={val => set('investmentHorizon', val)}
+                      />
                     </div>
                   </div>
                 )}
@@ -344,7 +401,7 @@ const AccessRequest = () => {
                       </label>
                     </div>
 
-                    <p className="text-[0.7rem] text-sand-600 border-t border-sand-200/10 pt-4">{ar.complianceNote}</p>
+                    <p className="text-[0.7rem] text-sand-500 border-t border-sand-200/10 pt-4">{ar.complianceNote}</p>
                   </div>
                 )}
 
@@ -402,7 +459,7 @@ const AccessRequest = () => {
               </div>
 
               <div className="mt-6 text-center">
-                <span className="text-sand-600 text-sm">{ar.alreadyHaveAccess} </span>
+                <span className="text-sand-500 text-sm">{ar.alreadyHaveAccess} </span>
                 <Link to="/login" className="text-accent text-sm hover:text-accent-light transition-colors font-medium">
                   {ar.signInLink}
                 </Link>

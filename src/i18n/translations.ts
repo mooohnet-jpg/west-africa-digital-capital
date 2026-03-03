@@ -513,7 +513,7 @@ const translations: Record<Language, TranslationSet> = {
     footer: {
       tagline: 'Senegal Capital Intelligence — Sovereign-Grade Investment Research',
       disclaimer: 'This platform provides analytical and informational content for institutional audiences. Nothing herein constitutes financial, legal, or investment advice. All regulatory references are conceptual.',
-      copyright: '© 2025 Senegal Capital Intelligence. All rights reserved.',
+      copyright: '© 2026 Senegal Capital Intelligence. All rights reserved.',
       platformLabel: 'Platform', intelligenceLabel: 'Intelligence Portal',
       linkHome: 'Home', linkWhySenegal: 'Why Senegal', linkSectors: 'Strategic Sectors', linkRwa: 'RWA & Digital', linkPartnerships: 'Partnerships', linkLeadership: 'Leadership',
       intelDealFlow: 'Deal Flow Intelligence', intelRwaModels: 'RWA Structuring Models', intelDigitalSettlement: 'Digital Settlement Framework', intelDossiers: 'Investor Dossiers', intelPremiumReports: 'Premium Reports',
@@ -792,7 +792,7 @@ const translations: Record<Language, TranslationSet> = {
       svc1Title: 'Market Entry Strategy', svc1Desc: 'From regulatory navigation to partner identification and institutional stakeholder mapping — comprehensive market entry architecture for first-time investors in West Africa.',
       svc2Title: 'Deal Origination & Structuring', svc2Desc: 'PPP bid advisory, JV structuring, Sukuk issuance support, and blended finance arrangement with IFC, AfDB, and bilateral DFIs.',
       svc3Title: 'Institutional Relations', svc3Desc: 'Direct engagement with APIX, Ministries of Finance and Infrastructure, and senior officials across ECOWAS member states.',
-      svc4Title: 'Investor Representation', svc4Desc: 'On-the-ground representation for international investors in Hong Kong, Singapore, and Geneva — navigating due diligence and regulatory approvals.',
+      svc4Title: 'Investor Representation', svc4Desc: 'On-the-ground representation for international investors in Hong Kong, Singapore, and China — navigating due diligence and regulatory approvals.',
     },
     dealFlowPage: {
       headerLabel: 'Premium Intelligence', headerTitle: 'Deal Flow Intelligence',
@@ -1070,7 +1070,7 @@ const translations: Record<Language, TranslationSet> = {
     footer: {
       tagline: 'Sénégal Capital Intelligence — Recherche d\'Investissement Souverain',
       disclaimer: 'Cette plateforme fournit un contenu analytique et informatif pour les publics institutionnels. Rien ici ne constitue un conseil financier, juridique ou en investissement.',
-      copyright: '© 2025 Sénégal Capital Intelligence. Tous droits réservés.',
+      copyright: '© 2026 Sénégal Capital Intelligence. Tous droits réservés.',
       platformLabel: 'Plateforme', intelligenceLabel: 'Portail d\'Intelligence',
       linkHome: 'Accueil', linkWhySenegal: 'Pourquoi le Sénégal', linkSectors: 'Secteurs Stratégiques', linkRwa: 'ARR & Numérique', linkPartnerships: 'Partenariats', linkLeadership: 'Leadership',
       intelDealFlow: 'Intelligence Transactionnelle', intelRwaModels: 'Modèles de Structuration ARR', intelDigitalSettlement: 'Cadre de Règlement Numérique', intelDossiers: 'Dossiers Investisseurs', intelPremiumReports: 'Rapports Premium',
@@ -1349,7 +1349,7 @@ const translations: Record<Language, TranslationSet> = {
       svc1Title: 'Stratégie d\'Entrée sur le Marché', svc1Desc: 'De la navigation réglementaire à l\'identification de partenaires et la cartographie des parties prenantes institutionnelles — architecture complète d\'entrée sur le marché pour les investisseurs en Afrique de l\'Ouest.',
       svc2Title: 'Origination & Structuration de Transactions', svc2Desc: 'Conseil en appels d\'offres PPP, structuration de JV, soutien à l\'émission de Sukuk et arrangement de finance mixte avec l\'IFC, la BAD et les IFD bilatérales.',
       svc3Title: 'Relations Institutionnelles', svc3Desc: 'Engagement direct avec l\'APIX, les Ministères des Finances et des Infrastructures, et les hauts responsables des États membres de la CEDEAO.',
-      svc4Title: 'Représentation des Investisseurs', svc4Desc: 'Représentation sur le terrain pour les investisseurs internationaux à Hong Kong, Singapour et Genève — navigation dans la due diligence et les approbations réglementaires.',
+      svc4Title: 'Représentation des Investisseurs', svc4Desc: 'Représentation sur le terrain pour les investisseurs internationaux à Hong Kong, Singapour et en Chine — navigation dans la due diligence et les approbations réglementaires.',
     },
     dealFlowPage: {
       headerLabel: 'Intelligence Premium', headerTitle: 'Intelligence sur les Flux de Transactions',
@@ -1626,7 +1626,7 @@ const translations: Record<Language, TranslationSet> = {
     footer: {
       tagline: '塞内加尔资本情报——主权级投资研究',
       disclaimer: '本平台为机构受众提供分析和信息内容。本文不构成任何财务、法律或投资建议。',
-      copyright: '© 2025 塞内加尔资本情报。保留所有权利。',
+      copyright: '© 2026 塞内加尔资本情报。保留所有权利。',
       platformLabel: '平台', intelligenceLabel: '情报门户',
       linkHome: '首页', linkWhySenegal: '为何选择塞内加尔', linkSectors: '战略行业', linkRwa: '实物资产与数字化', linkPartnerships: '机构合作', linkLeadership: '领导力',
       intelDealFlow: '交易流情报', intelRwaModels: '实物资产结构化模型', intelDigitalSettlement: '数字结算框架', intelDossiers: '投资者档案', intelPremiumReports: '高级报告',
@@ -1899,7 +1899,7 @@ const translations: Record<Language, TranslationSet> = {
       svc1Title: '市场进入战略', svc1Desc: '从监管导航到合作伙伴识别和机构利益相关者映射——为西非首次投资者提供全面的市场进入架构。',
       svc2Title: '交易发起与结构化', svc2Desc: 'PPP投标咨询、合资结构化、Sukuk发行支持，以及与IFC、非洲开发银行和双边开发金融机构的混合融资安排。',
       svc3Title: '机构关系', svc3Desc: '与APIX、财政部和基础设施部以及西非经共体成员国高级官员的直接接触。',
-      svc4Title: '投资者代表', svc4Desc: '为香港、新加坡和日内瓦的国际投资者提供实地代表——协助尽职调查和监管审批。',
+      svc4Title: '投资者代表', svc4Desc: '为香港、新加坡和中国的国际投资者提供实地代表——协助尽职调查和监管审批。',
     },
     dealFlowPage: {
       headerLabel: '高级情报', headerTitle: '交易流情报',
