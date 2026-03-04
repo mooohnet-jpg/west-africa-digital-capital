@@ -186,7 +186,7 @@ const SolarPdf = () => {
 
         {/* BODY */}
         <div className="bg-white">
-          <div className="bg-muted/50 border-b border-border px-16 py-5 flex items-center justify-between">
+          <div data-pdf-section className="bg-muted/50 border-b border-border px-16 py-5 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="h-4 w-1 bg-yellow-500 rounded-full" />
               <span className="label-caps text-muted-foreground text-[0.6rem]">Senegal Capital Intelligence · {REPORT_NUMBER}</span>
@@ -407,7 +407,7 @@ const SolarPdf = () => {
             <div className="section-divider" />
 
             {/* Footnotes */}
-            <section className="pt-4">
+            <section data-pdf-section className="pt-4">
               <div className="border-t border-border pt-6">
                 <p className="label-caps text-muted-foreground text-[0.6rem] mb-4">
                   {language === 'fr' ? 'Notes & Avertissements' : language === 'zh' ? '注释与免责声明' : 'Footnotes & Disclaimers'}

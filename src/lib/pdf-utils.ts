@@ -7,6 +7,7 @@ import { jsPDF } from 'jspdf';
  * 2. Captures each [data-pdf-section] separately to avoid page-break cuts
  * 3. Falls back to full-element capture if no sections are marked
  * 4. Applies text-stabilization CSS to prevent spacing artifacts
+ * 5. Properly handles bottom margins and large section tiling
  */
 export async function downloadPdfFromElement(
   element: HTMLElement,
@@ -80,6 +81,7 @@ export async function downloadPdfFromElement(
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
     let currentY = MARGIN_MM;
     let isFirstImage = true;
+    const maxPageContent = A4_HEIGHT_MM - MARGIN_MM * 2;
 
     for (const section of targets) {
       const canvas = await html2canvas(section, {
@@ -100,7 +102,6 @@ export async function downloadPdfFromElement(
       const imgHeightPx = canvas.height / SCALE;
       const scaleFactor = CONTENT_WIDTH_MM / imgWidthPx;
       const sectionHeightMM = imgHeightPx * scaleFactor;
-      const maxPageContent = A4_HEIGHT_MM - MARGIN_MM * 2;
 
       const imgData = canvas.toDataURL('image/png');
 
@@ -114,18 +115,11 @@ export async function downloadPdfFromElement(
           currentY = MARGIN_MM;
         }
 
-        if (!isFirstImage && currentY === MARGIN_MM) {
-          // Already on fresh page
-        } else if (isFirstImage) {
-          // First image goes on first page
-        }
-
         pdf.addImage(imgData, 'PNG', MARGIN_MM, currentY, CONTENT_WIDTH_MM, sectionHeightMM);
         currentY += sectionHeightMM + SECTION_GAP_MM;
         isFirstImage = false;
       } else {
         // Section is taller than one page — tile it across multiple pages
-        // Start on a fresh page for large sections
         if (!isFirstImage && currentY > MARGIN_MM) {
           pdf.addPage();
           currentY = MARGIN_MM;
@@ -133,9 +127,10 @@ export async function downloadPdfFromElement(
 
         const totalSourcePx = canvas.height;
         let sourceY = 0;
+        let isFirstSlice = true;
 
         while (sourceY < totalSourcePx) {
-          if (sourceY > 0) {
+          if (!isFirstSlice) {
             pdf.addPage();
             currentY = MARGIN_MM;
           }
@@ -157,6 +152,8 @@ export async function downloadPdfFromElement(
           const ctx = pageCanvas.getContext('2d');
           if (!ctx) break;
 
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
           ctx.drawImage(
             canvas,
             0, sourceY, canvas.width, sliceHeightPx,
@@ -168,6 +165,7 @@ export async function downloadPdfFromElement(
 
           sourceY += sliceHeightPx;
           currentY = MARGIN_MM + sliceHeightMM;
+          isFirstSlice = false;
         }
 
         isFirstImage = false;
@@ -176,7 +174,6 @@ export async function downloadPdfFromElement(
 
     pdf.save(filename);
   } finally {
-    // Clean up off-screen container
     document.body.removeChild(offscreen);
   }
 }
