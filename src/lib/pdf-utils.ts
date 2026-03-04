@@ -7,7 +7,8 @@ import { jsPDF } from 'jspdf';
  * 2. Captures each [data-pdf-section] separately to avoid page-break cuts
  * 3. Falls back to full-element capture if no sections are marked
  * 4. Applies text-stabilization CSS to prevent spacing artifacts
- * 5. Properly handles bottom margins and large section tiling
+ * 5. Uses JPEG compression to avoid data URI size limits
+ * 6. Adds proper bottom margins and spacing between sections
  */
 export async function downloadPdfFromElement(
   element: HTMLElement,
@@ -15,11 +16,12 @@ export async function downloadPdfFromElement(
 ): Promise<void> {
   const A4_WIDTH_MM = 210;
   const A4_HEIGHT_MM = 297;
-  const MARGIN_MM = 10;
+  const MARGIN_MM = 15;
   const CONTENT_WIDTH_MM = A4_WIDTH_MM - MARGIN_MM * 2;
-  const SECTION_GAP_MM = 3;
+  const SECTION_GAP_MM = 5;
   const RENDER_WIDTH_PX = 794; // A4 at 96 DPI
   const SCALE = 2;
+  const BOTTOM_PADDING_MM = 8; // Extra padding after the very last section
 
   // 1. Create off-screen container with fixed width
   const offscreen = document.createElement('div');
@@ -60,7 +62,7 @@ export async function downloadPdfFromElement(
   clone.prepend(style);
 
   // Let layout settle
-  await new Promise(r => setTimeout(r, 500));
+  await new Promise(r => setTimeout(r, 600));
 
   try {
     // 4. Gather sections
@@ -83,7 +85,10 @@ export async function downloadPdfFromElement(
     let isFirstImage = true;
     const maxPageContent = A4_HEIGHT_MM - MARGIN_MM * 2;
 
-    for (const section of targets) {
+    for (let idx = 0; idx < targets.length; idx++) {
+      const section = targets[idx];
+      const isLastSection = idx === targets.length - 1;
+      
       const canvas = await html2canvas(section, {
         scale: SCALE,
         useCORS: true,
@@ -103,7 +108,11 @@ export async function downloadPdfFromElement(
       const scaleFactor = CONTENT_WIDTH_MM / imgWidthPx;
       const sectionHeightMM = imgHeightPx * scaleFactor;
 
-      const imgData = canvas.toDataURL('image/png');
+      // Use JPEG to avoid data URI size limits on large documents
+      const imgData = canvas.toDataURL('image/jpeg', 0.92);
+
+      // Calculate effective gap: last section gets extra bottom padding
+      const gapAfter = isLastSection ? BOTTOM_PADDING_MM : SECTION_GAP_MM;
 
       // If the section fits within one page height
       if (sectionHeightMM <= maxPageContent) {
@@ -115,8 +124,8 @@ export async function downloadPdfFromElement(
           currentY = MARGIN_MM;
         }
 
-        pdf.addImage(imgData, 'PNG', MARGIN_MM, currentY, CONTENT_WIDTH_MM, sectionHeightMM);
-        currentY += sectionHeightMM + SECTION_GAP_MM;
+        pdf.addImage(imgData, 'JPEG', MARGIN_MM, currentY, CONTENT_WIDTH_MM, sectionHeightMM);
+        currentY += sectionHeightMM + gapAfter;
         isFirstImage = false;
       } else {
         // Section is taller than one page — tile it across multiple pages
@@ -160,8 +169,8 @@ export async function downloadPdfFromElement(
             0, 0, canvas.width, sliceHeightPx
           );
 
-          const sliceData = pageCanvas.toDataURL('image/png');
-          pdf.addImage(sliceData, 'PNG', MARGIN_MM, currentY, CONTENT_WIDTH_MM, sliceHeightMM);
+          const sliceData = pageCanvas.toDataURL('image/jpeg', 0.92);
+          pdf.addImage(sliceData, 'JPEG', MARGIN_MM, currentY, CONTENT_WIDTH_MM, sliceHeightMM);
 
           sourceY += sliceHeightPx;
           currentY = MARGIN_MM + sliceHeightMM;
