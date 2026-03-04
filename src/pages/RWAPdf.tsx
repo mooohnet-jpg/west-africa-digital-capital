@@ -207,7 +207,7 @@ const RWAPdf = () => {
 
         {/* BODY */}
         <div className="bg-white print:bg-white">
-          <div className="bg-muted/50 border-b border-border px-16 print:px-12 py-5 flex items-center justify-between">
+          <div data-pdf-section className="bg-muted/50 border-b border-border px-16 print:px-12 py-5 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="h-4 w-1 bg-accent rounded-full" />
               <span className="label-caps text-muted-foreground text-[0.6rem]">Senegal Capital Intelligence · {REPORT_NUMBER}</span>
