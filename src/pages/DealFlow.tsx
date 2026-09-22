@@ -73,6 +73,7 @@ const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageD
 }) => {
   const Icon = SECTOR_ICONS[deal.sector] ?? Globe2;
   const localizedDeal = localizeDealContent(deal, language);
+  const lang = language === 'wo' ? 'fr' : language;
   const stageWord = lang === 'fr' ? 'Étape' : lang === 'zh' ? '阶段' : 'Stage';
   const isInstitutionalOnly = deal.institutional_only;
   const isVerified = verificationStatus === 'verified_institutional';
