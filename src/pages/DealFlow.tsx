@@ -5,6 +5,7 @@ import {
   Filter, ArrowRight, Activity, Lock, Loader2, Shield, Clock
 } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import type { UiLanguage } from '@/lib/deal-localization';
 import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -69,7 +70,7 @@ const PendingGate = ({ deal, dp, language }: { deal: Deal; dp: any; language: 'e
 );
 
 const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageDisplay, language }: {
-  deal: Deal; index: number; verificationStatus: VerificationStatus | null; isAuthenticated: boolean; dp: any; stageDisplay: (s: string) => string; language: 'en' | 'fr' | 'zh';
+  deal: Deal; index: number; verificationStatus: VerificationStatus | null; isAuthenticated: boolean; dp: any; stageDisplay: (s: string) => string; language: UiLanguage;
 }) => {
   const Icon = SECTOR_ICONS[deal.sector] ?? Globe2;
   const localizedDeal = localizeDealContent(deal, language);
