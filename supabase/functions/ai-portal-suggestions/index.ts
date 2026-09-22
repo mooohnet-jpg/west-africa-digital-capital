@@ -21,7 +21,7 @@ function validateSuggestionsInput(data: unknown): { valid: true; data: Record<st
     return { valid: false, error: 'Invalid verification status' };
   }
 
-  const validLanguages = ['en', 'fr', 'zh'];
+  const validLanguages = ['en', 'fr', 'wo', 'zh', 'it'];
   const safeLang = validLanguages.includes(language) ? language : 'en';
 
   return { valid: true, data: { verification_status, institution, inquiry_count, doc_count, language: safeLang } };
@@ -69,10 +69,12 @@ serve(async (req) => {
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!apiKey) throw new Error("Missing LOVABLE_API_KEY");
 
-    const langInstruction = language === 'fr'
+    const langInstruction = language === 'fr' || language === 'wo'
       ? 'Respond entirely in French.'
       : language === 'zh'
       ? 'Respond entirely in Simplified Chinese.'
+      : language === 'it'
+      ? 'Respond entirely in Italian.'
       : 'Respond in English.';
 
     const prompt = `You are an AI advisor for an institutional investment platform focused on Senegal and West Africa (ECOWAS). ${langInstruction}
