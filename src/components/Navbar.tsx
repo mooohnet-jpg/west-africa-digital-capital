@@ -142,16 +142,30 @@ const Navbar = () => {
               </button>
 
               {langOpen && (
-                <div className="absolute right-0 top-full mt-2 w-44 bg-atlantic-800 border border-sand-200/10 rounded shadow-xl overflow-hidden z-50">
+                <div
+                  className="absolute right-0 top-full mt-2 w-44 bg-atlantic-800 border border-sand-200/10 rounded shadow-xl overflow-hidden z-50"
+                  role="listbox"
+                  aria-label="Language"
+                  onKeyDown={(e) => {
+                    const items = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+                    const idx = items.findIndex(el => el === document.activeElement);
+                    if (e.key === 'ArrowDown') { e.preventDefault(); items[(idx + 1 + items.length) % items.length]?.focus(); }
+                    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(idx - 1 + items.length) % items.length]?.focus(); }
+                    else if (e.key === 'Escape') { setLangOpen(false); }
+                  }}
+                >
                   {LANGUAGES.map(lang => (
                     <button
                       key={lang.code}
+                      role="option"
+                      aria-selected={language === lang.code}
+                      ref={language === lang.code ? (el) => el?.focus() : undefined}
                       onClick={() => { setLanguage(lang.code); setLangOpen(false); }}
                       className={cn(
-                        'w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-all duration-150 border-l-2',
+                        'w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-all duration-150 border-l-2 focus-visible:outline-none',
                         language === lang.code
                           ? 'bg-accent/20 text-accent font-medium border-l-accent'
-                          : 'border-l-transparent text-sand-200 hover:bg-accent/15 hover:text-accent hover:border-l-accent/60 focus-visible:bg-accent/20 focus-visible:text-accent focus-visible:border-l-accent focus-visible:outline-none'
+                          : 'border-l-transparent text-sand-200 hover:bg-atlantic-600 hover:text-accent hover:border-l-accent focus-visible:bg-atlantic-600 focus-visible:text-accent focus-visible:border-l-accent'
                       )}
                     >
                       <span>{lang.flag}</span>
