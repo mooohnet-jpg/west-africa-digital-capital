@@ -49,7 +49,7 @@ const StageBar = ({ stage }: { stage: Stage }) => {
   );
 };
 
-const PendingGate = ({ deal, dp, language }: { deal: Deal; dp: any; language: 'en' | 'fr' | 'zh' }) => (
+const PendingGate = ({ deal, dp, language }: { deal: Deal; dp: any; language: UiLanguage }) => (
   <article className="bg-card border border-primary/20 rounded shadow-card overflow-hidden relative">
     <div className="absolute inset-0 bg-primary/5 backdrop-blur-[1px] z-10 flex flex-col items-center justify-center p-6 text-center">
       <div className="w-10 h-10 bg-accent/10 border border-accent/30 rounded-full flex items-center justify-center mb-3">
