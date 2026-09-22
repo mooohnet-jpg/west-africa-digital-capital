@@ -125,6 +125,7 @@ const LIKELIHOOD_COLOR: Record<string, string> = {
 };
 
 const getCommitmentRanges = (language: UiLanguage) => {
+  const lang = language === 'wo' ? 'fr' : language;
   if (lang === 'fr') return ['Moins de 5M$', '5M$ – 25M$', '25M$ – 50M$', '50M$ – 100M$', '100M$+'];
   if (lang === 'zh') return ['低于500万美元', '500万–2500万美元', '2500万–5000万美元', '5000万–1亿美元', '1亿美元以上'];
   return ['Under $5M', '$5M – $25M', '$25M – $50M', '$50M – $100M', '$100M+'];
