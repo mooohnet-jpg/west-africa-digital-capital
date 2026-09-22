@@ -1,4 +1,4 @@
-export type Language = 'en' | 'fr' | 'zh';
+export type Language = 'en' | 'fr' | 'wo' | 'zh' | 'it';
 
 export interface TranslationSet {
   // Nav
