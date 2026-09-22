@@ -243,7 +243,8 @@ const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button
-            className="lg:hidden text-sand-200 hover:text-accent transition-colors p-1"
+            className="lg:hidden ml-auto text-sand-200 hover:text-accent transition-colors p-1"
+
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
