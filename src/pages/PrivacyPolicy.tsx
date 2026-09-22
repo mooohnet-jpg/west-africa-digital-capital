@@ -5,8 +5,9 @@ import SEOHead from '@/components/SEOHead';
 
 const PrivacyPolicy = () => {
   const { language } = useLanguage();
+  const lang = language === 'wo' ? 'fr' : language;
 
-  const t = language === 'fr' ? {
+  const t = lang === 'fr' ? {
     back: 'Retour',
     title: 'Politique de Confidentialité',
     subtitle: 'Senegal Capital Intelligence — Cadre de protection des données',
@@ -23,7 +24,7 @@ const PrivacyPolicy = () => {
     s5p: 'Les données sont conservées pendant la durée de votre relation avec la plateforme. Vous pouvez demander la suppression de vos données à tout moment en contactant notre équipe.',
     s6: '6. Contact',
     s6p: 'Pour toute question relative à la confidentialité, veuillez contacter notre délégué à la protection des données via le portail d\'intelligence.',
-  } : language === 'zh' ? {
+  } : lang === 'zh' ? {
     back: '返回',
     title: '隐私政策',
     subtitle: 'Senegal Capital Intelligence — 数据保护框架',

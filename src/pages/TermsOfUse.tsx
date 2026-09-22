@@ -5,8 +5,9 @@ import SEOHead from '@/components/SEOHead';
 
 const TermsOfUse = () => {
   const { language } = useLanguage();
+  const lang = language === 'wo' ? 'fr' : language;
 
-  const t = language === 'fr' ? {
+  const t = lang === 'fr' ? {
     back: 'Retour', title: 'Conditions d\'Utilisation', subtitle: 'Cadre Juridique de la Plateforme', lastUpdated: 'Dernière mise à jour : Février 2026',
     s1: '1. Acceptation des Conditions', s1p: 'En accédant à Senegal Capital Intelligence, vous acceptez ces conditions d\'utilisation. La plateforme est destinée aux investisseurs institutionnels, aux entités souveraines et aux organisations de recherche accréditées.',
     s2: '2. Propriété Intellectuelle', s2p: 'Tout le contenu, analyses, recherches et données publiés sur cette plateforme sont la propriété exclusive de Senegal Capital Intelligence. Toute reproduction, distribution ou utilisation non autorisée est strictement interdite.',
@@ -14,7 +15,7 @@ const TermsOfUse = () => {
     s4: '4. Confidentialité', s4p: 'Les rapports premium, les analyses de transactions et les dossiers institutionnels sont strictement confidentiels. La redistribution de tout contenu marqué comme restreint ou institutionnel est strictement interdite et peut entraîner la résiliation immédiate de l\'accès.',
     s5: '5. Limitation de Responsabilité', s5p: 'Senegal Capital Intelligence ne sera en aucun cas responsable des décisions d\'investissement prises sur la base des informations fournies sur cette plateforme. Toutes les projections financières et analyses réglementaires sont indicatives.',
     s6: '6. Résiliation', s6p: 'Nous nous réservons le droit de résilier ou de suspendre l\'accès à tout compte qui viole ces conditions d\'utilisation, sans préavis.',
-  } : language === 'zh' ? {
+  } : lang === 'zh' ? {
     back: '返回', title: '使用条款', subtitle: '平台法律框架', lastUpdated: '最后更新：2026年2月',
     s1: '1. 接受条款', s1p: '访问Senegal Capital Intelligence即表示您接受这些使用条款。该平台面向机构投资者、主权实体和经认证的研究机构。',
     s2: '2. 知识产权', s2p: '本平台发布的所有内容、分析、研究和数据均为Senegal Capital Intelligence的专有财产。严禁未经授权的复制、分发或使用。',

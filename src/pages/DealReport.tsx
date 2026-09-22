@@ -29,6 +29,7 @@ const reportNumber = (id: string) => `SCI-RPT-2026-${id.slice(0, 6).toUpperCase(
 const DealReport = () => {
   const { dealId } = useParams<{ dealId: string }>();
   const { language } = useLanguage();
+  const lang = language === 'wo' ? 'fr' : language;
   const contentRef = useRef<HTMLDivElement>(null);
   const [deal, setDeal] = useState<Deal | null>(null);
   const [loading, setLoading] = useState(true);
@@ -66,16 +67,16 @@ const DealReport = () => {
     <div className="min-h-screen flex items-center justify-center bg-muted/60 pt-16">
       <div className="text-center">
         <AlertCircle size={32} className="text-destructive mx-auto mb-4" />
-        <p className="font-serif text-xl text-foreground mb-2">{language === 'fr' ? 'Rapport indisponible' : language === 'zh' ? '报告不可用' : 'Report Unavailable'}</p>
-        <p className="text-muted-foreground text-sm mb-6">{error || (language === 'fr' ? 'Le rapport demandé n’a pas pu être chargé.' : language === 'zh' ? '无法加载所请求的项目报告。' : 'The requested deal report could not be loaded.')}</p>
-        <Link to="/deal-flow" className="text-sm text-accent hover:text-accent-light transition-colors">{language === 'fr' ? '← Retour aux Transactions' : language === 'zh' ? '← 返回交易流' : '← Return to Deal Flow'}</Link>
+        <p className="font-serif text-xl text-foreground mb-2">{lang === 'fr' ? 'Rapport indisponible' : lang === 'zh' ? '报告不可用' : 'Report Unavailable'}</p>
+        <p className="text-muted-foreground text-sm mb-6">{error || (lang === 'fr' ? 'Le rapport demandé n’a pas pu être chargé.' : lang === 'zh' ? '无法加载所请求的项目报告。' : 'The requested deal report could not be loaded.')}</p>
+        <Link to="/deal-flow" className="text-sm text-accent hover:text-accent-light transition-colors">{lang === 'fr' ? '← Retour aux Transactions' : lang === 'zh' ? '← 返回交易流' : '← Return to Deal Flow'}</Link>
       </div>
     </div>
   );
 
   const rptNum = reportNumber(deal.id);
   const localizedDeal = localizeDealContent(deal, language);
-  const rl = language === 'fr'
+  const rl = lang === 'fr'
     ? {
         reportUnavailable: 'Rapport indisponible',
         loadError: 'Le rapport demandé n’a pas pu être chargé.',
@@ -98,7 +99,7 @@ const DealReport = () => {
         footnotes: 'Notes & Avertissements',
         sovereignResearch: 'Recherche d’Investissement de Niveau Souverain',
       }
-    : language === 'zh'
+    : lang === 'zh'
     ? {
         reportUnavailable: '报告不可用',
         loadError: '无法加载所请求的项目报告。',
@@ -147,24 +148,24 @@ const DealReport = () => {
   // Derive analytical content from deal data
   const capitalStack = (() => {
     const total = deal.capital_requirement || 'N/A';
-    const tr = language === 'fr'
+    const tr = lang === 'fr'
       ? { t1: 'AfDB / DFI Dette Senior', t2: 'Syndicat Bancaire Commercial', t3: 'Agence de Crédit Export (ECA)', t4: 'Finance Mixte / Garantie', t5: 'Capitaux Propres / Apport Sponsor', t6: 'Total' }
-      : language === 'zh'
+      : lang === 'zh'
       ? { t1: 'AfDB / DFI 优先债', t2: '商业银行银团', t3: '出口信贷机构 (ECA)', t4: '混合融资 / 担保安排', t5: '股权 / 发起人出资', t6: '合计' }
       : { t1: 'AfDB / DFI Senior Debt', t2: 'Commercial Bank Syndicate', t3: 'Export Credit Agency (ECA)', t4: 'Blended Finance / Guarantee Facility', t5: 'Equity / Sponsor Contribution', t6: 'Total' };
     return [
       { tranche: tr.t1, pct: '30%', tenor: '15–18yr', pricing: 'SOFR + 175–200bps' },
       { tranche: tr.t2, pct: '30%', tenor: '10–12yr', pricing: 'SOFR + 220–260bps' },
-      { tranche: tr.t3, pct: '20%', tenor: '12–15yr', pricing: language === 'fr' ? 'Taux garanti' : language === 'zh' ? '担保利率' : 'Guaranteed rate' },
-      { tranche: tr.t4, pct: '10%', tenor: 'N/A', pricing: language === 'fr' ? 'Concessionnel' : language === 'zh' ? '优惠' : 'Concessional' },
-      { tranche: tr.t5, pct: '10%', tenor: 'N/A', pricing: language === 'fr' ? 'Cible 18–22% ROE' : language === 'zh' ? '目标 18–22% ROE' : 'Target 18–22% ROE' },
+      { tranche: tr.t3, pct: '20%', tenor: '12–15yr', pricing: lang === 'fr' ? 'Taux garanti' : lang === 'zh' ? '担保利率' : 'Guaranteed rate' },
+      { tranche: tr.t4, pct: '10%', tenor: 'N/A', pricing: lang === 'fr' ? 'Concessionnel' : lang === 'zh' ? '优惠' : 'Concessional' },
+      { tranche: tr.t5, pct: '10%', tenor: 'N/A', pricing: lang === 'fr' ? 'Cible 18–22% ROE' : lang === 'zh' ? '目标 18–22% ROE' : 'Target 18–22% ROE' },
       { tranche: tr.t6, pct: '100%', tenor: '—', pricing: `Total: ${total}` },
     ];
   })();
 
-  const irrScenarios = language === 'fr'
+  const irrScenarios = lang === 'fr'
     ? { down: 'Défavorable', base: 'Scénario Central', up: 'Favorable' }
-    : language === 'zh'
+    : lang === 'zh'
     ? { down: '下行', base: '基准情景', up: '上行' }
     : { down: 'Downside', base: 'Base Case', up: 'Upside' };
 
@@ -174,15 +175,15 @@ const DealReport = () => {
     { scenario: irrScenarios.up, pirr: `${deal.target_return} +`, eirr: `Est. +10%`, dscr: '1.72x' },
   ];
 
-  const riskLabels = language === 'fr'
+  const riskLabels = lang === 'fr'
     ? { r1: 'Risque d\'exécution / achèvement', r2: 'Risque souverain / politique', r3: 'Risque de change', r4: 'Risque réglementaire / permis', r5: 'Risque de marché / offtake' }
-    : language === 'zh'
+    : lang === 'zh'
     ? { r1: '执行 / 完工风险', r2: '主权 / 政治风险', r3: '外汇 / 货币风险', r4: '监管 / 许可风险', r5: '市场 / 承购风险' }
     : { r1: 'Execution / completion risk', r2: 'Sovereign / political risk', r3: 'FX / currency risk', r4: 'Regulatory / permit risk', r5: 'Market / offtake risk' };
 
-  const riskMitigants = language === 'fr'
+  const riskMitigants = lang === 'fr'
     ? { m1: 'Sponsors expérimentés avec un historique dans des projets d\'infrastructure et de secteur comparables en CEDEAO.', m2: 'Le Sénégal maintient de solides indicateurs de gouvernance ; assurance risque politique MIGA disponible. Cadre de traité bilatéral actif.', m3: 'Revenus et service de la dette libellés en USD. Exposition au franc CFA limitée aux coûts d\'exploitation locaux.', m4: 'Engagement réglementaire principal via l\'APIX et le ministère sectoriel concerné. Mécanismes de sandbox disponibles.', m5: 'Structures d\'offtake et de concession à long terme en cours de développement. L\'implication des DFI apporte un confort au marché.' }
-    : language === 'zh'
+    : lang === 'zh'
     ? { m1: '经验丰富的项目发起人，在西非经共体基础设施和行业项目中有可比业绩记录。', m2: '塞内加尔保持良好的治理指标；MIGA政治风险保险可用。双边条约框架有效。', m3: '以美元计价的收入和偿债。CFA法郎敞口仅限于当地运营成本。', m4: '通过APIX和相关行业部委进行主要监管对接。沙盒机制可用。', m5: '长期承购和特许经营结构正在开发中。DFI参与为市场提供信心。' }
     : { m1: 'Experienced project sponsors with track record in comparable ECOWAS infrastructure and sector projects.', m2: 'Senegal maintains strong governance indicators; MIGA political risk insurance available. Bilateral treaty framework active.', m3: 'USD-denominated revenue and debt service. CFA franc exposure limited to local operating costs.', m4: 'Primary regulatory engagement through APIX and relevant sectoral ministry. Sandbox mechanisms available.', m5: 'Long-term offtake and concession structures under development. DFI involvement provides market comfort.' };
 
@@ -194,13 +195,13 @@ const DealReport = () => {
     { risk: riskLabels.r5, severity: 'Medium' as const, mitigant: riskMitigants.m5 },
   ];
 
-  const institutions = language === 'fr' ? [
+  const institutions = lang === 'fr' ? [
     { name: 'PETROSEN / Gouvernement du Sénégal', role: 'Ancrage souverain et facilitateur de politique', type: 'Souverain' },
     { name: 'AfDB / IFC', role: 'Co-financement dette senior et confort risque politique', type: 'DFI' },
     { name: 'BOAD', role: 'Co-prêteur finance de développement régional', type: 'DFI' },
     { name: 'APIX', role: 'Facilitation des investissements et coordination des permis', type: 'Réglementaire' },
     { name: 'Banque Commerciale Chef de File TBD', role: 'Teneur de livre tranche commerciale', type: 'Commercial' },
-  ] : language === 'zh' ? [
+  ] : lang === 'zh' ? [
     { name: 'PETROSEN / 塞内加尔政府', role: '主权锚点和政策推动者', type: '主权' },
     { name: 'AfDB / IFC', role: '优先债共融资和政治风险保障', type: 'DFI' },
     { name: 'BOAD', role: '区域发展金融共贷方', type: 'DFI' },
@@ -223,7 +224,7 @@ const DealReport = () => {
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link to="/deal-flow" className="inline-flex items-center gap-2 text-sand-200 hover:text-accent text-sm transition-colors">
             <ArrowLeft size={14} />
-            {language === 'fr' ? 'Retour aux Transactions' : language === 'zh' ? '返回交易流' : 'Back to Deal Flow'}
+            {lang === 'fr' ? 'Retour aux Transactions' : lang === 'zh' ? '返回交易流' : 'Back to Deal Flow'}
           </Link>
           <div className="flex items-center gap-3">
             <span className="label-caps text-sand-500 text-[0.6rem]">{rptNum}</span>
@@ -233,7 +234,7 @@ const DealReport = () => {
               className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-atlantic-900 text-sm font-semibold rounded hover:bg-accent-light transition-colors disabled:opacity-60"
             >
               {downloading ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
-              {downloading ? (language === 'fr' ? 'Génération…' : language === 'zh' ? '生成中…' : 'Generating…') : (language === 'fr' ? 'Télécharger le PDF' : language === 'zh' ? '下载PDF' : 'Download PDF')}
+              {downloading ? (lang === 'fr' ? 'Génération…' : lang === 'zh' ? '生成中…' : 'Generating…') : (lang === 'fr' ? 'Télécharger le PDF' : lang === 'zh' ? '下载PDF' : 'Download PDF')}
             </button>
           </div>
         </div>
@@ -319,17 +320,17 @@ const DealReport = () => {
               <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{rl.section1Title}</h2>
               <p className="body-editorial text-muted-foreground mb-4">{localizedDeal.summary}</p>
               <p className="body-editorial text-muted-foreground mb-6">
-                {language === 'fr'
+                {lang === 'fr'
                   ? `Cette transaction représente une opportunité d'investissement à haute conviction dans le cadre de formation de capital du Sénégal et de la CEDEAO. Le secteur ${localizedDeal.sector.toLowerCase()} constitue un thème d'allocation prioritaire pour le capital institutionnel.`
-                  : language === 'zh'
+                  : lang === 'zh'
                   ? `该交易代表了塞内加尔和西非经共体资本形成框架中的高信念投资机会。${localizedDeal.sector}领域是机构资本配置的首要主题。`
                   : `This deal represents a high-conviction investment opportunity within the Senegal and ECOWAS capital formation framework. The ${localizedDeal.sector.toLowerCase()} sector is a primary allocation theme for institutional capital given sovereign mandate alignment, robust institutional co-financing infrastructure, and measurable developmental impact potential.`}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
                 {[
-                  { label: language === 'fr' ? 'Capital Requis' : language === 'zh' ? '所需资本' : 'Capital Required', value: deal.capital_requirement, desc: language === 'fr' ? 'Besoin total de financement sur l\'ensemble des tranches' : language === 'zh' ? '各层级融资总需求' : 'Total financing requirement across capital stack tranches' },
-                  { label: language === 'fr' ? 'Rendement Cible' : language === 'zh' ? '目标回报' : 'Target Return', value: deal.target_return, desc: language === 'fr' ? 'Rendement ajusté au risque pour investisseurs senior et equity' : language === 'zh' ? '高级和股权投资者的风险调整回报目标' : 'Risk-adjusted return target for senior and equity investors' },
-                  { label: language === 'fr' ? 'Clôture Projetée' : language === 'zh' ? '预计交割' : 'Projected Close', value: deal.timeline, desc: language === 'fr' ? 'Sous réserve d\'approbations réglementaires' : language === 'zh' ? '须经监管审批和机构确认' : 'Subject to regulatory approvals and institutional confirmation' },
+                  { label: lang === 'fr' ? 'Capital Requis' : lang === 'zh' ? '所需资本' : 'Capital Required', value: deal.capital_requirement, desc: lang === 'fr' ? 'Besoin total de financement sur l\'ensemble des tranches' : lang === 'zh' ? '各层级融资总需求' : 'Total financing requirement across capital stack tranches' },
+                  { label: lang === 'fr' ? 'Rendement Cible' : lang === 'zh' ? '目标回报' : 'Target Return', value: deal.target_return, desc: lang === 'fr' ? 'Rendement ajusté au risque pour investisseurs senior et equity' : lang === 'zh' ? '高级和股权投资者的风险调整回报目标' : 'Risk-adjusted return target for senior and equity investors' },
+                  { label: lang === 'fr' ? 'Clôture Projetée' : lang === 'zh' ? '预计交割' : 'Projected Close', value: deal.timeline, desc: lang === 'fr' ? 'Sous réserve d\'approbations réglementaires' : lang === 'zh' ? '须经监管审批和机构确认' : 'Subject to regulatory approvals and institutional confirmation' },
                 ].map(stat => (
                   <div key={stat.label} className="data-callout">
                     <span className="label-caps text-muted-foreground text-[0.6rem] block mb-1">{stat.label}</span>
@@ -349,9 +350,9 @@ const DealReport = () => {
               </div>
               <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{rl.section2Title}</h2>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                {language === 'fr'
+                {lang === 'fr'
                   ? `La structure de capital proposée suit l'architecture standard de finance mixte pilotée par les DFI pour les transactions du secteur ${localizedDeal.sector.toLowerCase()} dans le contexte CEDEAO, avec des ajustements pour optimiser le coût du capital et maximiser la portée des investisseurs institutionnels.`
-                  : language === 'zh'
+                  : lang === 'zh'
                   ? `拟议的资本结构遵循DFI主导的混合融资架构标准，适用于西非经共体背景下的${localizedDeal.sector}交易，并进行了优化以降低资本成本并最大化机构投资者覆盖。`
                   : `The proposed capital structure follows the DFI-led blended finance architecture standard for ${localizedDeal.sector.toLowerCase()} deals in the ECOWAS context, with modifications to optimize cost of capital and maximize institutional investor reach.`}
               </p>
@@ -359,7 +360,7 @@ const DealReport = () => {
                 <table className="w-full text-sm min-w-[480px]">
                   <thead>
                     <tr className="bg-primary text-primary-foreground">
-                      {(language === 'fr' ? ['Tranche', 'Part', 'Durée', 'Tarification Indicative'] : language === 'zh' ? ['层级', '份额', '期限', '参考定价'] : ['Tranche', 'Share', 'Tenor', 'Indicative Pricing']).map((h, idx) => (
+                      {(lang === 'fr' ? ['Tranche', 'Part', 'Durée', 'Tarification Indicative'] : lang === 'zh' ? ['层级', '份额', '期限', '参考定价'] : ['Tranche', 'Share', 'Tenor', 'Indicative Pricing']).map((h, idx) => (
                         <th key={h} className={`${idx === 0 ? 'text-left' : 'text-right'} px-4 py-3 font-semibold text-[0.8rem]`}>{h}</th>
                       ))}
                     </tr>
@@ -384,7 +385,7 @@ const DealReport = () => {
                   <table className="w-full text-sm min-w-[400px]">
                     <thead>
                       <tr className="bg-muted/50">
-                        {(language === 'fr' ? ['Scénario', 'IRR Projet', 'Prime IRR Equity', 'DSCR (min)'] : language === 'zh' ? ['情景', '项目IRR', '股权IRR溢价', 'DSCR (最低)'] : ['Scenario', 'Project IRR', 'Equity IRR Premium', 'DSCR (min)']).map((h, idx) => (
+                        {(lang === 'fr' ? ['Scénario', 'IRR Projet', 'Prime IRR Equity', 'DSCR (min)'] : lang === 'zh' ? ['情景', '项目IRR', '股权IRR溢价', 'DSCR (最低)'] : ['Scenario', 'Project IRR', 'Equity IRR Premium', 'DSCR (min)']).map((h, idx) => (
                           <th key={h} className={`${idx === 0 ? 'text-left' : 'text-right'} px-4 py-2.5 font-semibold text-[0.75rem] text-muted-foreground`}>{h}</th>
                         ))}
                       </tr>
@@ -416,15 +417,15 @@ const DealReport = () => {
                 {risks.map(r => (
                   <div key={r.risk} className="grid grid-cols-12 gap-4 border border-border rounded p-4 bg-card">
                     <div className="sm:col-span-4 col-span-12">
-                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{language === 'fr' ? 'Facteur de Risque' : language === 'zh' ? '风险因素' : 'Risk Factor'}</p>
+                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{lang === 'fr' ? 'Facteur de Risque' : lang === 'zh' ? '风险因素' : 'Risk Factor'}</p>
                       <p className="text-sm font-medium text-foreground">{r.risk}</p>
                     </div>
                     <div className="sm:col-span-2 col-span-12">
-                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{language === 'fr' ? 'Sévérité' : language === 'zh' ? '严重程度' : 'Severity'}</p>
-                      <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${SEVERITY_STYLE[r.severity]}`}>{language === 'fr' ? (r.severity === 'Low' ? 'Faible' : r.severity === 'Medium' ? 'Moyenne' : 'Élevée') : language === 'zh' ? (r.severity === 'Low' ? '低' : r.severity === 'Medium' ? '中' : '高') : r.severity}</span>
+                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{lang === 'fr' ? 'Sévérité' : lang === 'zh' ? '严重程度' : 'Severity'}</p>
+                      <span className={`label-caps text-[0.6rem] px-2 py-0.5 rounded ${SEVERITY_STYLE[r.severity]}`}>{lang === 'fr' ? (r.severity === 'Low' ? 'Faible' : r.severity === 'Medium' ? 'Moyenne' : 'Élevée') : lang === 'zh' ? (r.severity === 'Low' ? '低' : r.severity === 'Medium' ? '中' : '高') : r.severity}</span>
                     </div>
                     <div className="sm:col-span-6 col-span-12">
-                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{language === 'fr' ? 'Mesure d\'Atténuation' : language === 'zh' ? '缓解措施' : 'Key Mitigant'}</p>
+                      <p className="label-caps text-muted-foreground text-[0.58rem] mb-1">{lang === 'fr' ? 'Mesure d\'Atténuation' : lang === 'zh' ? '缓解措施' : 'Key Mitigant'}</p>
                       <p className="text-xs text-muted-foreground leading-relaxed">{r.mitigant}</p>
                     </div>
                   </div>
@@ -467,12 +468,12 @@ const DealReport = () => {
               <div className="border-t border-border pt-6">
                 <p className="label-caps text-muted-foreground text-[0.6rem] mb-4">{rl.footnotes}</p>
                 <div className="space-y-2 text-[0.7rem] text-muted-foreground leading-relaxed">
-                  {language === 'fr' ? (<>
+                  {lang === 'fr' ? (<>
                     <p><sup>1</sup> Toutes les projections financières sont basées sur des données publiques, des références sectorielles et des modèles analytiques institutionnels. Les résultats réels peuvent différer sensiblement.</p>
                     <p><sup>2</sup> Les estimations d'IRR reflètent les rendements du projet sans effet de levier selon les hypothèses du scénario central. L'IRR equity inclut l'effet de levier au niveau du projet tel que décrit dans la section structure de capital.</p>
                     <p><sup>3</sup> Les références à l'alignement réglementaire sont analytiques et ne constituent pas un conseil juridique ni des positions réglementaires confirmées d'une autorité.</p>
                     <p><sup>4</sup> Ce document a été préparé par Senegal Capital Intelligence à des fins d'information et d'analyse uniquement. Il ne constitue pas une sollicitation, une offre ou une recommandation d'achat, de vente ou d'investissement dans un titre ou instrument financier.</p>
-                  </>) : language === 'zh' ? (<>
+                  </>) : lang === 'zh' ? (<>
                     <p><sup>1</sup> 所有财务预测基于公开数据、行业基准和机构分析模型。实际结果可能存在重大差异。</p>
                     <p><sup>2</sup> IRR估算反映基准情景假设下的项目无杠杆回报。股权IRR包含资本结构部分所述的项目层面杠杆。</p>
                     <p><sup>3</sup> 监管对齐引用为分析性质，不代表法律建议或任何机构确认的监管立场。</p>

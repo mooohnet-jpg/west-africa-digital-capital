@@ -125,8 +125,8 @@ const LIKELIHOOD_COLOR: Record<string, string> = {
 };
 
 const getCommitmentRanges = (language: 'en' | 'fr' | 'zh') => {
-  if (language === 'fr') return ['Moins de 5M$', '5M$ – 25M$', '25M$ – 50M$', '50M$ – 100M$', '100M$+'];
-  if (language === 'zh') return ['低于500万美元', '500万–2500万美元', '2500万–5000万美元', '5000万–1亿美元', '1亿美元以上'];
+  if (lang === 'fr') return ['Moins de 5M$', '5M$ – 25M$', '25M$ – 50M$', '50M$ – 100M$', '100M$+'];
+  if (lang === 'zh') return ['低于500万美元', '500万–2500万美元', '2500万–5000万美元', '5000万–1亿美元', '1亿美元以上'];
   return ['Under $5M', '$5M – $25M', '$25M – $50M', '$50M – $100M', '$100M+'];
 };
 
@@ -140,11 +140,12 @@ const DealDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
   const { language } = useLanguage();
+  const lang = language === 'wo' ? 'fr' : language;
   const navigate = useNavigate();
 
-  const dl = language === 'fr'
+  const dl = lang === 'fr'
     ? { capital: 'Capital', targetReturn: 'Rendement Cible', timeline: 'Calendrier', execSummary: 'Résumé Exécutif', capitalStack: 'Structure du Capital', financingStructure: 'Structure de Financement', total: 'Total', irrSensitivity: 'Analyse de Sensibilité IRR', scenarioAnalysis: 'Analyse de Scénarios', riskMatrix: 'Matrice de Risques', riskFactor: 'Facteur de Risque', likelihood: 'Probabilité', impact: 'Impact', mitigation: 'Atténuation', dealDocuments: 'Documents', noDocuments: 'Aucun document joint.', documentsNote: 'Documents ajoutés par l\'équipe.', expressInterest: 'Exprimer un Intérêt', fullName: 'Nom Complet', institution: 'Institution', commitmentRange: 'Engagement Indicatif', message: 'Message', selectRange: 'Sélectionner (optionnel)', signInRequired: 'Connectez-vous pour exprimer votre intérêt.', signIn: 'Se Connecter', interestRegistered: 'Intérêt Enregistré', interestBody: 'Votre expression d\'intérêt a été soumise. Un gestionnaire vous contactera sous 48 heures.', submitInterest: 'Soumettre l\'Intérêt', confidential: 'Confidentiel.', backToPipeline: 'Retour au Pipeline', viewReport: 'Voir le Rapport PDF', restricted: 'Intelligence Restreinte', restrictedBody: 'Les analyses complètes nécessitent un compte authentifié.', accessPortal: 'Accéder au Portail', dealNotFound: 'Transaction non trouvée', backToDealFlow: '← Retour aux Transactions', institutionalOnly: 'Institutionnel Uniquement', baseIRR: 'IRR de Base', stressedIRR: 'IRR Sous Stress', scenario: 'Scénario', sensitivityNote: 'Modélisation de sensibilité sur des scénarios macro, fx et d\'offtake.' }
-    : language === 'zh'
+    : lang === 'zh'
     ? { capital: '资本', targetReturn: '目标回报', timeline: '时间线', execSummary: '执行摘要', capitalStack: '资本结构', financingStructure: '融资结构', total: '总计', irrSensitivity: 'IRR敏感性分析', scenarioAnalysis: '情景分析', riskMatrix: '风险矩阵', riskFactor: '风险因素', likelihood: '可能性', impact: '影响', mitigation: '缓解措施', dealDocuments: '文档', noDocuments: '暂无附件。', documentsNote: '由交易团队添加。', expressInterest: '表达参与意向', fullName: '全名', institution: '机构', commitmentRange: '意向承诺范围', message: '消息', selectRange: '选择（可选）', signInRequired: '请登录以表达兴趣。', signIn: '登录', interestRegistered: '意向已登记', interestBody: '您的意向表达已提交给交易团队。关系经理将在48小时内联系您。', submitInterest: '提交意向', confidential: '机密。', backToPipeline: '返回管道', viewReport: '查看PDF报告', restricted: '受限情报', restrictedBody: '完整的交易分析需要认证账户。', accessPortal: '访问情报门户', dealNotFound: '未找到交易', backToDealFlow: '← 返回交易流', institutionalOnly: '仅限机构', baseIRR: '基础IRR', stressedIRR: '压力IRR', scenario: '情景', sensitivityNote: '基于宏观、外汇和承购压力情景的敏感性建模。' }
     : { capital: 'Capital', targetReturn: 'Target Return', timeline: 'Timeline', execSummary: 'Executive Summary', capitalStack: 'Capital Stack', financingStructure: 'Financing Structure', total: 'Total', irrSensitivity: 'IRR Sensitivity Analysis', scenarioAnalysis: 'Scenario Analysis', riskMatrix: 'Risk Matrix', riskFactor: 'Risk Factor', likelihood: 'Likelihood', impact: 'Impact', mitigation: 'Mitigation', dealDocuments: 'Deal Documents', noDocuments: 'No documents attached yet.', documentsNote: 'Documents are added by the deal team.', expressInterest: 'Express Participation Interest', fullName: 'Full Name', institution: 'Institution', commitmentRange: 'Indicative Commitment Range', message: 'Message', selectRange: 'Select range (optional)', signInRequired: 'Sign in to express interest in this deal.', signIn: 'Sign In', interestRegistered: 'Interest Registered', interestBody: 'Your expression of interest has been submitted to the deal team. A relationship manager will contact you within 48 hours.', submitInterest: 'Submit Interest', confidential: 'Confidential — not shared externally.', backToPipeline: 'Back to Pipeline', viewReport: 'View PDF Report', restricted: 'Restricted Intelligence', restrictedBody: 'Full deal analytics, capital stack, risk matrix, and institutional documents require an authenticated account.', accessPortal: 'Access Intelligence Portal', dealNotFound: 'Deal not found', backToDealFlow: '← Back to Deal Flow', institutionalOnly: 'Institutional Only', baseIRR: 'Base Case IRR', stressedIRR: 'Stressed IRR', scenario: 'Scenario', sensitivityNote: 'Sensitivity modelled across macro, fx, and offtake stress scenarios. Base case assumes central bank rate environment as of Q1 2026.' };
 
@@ -545,7 +546,7 @@ const DealDetail = () => {
                                 {downloading === doc.id
                                   ? <Loader2 size={11} className="animate-spin" />
                                   : <Download size={11} />}
-                                {language === 'fr' ? 'Télécharger' : language === 'zh' ? '下载' : 'Download'}
+                                {lang === 'fr' ? 'Télécharger' : lang === 'zh' ? '下载' : 'Download'}
                               </button>
                             </div>
                           ))}
@@ -554,7 +555,7 @@ const DealDetail = () => {
                       <div className="px-5 py-3 bg-muted/30 border-t border-border">
                         <p className="text-[0.65rem] text-muted-foreground flex items-center gap-1.5">
                           <Shield size={10} className="text-accent" />
-                          {language === 'fr' ? 'Documents réservés aux destinataires autorisés. Toute redistribution est strictement interdite. Impression désactivée pour les documents institutionnels.' : language === 'zh' ? '文件仅限授权接收方使用。严禁再次分发。机构文件已禁用打印。' : 'Documents are for authorized recipients only. Redistribution is strictly prohibited. Printing disabled on institutional documents.'}
+                          {lang === 'fr' ? 'Documents réservés aux destinataires autorisés. Toute redistribution est strictement interdite. Impression désactivée pour les documents institutionnels.' : lang === 'zh' ? '文件仅限授权接收方使用。严禁再次分发。机构文件已禁用打印。' : 'Documents are for authorized recipients only. Redistribution is strictly prohibited. Printing disabled on institutional documents.'}
                         </p>
                       </div>
                     </div>
@@ -595,7 +596,7 @@ const DealDetail = () => {
                               value={formData.full_name}
                               onChange={e => setFormData(f => ({ ...f, full_name: e.target.value }))}
                               required maxLength={100}
-                              placeholder={language === 'fr' ? 'Votre nom complet' : language === 'zh' ? '请输入您的姓名' : 'Your full name'}
+                              placeholder={lang === 'fr' ? 'Votre nom complet' : lang === 'zh' ? '请输入您的姓名' : 'Your full name'}
                             />
                           </div>
                           <div>
@@ -605,7 +606,7 @@ const DealDetail = () => {
                               value={formData.institution}
                               onChange={e => setFormData(f => ({ ...f, institution: e.target.value }))}
                               required maxLength={100}
-                              placeholder={language === 'fr' ? 'Fonds / Banque / Institution' : language === 'zh' ? '基金 / 银行 / 机构' : 'Fund / Bank / Institution'}
+                              placeholder={lang === 'fr' ? 'Fonds / Banque / Institution' : lang === 'zh' ? '基金 / 银行 / 机构' : 'Fund / Bank / Institution'}
                             />
                           </div>
                           <div className="md:col-span-2">
@@ -626,7 +627,7 @@ const DealDetail = () => {
                               value={formData.message}
                               onChange={e => setFormData(f => ({ ...f, message: e.target.value }))}
                               required maxLength={1000}
-                              placeholder={language === 'fr' ? 'Décrivez votre intérêt, vos exigences de due diligence ou vos questions pour l’équipe transaction…' : language === 'zh' ? '请描述您的参与意向、尽调需求或希望与项目团队沟通的问题…' : 'Describe your interest, due diligence requirements, or questions for the deal team…'}
+                              placeholder={lang === 'fr' ? 'Décrivez votre intérêt, vos exigences de due diligence ou vos questions pour l’équipe transaction…' : lang === 'zh' ? '请描述您的参与意向、尽调需求或希望与项目团队沟通的问题…' : 'Describe your interest, due diligence requirements, or questions for the deal team…'}
                             />
                           </div>
                         </div>

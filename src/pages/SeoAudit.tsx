@@ -25,14 +25,15 @@ interface AuditResult {
 
 const SeoAudit = () => {
   const { language } = useLanguage();
+  const lang = language === 'wo' ? 'fr' : language;
   const [filter, setFilter] = useState('all');
 
-  const labels = language === 'fr'
+  const labels = lang === 'fr'
     ? { title: 'Audit SEO Multilingue', subtitle: 'Couverture hreflang, crawlabilité et balises meta sur toutes les routes et langues.',
         route: 'Route', titleCol: 'Titre', descCol: 'Description', hreflang: 'Hreflang', canonical: 'Canonique', h1: 'H1', crawl: 'Crawlable',
         all: 'Tous', issues: 'Problèmes', passed: 'Réussis', score: 'Score',
         summary: 'Résumé de l\'Audit', totalRoutes: 'Routes Totales', coverage: 'Couverture', issuesFound: 'Problèmes Trouvés' }
-    : language === 'zh'
+    : lang === 'zh'
     ? { title: '多语言SEO审计', subtitle: '所有路由和语言的hreflang覆盖、可抓取性和元标签。',
         route: '路由', titleCol: '标题', descCol: '描述', hreflang: 'Hreflang', canonical: '规范', h1: 'H1', crawl: '可抓取',
         all: '全部', issues: '问题', passed: '通过', score: '得分',
@@ -105,7 +106,7 @@ const SeoAudit = () => {
               <div className="data-callout text-center">
                 <FileText className="text-accent mx-auto mb-2" size={20} />
                 <div className="font-serif text-3xl font-bold text-foreground">{LANGUAGES.length}</div>
-                <p className="text-xs text-muted-foreground">{language === 'fr' ? 'Langues' : language === 'zh' ? '语言' : 'Languages'}</p>
+                <p className="text-xs text-muted-foreground">{lang === 'fr' ? 'Langues' : lang === 'zh' ? '语言' : 'Languages'}</p>
               </div>
               <div className="data-callout text-center">
                 <div className={`font-serif text-3xl font-bold ${score >= 80 ? 'text-green-600' : score >= 60 ? 'text-yellow-600' : 'text-red-600'}`}>{score}%</div>

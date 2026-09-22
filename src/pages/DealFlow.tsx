@@ -73,7 +73,7 @@ const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageD
 }) => {
   const Icon = SECTOR_ICONS[deal.sector] ?? Globe2;
   const localizedDeal = localizeDealContent(deal, language);
-  const stageWord = language === 'fr' ? 'Étape' : language === 'zh' ? '阶段' : 'Stage';
+  const stageWord = lang === 'fr' ? 'Étape' : lang === 'zh' ? '阶段' : 'Stage';
   const isInstitutionalOnly = deal.institutional_only;
   const isVerified = verificationStatus === 'verified_institutional';
   const isPending = !!verificationStatus && verificationStatus === 'pending';
@@ -186,6 +186,7 @@ const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageD
 
 const DealFlow = () => {
   const { t, language } = useLanguage();
+  const lang = language === 'wo' ? 'fr' : language;
   const dp = t.dealFlowPage;
   const { user } = useAuth();
   const [deals, setDeals] = useState<Deal[]>([]);
@@ -325,7 +326,7 @@ const DealFlow = () => {
                 {sectors.map(s => (
                   <button key={s} onClick={() => setFilterSector(s)}
                     className={`px-3 py-1 text-xs rounded border transition-colors ${filterSector === s ? 'bg-accent text-atlantic-900 border-accent font-semibold' : 'border-border text-muted-foreground hover:border-accent/50 hover:text-foreground'}`}>
-                    {s === 'All' ? (language === 'fr' ? 'Tous' : language === 'zh' ? '全部' : 'All') : translateDealSector(s, language)}
+                    {s === 'All' ? (lang === 'fr' ? 'Tous' : lang === 'zh' ? '全部' : 'All') : translateDealSector(s, language)}
                   </button>
                 ))}
               </div>
