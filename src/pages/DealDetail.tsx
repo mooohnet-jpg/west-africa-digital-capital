@@ -57,7 +57,7 @@ const STAGE_COLORS: Record<Stage, string> = {
 };
 
 // Generate realistic capital stack data based on deal
-const getCapitalStack = (deal: Deal, lang: 'en' | 'fr' | 'zh') => {
+const getCapitalStack = (deal: Deal, lang: UiLanguage) => {
   const totalStr = deal.capital_requirement.replace(/[^0-9.]/g, '');
   const total = parseFloat(totalStr) || 100;
   const isMining = deal.sector === 'Mining';
@@ -102,7 +102,7 @@ const getIRRSensitivity = (deal: Deal) => {
   ];
 };
 
-const getRiskMatrix = (deal: Deal, lang: 'en' | 'fr' | 'zh') => {
+const getRiskMatrix = (deal: Deal, lang: UiLanguage) => {
   const n = (en: string, fr: string, zh: string) => lang === 'fr' ? fr : lang === 'zh' ? zh : en;
   const base = [
     { risk: n('Sovereign / Political Risk', 'Risque Souverain / Politique', '主权/政治风险'), likelihood: 'Low', impact: 'High', mitigation: n('Multilateral DFI co-investment provides implicit sovereign comfort; bilateral treaty protections in place.', 'Le co-investissement multilatéral DFI offre un confort souverain implicite ; protections bilatérales en place.', '多边DFI联合投资提供隐性主权保障；双边条约保护已到位。') },
@@ -124,7 +124,7 @@ const LIKELIHOOD_COLOR: Record<string, string> = {
   High: 'text-destructive bg-destructive/10 border-destructive/20',
 };
 
-const getCommitmentRanges = (language: 'en' | 'fr' | 'zh') => {
+const getCommitmentRanges = (language: UiLanguage) => {
   if (lang === 'fr') return ['Moins de 5M$', '5M$ – 25M$', '25M$ – 50M$', '50M$ – 100M$', '100M$+'];
   if (lang === 'zh') return ['低于500万美元', '500万–2500万美元', '2500万–5000万美元', '5000万–1亿美元', '1亿美元以上'];
   return ['Under $5M', '$5M – $25M', '$25M – $50M', '$50M – $100M', '$100M+'];
