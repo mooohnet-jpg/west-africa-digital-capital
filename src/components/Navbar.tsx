@@ -86,7 +86,7 @@ const Navbar = () => {
       )}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center h-16 gap-6 xl:gap-8">
           {/* Logo */}
           <Link to="/" className="flex flex-col leading-none group shrink-0">
             <span className="label-caps text-accent tracking-widest text-[0.58rem] opacity-90">
@@ -104,7 +104,7 @@ const Navbar = () => {
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  'px-3 py-2 text-[0.78rem] font-medium tracking-wide transition-colors duration-200 rounded',
+                  'px-2 xl:px-3 py-2 text-[0.78rem] font-medium tracking-wide transition-colors duration-200 rounded whitespace-nowrap',
                   location.pathname === link.href
                     ? 'text-accent'
                     : 'text-sand-300 hover:text-sand-50'
@@ -116,7 +116,8 @@ const Navbar = () => {
           </div>
 
           {/* Right Controls */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 ml-auto shrink-0">
+
             {/* Admin notification bell */}
             {isAdmin && (
               <Link to="/admin" className="relative p-2 text-sand-300 hover:text-accent transition-colors">
@@ -133,12 +134,13 @@ const Navbar = () => {
             <div className="relative">
               <button
                 onClick={() => { setLangOpen(!langOpen); setUserOpen(false); }}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sand-300 hover:text-accent transition-colors text-sm font-medium rounded border border-sand-200/20 hover:border-accent/40"
+                className="flex items-center justify-between gap-1.5 w-[132px] px-3 py-1.5 text-sand-300 hover:text-accent transition-colors text-sm font-medium rounded border border-sand-200/20 hover:border-accent/40"
               >
-                <Globe size={13} />
-                <span>{currentLang?.flag} {currentLang?.nativeLabel}</span>
-                <ChevronDown size={12} className={cn('transition-transform', langOpen && 'rotate-180')} />
+                <Globe size={13} className="shrink-0" />
+                <span className="flex-1 truncate text-left">{currentLang?.flag} {currentLang?.nativeLabel}</span>
+                <ChevronDown size={12} className={cn('shrink-0 transition-transform', langOpen && 'rotate-180')} />
               </button>
+
               {langOpen && (
                 <div className="absolute right-0 top-full mt-2 w-44 bg-atlantic-800 border border-sand-200/10 rounded shadow-xl overflow-hidden z-50">
                   {LANGUAGES.map(lang => (
@@ -241,7 +243,8 @@ const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button
-            className="lg:hidden text-sand-200 hover:text-accent transition-colors p-1"
+            className="lg:hidden ml-auto text-sand-200 hover:text-accent transition-colors p-1"
+
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
