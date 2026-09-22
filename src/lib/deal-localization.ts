@@ -242,7 +242,7 @@ export const translateScenario = (scenario: string, language: UiLanguage) => SCE
 export const translateSeverity = (severity: string, language: UiLanguage) => SEVERITY_MAP[mapLang(language)][severity] || severity;
 
 export function localizeDealContent<T extends DealLike>(deal: T, language: UiLanguage): T {
-  const override = language !== 'en' ? DEAL_OVERRIDES[deal.id]?.[language] : undefined;
+  const override = DEAL_OVERRIDES[deal.id]?.[mapLang(language) as 'fr' | 'zh'];
   return {
     ...deal,
     name: override?.name || deal.name,
