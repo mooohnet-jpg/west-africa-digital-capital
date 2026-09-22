@@ -86,7 +86,7 @@ const Navbar = () => {
       )}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center h-16 gap-6 xl:gap-8">
           {/* Logo */}
           <Link to="/" className="flex flex-col leading-none group shrink-0">
             <span className="label-caps text-accent tracking-widest text-[0.58rem] opacity-90">
@@ -104,7 +104,7 @@ const Navbar = () => {
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  'px-3 py-2 text-[0.78rem] font-medium tracking-wide transition-colors duration-200 rounded',
+                  'px-2 xl:px-3 py-2 text-[0.78rem] font-medium tracking-wide transition-colors duration-200 rounded whitespace-nowrap',
                   location.pathname === link.href
                     ? 'text-accent'
                     : 'text-sand-300 hover:text-sand-50'
@@ -116,7 +116,8 @@ const Navbar = () => {
           </div>
 
           {/* Right Controls */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 ml-auto shrink-0">
+
             {/* Admin notification bell */}
             {isAdmin && (
               <Link to="/admin" className="relative p-2 text-sand-300 hover:text-accent transition-colors">
