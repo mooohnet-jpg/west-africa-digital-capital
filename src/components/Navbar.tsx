@@ -146,14 +146,17 @@ const Navbar = () => {
                       key={lang.code}
                       onClick={() => { setLanguage(lang.code); setLangOpen(false); }}
                       className={cn(
-                        'w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-colors',
+                        'w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-all duration-150 border-l-2',
                         language === lang.code
-                          ? 'bg-accent/20 text-accent font-medium'
-                          : 'text-sand-200 hover:bg-atlantic-700 hover:text-sand-50'
+                          ? 'bg-accent/20 text-accent font-medium border-l-accent'
+                          : 'border-l-transparent text-sand-200 hover:bg-accent/15 hover:text-accent hover:border-l-accent/60 focus-visible:bg-accent/20 focus-visible:text-accent focus-visible:border-l-accent focus-visible:outline-none'
                       )}
                     >
                       <span>{lang.flag}</span>
                       <span>{lang.nativeLabel}</span>
+                      {language === lang.code && (
+                        <span className="ml-auto w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+                      )}
                     </button>
                   ))}
                 </div>
