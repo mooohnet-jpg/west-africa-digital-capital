@@ -1673,7 +1673,7 @@ const translations: Record<Language, TranslationSet> = {
     footer: {
       tagline: 'Senegaal Capital Intelligence — Xam-Xam Njëkk bu Dëkk',
       disclaimer: 'Baajeef bi di xam-xam rekk, du sàngal jëf-jël walla dëkk-dëkk.',
-      copyright: '© 2025 Senegaal Capital Intelligence. Mbooloo yépp seen.',
+      copyright: '© 2026 Senegaal Capital Intelligence. Mbooloo yépp seen.',
       platformLabel: 'Barayu liggéey',
       intelligenceLabel: 'Buntu Xam-xam',
       linkHome: 'Kër gi',
@@ -2588,7 +2588,7 @@ const translations: Record<Language, TranslationSet> = {
     footer: {
       tagline: 'Senegal Capital Intelligence — Ricerca d\'Investimento di Livello Sovrano',
       disclaimer: 'Questa piattaforma fornisce contenuti analitici e informativi per il pubblico istituzionale. Niente qui costituisce consulenza finanziaria, legale o d\'investimento.',
-      copyright: '© 2025 Senegal Capital Intelligence. Tutti i diritti riservati.',
+      copyright: '© 2026 Senegal Capital Intelligence. Tutti i diritti riservati.',
       platformLabel: 'Piattaforma',
       intelligenceLabel: 'Portale Intelligence',
       linkHome: 'Home',
