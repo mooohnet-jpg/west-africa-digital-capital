@@ -134,12 +134,13 @@ const Navbar = () => {
             <div className="relative">
               <button
                 onClick={() => { setLangOpen(!langOpen); setUserOpen(false); }}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sand-300 hover:text-accent transition-colors text-sm font-medium rounded border border-sand-200/20 hover:border-accent/40"
+                className="flex items-center justify-between gap-1.5 w-[132px] px-3 py-1.5 text-sand-300 hover:text-accent transition-colors text-sm font-medium rounded border border-sand-200/20 hover:border-accent/40"
               >
-                <Globe size={13} />
-                <span>{currentLang?.flag} {currentLang?.nativeLabel}</span>
-                <ChevronDown size={12} className={cn('transition-transform', langOpen && 'rotate-180')} />
+                <Globe size={13} className="shrink-0" />
+                <span className="flex-1 truncate text-left">{currentLang?.flag} {currentLang?.nativeLabel}</span>
+                <ChevronDown size={12} className={cn('shrink-0 transition-transform', langOpen && 'rotate-180')} />
               </button>
+
               {langOpen && (
                 <div className="absolute right-0 top-full mt-2 w-44 bg-atlantic-800 border border-sand-200/10 rounded shadow-xl overflow-hidden z-50">
                   {LANGUAGES.map(lang => (
