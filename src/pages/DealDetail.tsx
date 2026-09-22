@@ -13,7 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/i18n/LanguageContext';
 import ScrollReveal from '@/components/ScrollReveal';
-import { localizeDealContent, translateDealStage, translateDealStatus, translateScenario, translateSeverity } from '@/lib/deal-localization';
+import { localizeDealContent, translateDealStage, translateDealStatus, translateScenario, translateSeverity, type UiLanguage } from '@/lib/deal-localization';
 
 type Stage = 'Origination' | 'Structuring' | 'Due Diligence' | 'Term Sheet' | 'Closing';
 type Status = 'Active' | 'Monitoring' | 'Closed';
@@ -63,7 +63,7 @@ const getCapitalStack = (deal: Deal, lang: UiLanguage) => {
   const isMining = deal.sector === 'Mining';
   const isEnergy = deal.sector === 'Energy & Gas';
 
-  const n = (en: string, fr: string, zh: string) => lang === 'fr' ? fr : lang === 'zh' ? zh : en;
+  const n = (en: string, fr: string, zh: string) => (lang === 'wo' || lang === 'fr') ? fr : lang === 'zh' ? zh : en;
 
   if (isEnergy) return [
     { name: n('DFI Senior Debt', 'Dette Senior DFI', 'DFI高级债务'), amount: +(total * 0.40).toFixed(1), fill: 'hsl(var(--primary))' },
@@ -103,7 +103,7 @@ const getIRRSensitivity = (deal: Deal) => {
 };
 
 const getRiskMatrix = (deal: Deal, lang: UiLanguage) => {
-  const n = (en: string, fr: string, zh: string) => lang === 'fr' ? fr : lang === 'zh' ? zh : en;
+  const n = (en: string, fr: string, zh: string) => (lang === 'wo' || lang === 'fr') ? fr : lang === 'zh' ? zh : en;
   const base = [
     { risk: n('Sovereign / Political Risk', 'Risque Souverain / Politique', '主权/政治风险'), likelihood: 'Low', impact: 'High', mitigation: n('Multilateral DFI co-investment provides implicit sovereign comfort; bilateral treaty protections in place.', 'Le co-investissement multilatéral DFI offre un confort souverain implicite ; protections bilatérales en place.', '多边DFI联合投资提供隐性主权保障；双边条约保护已到位。') },
     { risk: n('Currency & FX Risk', 'Risque de Change', '货币与外汇风险'), likelihood: 'Medium', impact: 'Medium', mitigation: n('USD-denominated revenue streams with partial CFA franc hedging via BCEAO mechanisms.', 'Flux de revenus libellés en USD avec couverture partielle en franc CFA via les mécanismes BCEAO.', '以美元计价的收入流，通过BCEAO机制进行部分CFA法郎对冲。') },
