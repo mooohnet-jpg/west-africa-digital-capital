@@ -4,8 +4,9 @@ import { useLanguage } from '@/i18n/LanguageContext';
 
 const InstitutionalAccessPage = () => {
   const { language } = useLanguage();
+  const lang = language === 'wo' ? 'fr' : language;
 
-  const t = language === 'fr' ? {
+  const t = lang === 'fr' ? {
     back: 'Retour', title: 'Accès Institutionnel', subtitle: 'Cadre d\'Éligibilité & Vérification',
     intro: 'Senegal Capital Intelligence offre un accès exclusif à l\'intelligence d\'investissement de qualité souveraine. L\'accès institutionnel est réservé aux partenaires vérifiés répondant aux critères suivants.',
     eligTitle: 'Critères d\'Éligibilité',
@@ -18,7 +19,7 @@ const InstitutionalAccessPage = () => {
       { name: 'Institutionnel Vérifié', desc: 'Analyses complètes, rapports premium, documents institutionnels, formulaires d\'expression d\'intérêt' },
     ],
     cta: 'Demander l\'Accès Institutionnel',
-  } : language === 'zh' ? {
+  } : lang === 'zh' ? {
     back: '返回', title: '机构准入', subtitle: '资格与验证框架',
     intro: 'Senegal Capital Intelligence提供主权级投资情报的独家访问权限。机构准入仅限符合以下标准的验证合作伙伴。',
     eligTitle: '资格标准',

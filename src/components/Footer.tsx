@@ -4,6 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 
 const Footer = () => {
   const { t, language } = useLanguage();
+  const lang = language === 'wo' ? 'fr' : language;
   const f = t.footer;
   const { user } = useAuth();
 
@@ -88,9 +89,9 @@ const Footer = () => {
           <div className="flex items-center justify-center gap-2 flex-wrap">
             <div className="h-px w-8 bg-accent/40" />
             <p className="text-sm text-sand-300 leading-relaxed text-center">
-              {language === 'fr' ? 'Plateforme conçue et initiée par' : language === 'zh' ? '平台由以下人员构建和发起' : 'Platform built and initiated by'}{' '}
+              {lang === 'fr' ? 'Plateforme conçue et initiée par' : lang === 'zh' ? '平台由以下人员构建和发起' : 'Platform built and initiated by'}{' '}
               <span className="text-accent font-bold">Carlo Trotta</span>{' '}
-              — {language === 'fr' ? 'pionnier d\'une nouvelle économie pour l\'indépendance financière de l\'Afrique.' : language === 'zh' ? '非洲金融独立新经济的开拓者。' : 'pioneering a new economy empowering Africa\'s financial independence.'}
+              — {lang === 'fr' ? 'pionnier d\'une nouvelle économie pour l\'indépendance financière de l\'Afrique.' : lang === 'zh' ? '非洲金融独立新经济的开拓者。' : 'pioneering a new economy empowering Africa\'s financial independence.'}
             </p>
             <div className="h-px w-8 bg-accent/40" />
           </div>

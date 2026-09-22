@@ -1,4 +1,6 @@
-export type UiLanguage = 'en' | 'fr' | 'zh';
+export type UiLanguage = 'en' | 'fr' | 'wo' | 'zh' | 'it';
+type MappedLang = 'en' | 'fr' | 'zh';
+const mapLang = (l: UiLanguage): MappedLang => (l === 'wo' ? 'fr' : l === 'it' ? 'en' : l);
 
 interface DealLike {
   id: string;
@@ -11,7 +13,7 @@ interface DealLike {
   tags: string[];
 }
 
-const STAGE_MAP: Record<UiLanguage, Record<string, string>> = {
+const STAGE_MAP: Record<MappedLang, Record<string, string>> = {
   en: {
     Origination: 'Origination',
     Structuring: 'Structuring',
@@ -35,13 +37,13 @@ const STAGE_MAP: Record<UiLanguage, Record<string, string>> = {
   },
 };
 
-const STATUS_MAP: Record<UiLanguage, Record<string, string>> = {
+const STATUS_MAP: Record<MappedLang, Record<string, string>> = {
   en: { Active: 'Active', Monitoring: 'Monitoring', Closed: 'Closed' },
   fr: { Active: 'Actif', Monitoring: 'Surveillance', Closed: 'Clôturé' },
   zh: { Active: '活跃', Monitoring: '观察中', Closed: '已关闭' },
 };
 
-const SECTOR_MAP: Record<UiLanguage, Record<string, string>> = {
+const SECTOR_MAP: Record<MappedLang, Record<string, string>> = {
   en: {
     'Energy & Gas': 'Energy & Gas',
     'Ports & Logistics': 'Ports & Logistics',
@@ -68,7 +70,7 @@ const SECTOR_MAP: Record<UiLanguage, Record<string, string>> = {
   },
 };
 
-const COUNTRY_MAP: Record<UiLanguage, Record<string, string>> = {
+const COUNTRY_MAP: Record<MappedLang, Record<string, string>> = {
   en: {},
   fr: {
     Senegal: 'Sénégal',
@@ -86,7 +88,7 @@ const COUNTRY_MAP: Record<UiLanguage, Record<string, string>> = {
   },
 };
 
-const TAG_MAP: Record<UiLanguage, Record<string, string>> = {
+const TAG_MAP: Record<MappedLang, Record<string, string>> = {
   en: {},
   fr: {
     LNG: 'GNL',
@@ -207,7 +209,7 @@ const DEAL_OVERRIDES: Record<string, Partial<Record<'fr' | 'zh', { name: string;
   },
 };
 
-const SCENARIO_MAP: Record<UiLanguage, Record<string, string>> = {
+const SCENARIO_MAP: Record<MappedLang, Record<string, string>> = {
   en: {},
   fr: {
     'Bear Case': 'Scénario Baissier',
@@ -225,22 +227,22 @@ const SCENARIO_MAP: Record<UiLanguage, Record<string, string>> = {
   },
 };
 
-const SEVERITY_MAP: Record<UiLanguage, Record<string, string>> = {
+const SEVERITY_MAP: Record<MappedLang, Record<string, string>> = {
   en: {},
   fr: { Low: 'Faible', Medium: 'Moyenne', High: 'Élevée' },
   zh: { Low: '低', Medium: '中', High: '高' },
 };
 
-export const translateDealStage = (stage: string, language: UiLanguage) => STAGE_MAP[language][stage] || stage;
-export const translateDealStatus = (status: string, language: UiLanguage) => STATUS_MAP[language][status] || status;
-export const translateDealSector = (sector: string, language: UiLanguage) => SECTOR_MAP[language][sector] || sector;
-export const translateDealCountry = (country: string, language: UiLanguage) => COUNTRY_MAP[language][country] || country;
-export const translateDealTag = (tag: string, language: UiLanguage) => TAG_MAP[language][tag] || tag;
-export const translateScenario = (scenario: string, language: UiLanguage) => SCENARIO_MAP[language][scenario] || scenario;
-export const translateSeverity = (severity: string, language: UiLanguage) => SEVERITY_MAP[language][severity] || severity;
+export const translateDealStage = (stage: string, language: UiLanguage) => STAGE_MAP[mapLang(language)][stage] || stage;
+export const translateDealStatus = (status: string, language: UiLanguage) => STATUS_MAP[mapLang(language)][status] || status;
+export const translateDealSector = (sector: string, language: UiLanguage) => SECTOR_MAP[mapLang(language)][sector] || sector;
+export const translateDealCountry = (country: string, language: UiLanguage) => COUNTRY_MAP[mapLang(language)][country] || country;
+export const translateDealTag = (tag: string, language: UiLanguage) => TAG_MAP[mapLang(language)][tag] || tag;
+export const translateScenario = (scenario: string, language: UiLanguage) => SCENARIO_MAP[mapLang(language)][scenario] || scenario;
+export const translateSeverity = (severity: string, language: UiLanguage) => SEVERITY_MAP[mapLang(language)][severity] || severity;
 
 export function localizeDealContent<T extends DealLike>(deal: T, language: UiLanguage): T {
-  const override = language !== 'en' ? DEAL_OVERRIDES[deal.id]?.[language] : undefined;
+  const override = DEAL_OVERRIDES[deal.id]?.[mapLang(language) as 'fr' | 'zh'];
   return {
     ...deal,
     name: override?.name || deal.name,

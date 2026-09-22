@@ -5,6 +5,7 @@ import {
   Filter, ArrowRight, Activity, Lock, Loader2, Shield, Clock
 } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import type { UiLanguage } from '@/lib/deal-localization';
 import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -48,7 +49,7 @@ const StageBar = ({ stage }: { stage: Stage }) => {
   );
 };
 
-const PendingGate = ({ deal, dp, language }: { deal: Deal; dp: any; language: 'en' | 'fr' | 'zh' }) => (
+const PendingGate = ({ deal, dp, language }: { deal: Deal; dp: any; language: UiLanguage }) => (
   <article className="bg-card border border-primary/20 rounded shadow-card overflow-hidden relative">
     <div className="absolute inset-0 bg-primary/5 backdrop-blur-[1px] z-10 flex flex-col items-center justify-center p-6 text-center">
       <div className="w-10 h-10 bg-accent/10 border border-accent/30 rounded-full flex items-center justify-center mb-3">
@@ -69,11 +70,12 @@ const PendingGate = ({ deal, dp, language }: { deal: Deal; dp: any; language: 'e
 );
 
 const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageDisplay, language }: {
-  deal: Deal; index: number; verificationStatus: VerificationStatus | null; isAuthenticated: boolean; dp: any; stageDisplay: (s: string) => string; language: 'en' | 'fr' | 'zh';
+  deal: Deal; index: number; verificationStatus: VerificationStatus | null; isAuthenticated: boolean; dp: any; stageDisplay: (s: string) => string; language: UiLanguage;
 }) => {
   const Icon = SECTOR_ICONS[deal.sector] ?? Globe2;
   const localizedDeal = localizeDealContent(deal, language);
-  const stageWord = language === 'fr' ? 'Étape' : language === 'zh' ? '阶段' : 'Stage';
+  const lang = language === 'wo' ? 'fr' : language;
+  const stageWord = lang === 'fr' ? 'Étape' : lang === 'zh' ? '阶段' : 'Stage';
   const isInstitutionalOnly = deal.institutional_only;
   const isVerified = verificationStatus === 'verified_institutional';
   const isPending = !!verificationStatus && verificationStatus === 'pending';
@@ -186,6 +188,7 @@ const DealCard = ({ deal, index, verificationStatus, isAuthenticated, dp, stageD
 
 const DealFlow = () => {
   const { t, language } = useLanguage();
+  const lang = language === 'wo' ? 'fr' : language;
   const dp = t.dealFlowPage;
   const { user } = useAuth();
   const [deals, setDeals] = useState<Deal[]>([]);
@@ -325,7 +328,7 @@ const DealFlow = () => {
                 {sectors.map(s => (
                   <button key={s} onClick={() => setFilterSector(s)}
                     className={`px-3 py-1 text-xs rounded border transition-colors ${filterSector === s ? 'bg-accent text-atlantic-900 border-accent font-semibold' : 'border-border text-muted-foreground hover:border-accent/50 hover:text-foreground'}`}>
-                    {s === 'All' ? (language === 'fr' ? 'Tous' : language === 'zh' ? '全部' : 'All') : translateDealSector(s, language)}
+                    {s === 'All' ? (lang === 'fr' ? 'Tous' : lang === 'zh' ? '全部' : 'All') : translateDealSector(s, language)}
                   </button>
                 ))}
               </div>

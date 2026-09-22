@@ -36,6 +36,7 @@ const Portal = () => {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { t, language } = useLanguage();
+  const lang = language === 'wo' ? 'fr' : language;
   const p = t.portalPage;
   const [profile, setProfile] = useState<Profile | null>(null);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
@@ -43,9 +44,9 @@ const Portal = () => {
   const [aiSuggestions, setAiSuggestions] = useState<string[]>([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   const [loading, setLoading] = useState(true);
-  const reportLinks = language === 'fr'
+  const reportLinks = lang === 'fr'
     ? { rwa: 'Rapport ARR Stratégique', solar: 'Rapport Tokenisation Solaire' }
-    : language === 'zh'
+    : lang === 'zh'
     ? { rwa: 'RWA战略报告', solar: '太阳能代币化报告' }
     : { rwa: 'RWA Strategic Report', solar: 'Solar Tokenization Report' };
 
@@ -283,7 +284,7 @@ const Portal = () => {
                       <Shield size={12} /> {p.linkDealFlow}
                     </Link>
                     <Link to="/portal/profile" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
-                      <User size={12} /> {language === 'fr' ? 'Mon Profil' : language === 'zh' ? '我的资料' : 'My Profile'}
+                      <User size={12} /> {lang === 'fr' ? 'Mon Profil' : lang === 'zh' ? '我的资料' : 'My Profile'}
                     </Link>
                     <Link to="/portal/submit-proposal" className="flex items-center gap-2 text-sm text-primary hover:text-primary-light transition-colors">
                       <Send size={12} /> {p.linkSubmitProposal}

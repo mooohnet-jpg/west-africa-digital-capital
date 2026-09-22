@@ -24,7 +24,7 @@ const RWAPdf = () => {
     finally { setDownloading(false); }
   };
 
-  const L = language as Lang;
+  const L = (language === 'wo' ? 'fr' : language) as Lang;
   const labels = {
     back: n(L, 'Back to RWA & Digital', 'Retour à ARR & Numérique', '返回实物资产与数字化'),
     download: n(L, 'Download PDF', 'Télécharger le PDF', '下载PDF'),
