@@ -24,6 +24,10 @@ const Leadership = () => {
     { name: lp.minister2Name, title: lp.minister2Title, context: lp.minister2Context, focus: lp.minister2Focus },
     { name: lp.minister3Name, title: lp.minister3Title, context: lp.minister3Context, focus: lp.minister3Focus },
     { name: lp.minister4Name, title: lp.minister4Title, context: lp.minister4Context, focus: lp.minister4Focus },
+    { name: lp.minister5Name, title: lp.minister5Title, context: lp.minister5Context, focus: lp.minister5Focus },
+    { name: lp.minister6Name, title: lp.minister6Title, context: lp.minister6Context, focus: lp.minister6Focus },
+    { name: lp.minister7Name, title: lp.minister7Title, context: lp.minister7Context, focus: lp.minister7Focus },
+    { name: lp.minister8Name, title: lp.minister8Title, context: lp.minister8Context, focus: lp.minister8Focus },
   ];
 
   const services = [
