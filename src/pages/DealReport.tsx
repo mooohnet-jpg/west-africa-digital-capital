@@ -190,6 +190,7 @@ const DealReport = () => {
       },
   };
   const rl = rlMap[lang] ?? rlMap.en;
+  const reportDate = pick({ en: REPORT_DATE, fr: 'Février 2026', zh: '2026年2月', it: 'Febbraio 2026', wo: 'Féewiriye 2026' });
 
   // Derive analytical content from deal data
   const capitalStack = (() => {
@@ -350,7 +351,7 @@ const DealReport = () => {
             <div className="h-px bg-sand-200/15 mb-8" />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8">
               {[
-                  { label: rl.publicationDate, value: REPORT_DATE },
+                  { label: rl.publicationDate, value: reportDate },
                   { label: rl.classification, value: rl.classificationValue },
                   { label: rl.capitalSought, value: deal.capital_requirement },
               ].map(m => (
@@ -374,7 +375,7 @@ const DealReport = () => {
               <div className="h-4 w-1 bg-accent rounded-full" />
               <span className="label-caps text-muted-foreground text-[0.6rem]">Senegal Capital Intelligence · {rptNum}</span>
             </div>
-            <span className="label-caps text-muted-foreground text-[0.6rem]">{REPORT_DATE}</span>
+            <span className="label-caps text-muted-foreground text-[0.6rem]">{reportDate}</span>
           </div>
 
           <div className="px-4 sm:px-16 print:px-12 py-12 space-y-12">
@@ -569,7 +570,7 @@ const DealReport = () => {
                 <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
                   <div>
                     <p className="label-caps text-muted-foreground text-[0.58rem]">Senegal Capital Intelligence</p>
-                    <p className="text-xs text-muted-foreground">{rl.sovereignResearch} · {REPORT_DATE}</p>
+                    <p className="text-xs text-muted-foreground">{rl.sovereignResearch} · {reportDate}</p>
                   </div>
                   <p className="font-mono text-muted-foreground text-[0.65rem]">{rptNum}</p>
                 </div>
