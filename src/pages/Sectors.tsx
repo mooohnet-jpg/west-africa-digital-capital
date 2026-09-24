@@ -22,7 +22,7 @@ interface SectorBlock {
 
 const Sectors = () => {
   const { t, language } = useLanguage();
-  const lang = language === 'wo' ? 'fr' : language;
+  const lang = language;
   const sp = t.sectorsPage;
 
   const sectors: SectorBlock[] = [

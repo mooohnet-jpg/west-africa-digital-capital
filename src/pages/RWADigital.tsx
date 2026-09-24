@@ -8,7 +8,7 @@ import rwaImage from '@/assets/rwa-digital.jpg';
 
 const RWADigital = () => {
   const { t, language } = useLanguage();
-  const lang = language === 'wo' ? 'fr' : language;
+  const lang = language;
   const rp = t.rwaPage;
 
   const subsections = [
