@@ -8,7 +8,7 @@ import rwaImage from '@/assets/rwa-digital.jpg';
 
 const RWADigital = () => {
   const { t, language } = useLanguage();
-  const lang = language === 'wo' ? 'fr' : language;
+  const lang = language;
   const rp = t.rwaPage;
 
   const subsections = [
@@ -202,18 +202,18 @@ const RWADigital = () => {
             <div className="max-w-2xl mx-auto text-center mt-16">
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link to="/portal/rwa-models" className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-atlantic-900 font-bold text-sm rounded-lg hover:bg-accent-light transition-colors shadow-lg shadow-accent/20">
-                  {lang === 'fr' ? 'Explorer les Modèles de Structuration ARR' : lang === 'zh' ? '探索RWA结构化模型' : 'Explore RWA Structuring Models'} <ArrowRight size={16} />
+                  {lang === 'wo' ? 'Seetlu Modeli Tëralinu RWA yi' : lang === 'fr' ? 'Explorer les Modèles de Structuration ARR' : lang === 'zh' ? '探索RWA结构化模型' : 'Explore RWA Structuring Models'} <ArrowRight size={16} />
                 </Link>
                 <Link to="/rwa-pdf" className="inline-flex items-center gap-2 px-8 py-4 border border-sand-200/30 text-sand-200 font-semibold text-sm rounded-lg hover:border-accent/60 hover:text-accent transition-colors">
                   <Download size={16} />
-                  {lang === 'fr' ? 'Rapport Stratégique RWA (PDF)' : lang === 'zh' ? 'RWA战略报告 (PDF)' : 'RWA Strategic Report (PDF)'}
+                  {lang === 'wo' ? 'Rapoor Strateji RWA (PDF)' : lang === 'fr' ? 'Rapport Stratégique RWA (PDF)' : lang === 'zh' ? 'RWA战略报告 (PDF)' : 'RWA Strategic Report (PDF)'}
                 </Link>
                 <Link to="/solar-pdf" className="inline-flex items-center gap-2 px-8 py-4 border border-sand-200/30 text-sand-200 font-semibold text-sm rounded-lg hover:border-accent/60 hover:text-accent transition-colors">
                   <Download size={16} />
-                  {lang === 'fr' ? 'Rapport Tokenisation Solaire (PDF)' : lang === 'zh' ? '太阳能代币化报告 (PDF)' : 'Solar Tokenization Report (PDF)'}
+                  {lang === 'wo' ? 'Rapoor Tokenisasiyoŋu Energi Jant (PDF)' : lang === 'fr' ? 'Rapport Tokenisation Solaire (PDF)' : lang === 'zh' ? '太阳能代币化报告 (PDF)' : 'Solar Tokenization Report (PDF)'}
                 </Link>
               </div>
-              <p className="text-sand-500 text-xs mt-4">{lang === 'fr' ? 'Accédez aux cadres de tokenisation détaillés, aux guides réglementaires et aux guides de structuration institutionnelle.' : lang === 'zh' ? '获取详细的代币化框架、监管蓝图和机构结构化指南。' : 'Access detailed tokenization frameworks, regulatory blueprints, and institutional structuring guides.'}</p>
+              <p className="text-sand-500 text-xs mt-4">{lang === 'wo' ? 'Jot ci cadre yu leer ci tokenisasiyoŋ, gindi yu yoon ak gindi ngir tëralin yu kuréel yi.' : lang === 'fr' ? 'Accédez aux cadres de tokenisation détaillés, aux guides réglementaires et aux guides de structuration institutionnelle.' : lang === 'zh' ? '获取详细的代币化框架、监管蓝图和机构结构化指南。' : 'Access detailed tokenization frameworks, regulatory blueprints, and institutional structuring guides.'}</p>
             </div>
           </ScrollReveal>
         </div>
