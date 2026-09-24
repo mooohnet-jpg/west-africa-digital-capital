@@ -73,7 +73,7 @@ const SECTOR_MAP: Record<MappedLang, Record<string, string>> = {
     Agriculture: '农业',
   },
   it: { 'Energy & Gas': 'Energia e Gas', 'Ports & Logistics': 'Porti e Logistica', 'Real Estate': 'Immobiliare', Mining: 'Minerario', 'Digital Finance': 'Finanza Digitale', Agriculture: 'Agricoltura' },
-  wo: { 'Energy & Gas': 'Energi ak Gaas', 'Ports & Logistics': 'Waxtaan ak Lojistig', 'Real Estate': 'Kër ak Suuf', Mining: 'Mbeñ', 'Digital Finance': 'Koppar Dijitaal', Agriculture: 'Mbay' },
+  wo: { 'Energy & Gas': 'Energi ak Gaas', 'Ports & Logistics': 'Pòr ak Lojistig', 'Real Estate': 'Kër ak Suuf', Mining: 'Mbeñ', 'Digital Finance': 'Koppar Dijitaal', Agriculture: 'Mbay' },
 };
 
 const COUNTRY_MAP: Record<MappedLang, Record<string, string>> = {
@@ -153,7 +153,7 @@ const TAG_MAP: Record<MappedLang, Record<string, string>> = {
     IFAD: '农发基金',
   },
   it: { LNG: 'GNL', Infrastructure: 'Infrastrutture', 'Project Finance': 'Project Finance', ECOWAS: 'ECOWAS', Port: 'Porto', Logistics: 'Logistica', 'Infrastructure Bond': 'Obbligazione Infrastrutturale', Regional: 'Regionale', 'Real Estate': 'Immobiliare', 'Smart City': 'Smart City', 'Mixed-Use': 'Uso Misto', Tokenization: 'Tokenizzazione', Mining: 'Minerario', Phosphate: 'Fosfati', Royalty: 'Royalty', Blended: 'Misto', Finance: 'Finanza', Fintech: 'Fintech', Stablecoin: 'Stablecoin', Payment: 'Pagamenti', Rail: 'Corridoio', Agriculture: 'Agricoltura', Digital: 'Digitale', Impact: 'Impatto', IFAD: 'IFAD' },
-  wo: { LNG: 'GNL', Infrastructure: 'Infrastruktuur', 'Project Finance': 'Koppar Porose', ECOWAS: 'CEDEAO', Port: 'Waxtaan', Logistics: 'Lojistig', 'Infrastructure Bond': 'Obligaasiyoŋ Infrastruktuur', Regional: 'Gox', 'Real Estate': 'Kër ak Suuf', 'Smart City': 'Dëkk bu Xel', 'Mixed-Use': 'Jëfandikoo bu Boole', Tokenization: 'Tokenisaasiyoŋ', Mining: 'Mbeñ', Phosphate: 'Fosfaat', Royalty: 'Njëg Sañ-sañ', Blended: 'Boole', Finance: 'Koppar', Fintech: 'Fintech', Stablecoin: 'Stablecoin', Payment: 'Fey', Rail: 'Yoon', Agriculture: 'Mbay', Digital: 'Dijitaal', Impact: 'Njariñ', IFAD: 'FIDA' },
+  wo: { LNG: 'GNL', Infrastructure: 'Infrastruktuur', 'Project Finance': 'Koppar Porose', ECOWAS: 'CEDEAO', Port: 'Pòr', Logistics: 'Lojistig', 'Infrastructure Bond': 'Obligaasiyoŋ Infrastruktuur', Regional: 'Gox', 'Real Estate': 'Kër ak Suuf', 'Smart City': 'Dëkk bu Xel', 'Mixed-Use': 'Jëfandikoo bu Boole', Tokenization: 'Tokenisaasiyoŋ', Mining: 'Mbeñ', Phosphate: 'Fosfaat', Royalty: 'Njëg Sañ-sañ', Blended: 'Boole', Finance: 'Koppar', Fintech: 'Fintech', Stablecoin: 'Stablecoin', Payment: 'Fey', Rail: 'Yoon', Agriculture: 'Mbay', Digital: 'Dijitaal', Impact: 'Njariñ', IFAD: 'FIDA' },
 };
 
 const DEAL_OVERRIDES: Record<string, Partial<Record<'fr' | 'zh' | 'it' | 'wo', { name: string; summary: string }>>> = {
@@ -179,7 +179,7 @@ const DEAL_OVERRIDES: Record<string, Partial<Record<'fr' | 'zh' | 'it' | 'wo', {
       summary: '新建集装箱码头扩建及内陆物流走廊开发。采用25年特许经营结构，并提供主权最低收入保障。',
     },
     it: { name: 'Corridoio Logistico del Porto di Dakar — Obbligazione di Concessione', summary: 'Espansione di un terminal container greenfield e sviluppo di un corridoio logistico interno. Struttura di concessione di 25 anni con garanzia sovrana di ricavo minimo.' },
-    wo: { name: 'Yoonu Lojistig Waxtaanu Ndakaaru — Obligaasiyoŋ Konsesiyoŋ', summary: 'Yokk terminal konteneer bu bees ak tabax yoonu lojistig ci biir réew mi. Struktuur konsesiyoŋ bu 25 at ak garanti nguur ngir njëg bu gëna tuuti.' },
+    wo: { name: 'Yoonu Lojistig Pòru Ndakaaru — Obligaasiyoŋ Konsesiyoŋ', summary: 'Yokk terminal konteneer bu bees ak tabax yoonu lojistig ci biir réew mi. Struktuur konsesiyoŋ bu 25 at ak garanti nguur ngir njëg bu gëna tuuti.' },
   },
   'c126cd26-6e5f-493f-a0e4-55d8f7b67fe2': {
     fr: {
