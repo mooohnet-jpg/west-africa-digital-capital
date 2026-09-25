@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -39,12 +40,23 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [pathname]);
+  return null;
+};
+
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const isAuthPage = location.pathname === '/login' || location.pathname === '/reset-password' || location.pathname === '/access-request';
   const isReport = location.pathname === '/report' || location.pathname === '/rwa-pdf' || location.pathname === '/solar-pdf' || location.pathname.startsWith('/report/');
   return (
     <>
+      <ScrollToTop />
       {!isAuthPage && <Navbar />}
       <main>{children}</main>
       {!isAuthPage && !isReport && <Footer />}
