@@ -2,37 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Shield, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 
-const InstitutionalAccessPage = () => {
-  const { language } = useLanguage();
-  const lang = language === 'wo' ? 'fr' : language;
-
-  const t = lang === 'fr' ? {
-    back: 'Retour', title: 'Accès Institutionnel', subtitle: 'Cadre d\'Éligibilité & Vérification',
-    intro: 'Senegal Capital Intelligence offre un accès exclusif à l\'intelligence d\'investissement de qualité souveraine. L\'accès institutionnel est réservé aux partenaires vérifiés répondant aux critères suivants.',
-    eligTitle: 'Critères d\'Éligibilité',
-    elig: ['Fonds souverains et entités gouvernementales', 'Investisseurs institutionnels (fonds de pension, assurances, fonds de dotation)', 'Institutions de financement du développement (DFI)', 'Banques d\'investissement et conseillers financiers mandatés', 'Family offices avec un minimum de $50M sous gestion', 'Organisations de recherche accréditées'],
-    processTitle: 'Processus de Vérification',
-    steps: ['Soumission du formulaire de demande d\'accès', 'Vérification de l\'identité institutionnelle et du domaine e-mail', 'Examen par l\'équipe de conformité (sous 48 heures)', 'Activation de l\'accès complet au portail d\'intelligence'],
-    accessTitle: 'Niveaux d\'Accès',
-    tiers: [
-      { name: 'Authentifié', desc: 'Pipeline de transactions, recherche de base, dossiers pays' },
-      { name: 'Institutionnel Vérifié', desc: 'Analyses complètes, rapports premium, documents institutionnels, formulaires d\'expression d\'intérêt' },
-    ],
-    cta: 'Demander l\'Accès Institutionnel',
-  } : lang === 'zh' ? {
-    back: '返回', title: '机构准入', subtitle: '资格与验证框架',
-    intro: 'Senegal Capital Intelligence提供主权级投资情报的独家访问权限。机构准入仅限符合以下标准的验证合作伙伴。',
-    eligTitle: '资格标准',
-    elig: ['主权基金和政府实体', '机构投资者（养老基金、保险公司、捐赠基金）', '发展融资机构（DFI）', '投资银行和受委托的财务顾问', '管理规模超过5000万美元的家族办公室', '经认证的研究机构'],
-    processTitle: '验证流程',
-    steps: ['提交访问申请表', '验证机构身份和邮箱域名', '合规团队审核（48小时内）', '激活情报门户完整访问权限'],
-    accessTitle: '访问级别',
-    tiers: [
-      { name: '已认证', desc: '交易管道、基础研究、国家档案' },
-      { name: '已验证机构', desc: '完整分析、高级报告、机构文件、意向表达表单' },
-    ],
-    cta: '申请机构准入',
-  } : {
+const CONTENT = {
+  en: {
     back: 'Back', title: 'Institutional Access', subtitle: 'Eligibility & Verification Framework',
     intro: 'Senegal Capital Intelligence provides exclusive access to sovereign-grade investment intelligence. Institutional access is reserved for verified partners meeting the following criteria.',
     eligTitle: 'Eligibility Criteria',
@@ -45,7 +16,68 @@ const InstitutionalAccessPage = () => {
       { name: 'Verified Institutional', desc: 'Full analytics, premium reports, institutional documents, expression of interest forms' },
     ],
     cta: 'Request Institutional Access',
-  };
+  },
+  fr: {
+    back: 'Retour', title: 'Accès Institutionnel', subtitle: 'Cadre d\'Éligibilité & Vérification',
+    intro: 'Senegal Capital Intelligence offre un accès exclusif à l\'intelligence d\'investissement de qualité souveraine. L\'accès institutionnel est réservé aux partenaires vérifiés répondant aux critères suivants.',
+    eligTitle: 'Critères d\'Éligibilité',
+    elig: ['Fonds souverains et entités gouvernementales', 'Investisseurs institutionnels (fonds de pension, assurances, fonds de dotation)', 'Institutions de financement du développement (DFI)', 'Banques d\'investissement et conseillers financiers mandatés', 'Family offices avec un minimum de $50M sous gestion', 'Organisations de recherche accréditées'],
+    processTitle: 'Processus de Vérification',
+    steps: ['Soumission du formulaire de demande d\'accès', 'Vérification de l\'identité institutionnelle et du domaine e-mail', 'Examen par l\'équipe de conformité (sous 48 heures)', 'Activation de l\'accès complet au portail d\'intelligence'],
+    accessTitle: 'Niveaux d\'Accès',
+    tiers: [
+      { name: 'Authentifié', desc: 'Pipeline de transactions, recherche de base, dossiers pays' },
+      { name: 'Institutionnel Vérifié', desc: 'Analyses complètes, rapports premium, documents institutionnels, formulaires d\'expression d\'intérêt' },
+    ],
+    cta: 'Demander l\'Accès Institutionnel',
+  },
+  it: {
+    back: 'Indietro', title: 'Accesso Istituzionale', subtitle: 'Quadro di Ammissibilità e Verifica',
+    intro: 'Senegal Capital Intelligence offre un accesso esclusivo a intelligence d\'investimento di livello sovrano. L\'accesso istituzionale è riservato a partner verificati che soddisfano i criteri seguenti.',
+    eligTitle: 'Criteri di Ammissibilità',
+    elig: ['Fondi sovrani ed enti governativi', 'Investitori istituzionali (fondi pensione, compagnie assicurative, fondazioni)', 'Istituzioni di finanza allo sviluppo (DFI)', 'Banche d\'investimento e consulenti finanziari mandatari', 'Family office con almeno 50 milioni di dollari in gestione', 'Organizzazioni di ricerca accreditate'],
+    processTitle: 'Processo di Verifica',
+    steps: ['Invio del modulo di richiesta di accesso', 'Verifica dell\'identità istituzionale e del dominio e-mail', 'Esame da parte del team di conformità (entro 48 ore)', 'Attivazione dell\'accesso completo al portale intelligence'],
+    accessTitle: 'Livelli di Accesso',
+    tiers: [
+      { name: 'Autenticato', desc: 'Pipeline delle operazioni, ricerca di base, dossier per Paese' },
+      { name: 'Istituzionale Verificato', desc: 'Analisi complete, report premium, documenti istituzionali, moduli di manifestazione d\'interesse' },
+    ],
+    cta: 'Richiedi l\'Accesso Istituzionale',
+  },
+  wo: {
+    back: 'Dellu Gannaaw', title: 'Sàll bu Dëkkukaay', subtitle: 'Tëralin ci Man a Bokk ak Firnde',
+    intro: 'Senegal Capital Intelligence dafay joxe sàll bu ñu tëj ci xam-xamu jëf-jël bu kawe. Sàll bu dëkkukaay bi, ay partenaire yu ñu firndeel rekk a ko am, ñi mengoo ak sart yii.',
+    eligTitle: 'Sart yi ngir Bokk',
+    elig: ['Fonds yu nguur yi ak kurél yu nguur yi', 'Investisër yu dëkkukaay (fonds pension, kurél assurance, fondation)', 'Dëkkukaay yu finansye yu yokkute (DFI)', 'Bànk yu jëf-jël ak jubluwaykat yu koppar yu am mandaa', 'Family office yu yor lu ëpp 50 milyoŋ dolaar', 'Kurél gëstu yu ñu nangu'],
+    processTitle: 'Yoonu Firnde bi',
+    steps: ['Yónnee formileer bu dëlëstu sàll bi', 'Firndeel dëkkukaay bi ak domeenu email bi', 'Ekipu mëngelu bi seetaale ko (ci 48 waxtu)', 'Ubbi sàll bu mat ci potaayu xam-xam bi'],
+    accessTitle: 'Tolluwaayu Sàll yi',
+    tiers: [
+      { name: 'Ku ñu Dëggal', desc: 'Pipeline deal yi, gëstu bu ndaw, dosey réew yi' },
+      { name: 'Dëkkukaay bu ñu Firndeel', desc: 'Saytu bu mat, rapoor premium, dokimaa yu dëkkukaay, formileer ngir wone sa bëgg-bëgg' },
+    ],
+    cta: 'Laaj Sàll bu Dëkkukaay',
+  },
+  zh: {
+    back: '返回', title: '机构准入', subtitle: '资格与验证框架',
+    intro: 'Senegal Capital Intelligence提供主权级投资情报的独家访问权限。机构准入仅限符合以下标准的验证合作伙伴。',
+    eligTitle: '资格标准',
+    elig: ['主权基金和政府实体', '机构投资者（养老基金、保险公司、捐赠基金）', '发展融资机构（DFI）', '投资银行和受委托的财务顾问', '管理规模超过5000万美元的家族办公室', '经认证的研究机构'],
+    processTitle: '验证流程',
+    steps: ['提交访问申请表', '验证机构身份和邮箱域名', '合规团队审核（48小时内）', '激活情报门户完整访问权限'],
+    accessTitle: '访问级别',
+    tiers: [
+      { name: '已认证', desc: '交易管道、基础研究、国家档案' },
+      { name: '已验证机构', desc: '完整分析、高级报告、机构文件、意向表达表单' },
+    ],
+    cta: '申请机构准入',
+  },
+} as const;
+
+const InstitutionalAccessPage = () => {
+  const { language } = useLanguage();
+  const t = CONTENT[language] ?? CONTENT.en;
 
   return (
     <div className="min-h-screen pt-16">
