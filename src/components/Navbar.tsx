@@ -164,9 +164,10 @@ const Navbar = () => {
                       className={cn(
                         'w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-all duration-150 border-l-2 focus-visible:outline-none',
                         language === lang.code
-                          ? 'bg-accent/20 text-accent font-medium border-l-accent'
-                          : 'border-l-transparent text-sand-200 hover:bg-atlantic-600 hover:text-accent hover:border-l-accent focus-visible:bg-atlantic-600 focus-visible:text-accent focus-visible:border-l-accent'
+                          ? 'bg-accent/25 text-accent font-medium border-l-accent'
+                          : 'border-l-transparent text-sand-200 hover:bg-accent/20 hover:text-accent hover:border-l-accent focus-visible:bg-accent/20 focus-visible:text-accent focus-visible:border-l-accent'
                       )}
+
                     >
                       <span>{lang.flag}</span>
                       <span>{lang.nativeLabel}</span>
