@@ -2397,7 +2397,7 @@ const translations: Record<Language, TranslationSet> = {
     accessRequestPage: {
       title: 'Dëlëstu Sàll bu Dëkk',
       subtitle: 'Dugalal sa firnde yi ngir xool gëstu yu dëkk ci Senegaal ak CEDEAO.',
-      returnToPlat: 'Dellu to Barayu liggéey',
+      returnToPlat: 'Dellu ci Palaatfóorm bi',
       submittedTitle: 'Dëlëstu bi Yónnee na',
       submittedBody: 'Sa dëlëstu mu ngi ci wàllu seetaale. Dinañu la yónnee email leegi.',
       submittedVerify: 'Dëggalal sa email',
@@ -2407,7 +2407,7 @@ const translations: Record<Language, TranslationSet> = {
       step3: 'Domeen yi la ñor',
       step4: 'Déclaration',
       step5: 'Seetaale',
-      orgDetailsTitle: 'Organisation Details',
+      orgDetailsTitle: 'Xibaar ci Dëkkukaay bi',
       instNameLabel: 'Tur u Dëkkukaay bi',
       instNamePlaceholder: 'Sa dëkkukaay walla fonds',
       instTypeLabel: 'Miseentu Dëkkukaay',
