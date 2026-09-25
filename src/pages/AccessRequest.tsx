@@ -478,10 +478,11 @@ const AccessRequest = () => {
 };
 
 const ReviewRow = ({ label, value }: { label: string; value: string }) => (
-  <div className="flex items-start gap-4 py-2 border-b border-sand-200/5">
+  <div className="flex items-start gap-4 py-2 border-b border-sand-200/5 min-w-0">
     <span className="label-caps text-sand-500 text-[0.6rem] w-24 shrink-0 mt-0.5">{label}</span>
-    <span className="text-sand-200 text-sm">{value}</span>
+    <span className="text-sand-200 text-sm min-w-0 break-words">{value}</span>
   </div>
 );
+
 
 export default AccessRequest;
