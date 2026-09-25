@@ -241,7 +241,7 @@ const AccessRequest = () => {
                 </div>
               )}
 
-              <div className="bg-atlantic-800 border border-sand-200/10 rounded p-6 sm:p-8 animate-fade-in">
+              <div className="bg-atlantic-800 border border-sand-200/10 rounded p-5 sm:p-8 animate-fade-in">
 
                 {step === 1 && (
                   <div className="space-y-5">
