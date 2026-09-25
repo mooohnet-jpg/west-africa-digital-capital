@@ -202,33 +202,38 @@ const AccessRequest = () => {
                 <p className="text-sand-400 text-sm max-w-sm mx-auto">{ar.subtitle}</p>
               </div>
 
-              <div className="flex items-center justify-between mb-8 px-2">
+              <div className="flex items-center justify-between mb-3 sm:mb-8 sm:px-2">
                 {stepMeta.map((s, idx) => {
                   const Icon = s.icon;
                   const isActive = step === s.num;
                   const isDone = step > s.num;
                   return (
-                    <div key={s.num} className="flex items-center gap-0">
-                      <div className="flex flex-col items-center">
+                    <div key={s.num} className={`flex items-center gap-0 ${idx < stepMeta.length - 1 ? 'flex-1 min-w-0' : 'shrink-0'}`}>
+                      <div className="flex flex-col items-center shrink-0">
                         <div className={`w-8 h-8 rounded flex items-center justify-center text-xs font-semibold transition-all
                           ${isActive ? 'bg-accent text-atlantic-900' : ''}
                           ${isDone ? 'bg-secondary text-sand-50' : ''}
                           ${!isActive && !isDone ? 'bg-atlantic-800 text-sand-500 border border-sand-200/15' : ''}`}>
                           {isDone ? <CheckCircle size={14} /> : <Icon size={14} />}
                         </div>
-                        <span className={`mt-1 text-[0.6rem] font-medium whitespace-nowrap
+                        <span className={`hidden sm:block mt-1 text-[0.6rem] font-medium whitespace-nowrap
                           ${isActive ? 'text-accent' : 'text-sand-500'}`}>
                           {s.label}
                         </span>
                       </div>
                       {idx < stepMeta.length - 1 && (
-                        <div className={`w-8 sm:w-12 h-px mx-1 mb-4 transition-colors
+                        <div className={`flex-1 min-w-[8px] h-px mx-1 sm:mb-4 transition-colors
                           ${step > s.num ? 'bg-secondary' : 'bg-atlantic-700'}`} />
                       )}
                     </div>
                   );
                 })}
               </div>
+
+              <p className="sm:hidden text-center text-[0.7rem] text-accent font-medium mb-6">
+                {step}/5 — {stepMeta[step - 1].label}
+              </p>
+
 
               {error && (
                 <div className="flex items-start gap-3 p-4 bg-red-950/40 border border-red-500/30 rounded mb-5">
