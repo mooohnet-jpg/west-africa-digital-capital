@@ -201,6 +201,7 @@ export interface TranslationSet {
     ministriesLabel: string; ministriesTitle: string; coreMandates: string;
     dealStructuringLabel: string; dealStructuringTitle: string; dealStructuringBody: string;
     suitableFor: string; regionalLabel: string; platformAlignment: string;
+    disclosureLabel: string; disclosureBody: string;
     stat1: string; stat1Label: string; stat2: string; stat2Label: string;
     stat3: string; stat3Label: string; stat4: string; stat4Label: string;
     min1Name: string; min1Role: string; min1Desc: string; min1M1: string; min1M2: string; min1M3: string;
