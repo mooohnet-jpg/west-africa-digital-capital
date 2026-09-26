@@ -43,7 +43,7 @@ const Partnerships = () => {
 
   return (
     <div className="min-h-screen pt-16">
-      <SEOHead title="Partnerships — Institutional Framework" description="Institutional architecture supporting investment in Senegal — government ministries, multilateral development banks, and regional financial authorities." />
+      <SEOHead title="Institutional Ecosystem — Senegal & WAEMU" description="The sovereign, multilateral and regulatory architecture Dakar Capital aligns with — ministries, development finance institutions and regional authorities. Prospective engagement scope, not signed partnerships." />
       {/* Header */}
       <section className="py-24 bg-atlantic-900">
         <div className="container mx-auto px-4">
@@ -59,6 +59,19 @@ const Partnerships = () => {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* Institutional disclosure */}
+      <section className="bg-muted/40 border-y border-border">
+        <div className="container mx-auto px-4 py-8">
+          <ScrollReveal variant="fade-up">
+            <div className="max-w-4xl border-l-2 border-accent pl-5">
+              <p className="label-caps text-accent text-[0.6rem] mb-2">{pp.disclosureLabel}</p>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{pp.disclosureBody}</p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
 
       {/* Key Institutional Partners */}
       <section className="py-20 bg-background">
