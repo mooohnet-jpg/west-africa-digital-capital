@@ -2875,7 +2875,7 @@ const translations: Record<Language, TranslationSet> = {
       stat4: 'AfCFTA',
       stat4Label: 'Contesto Libero Scambio Continentale',
       min1Name: 'Ministero delle Finanze e del Bilancio',
-      min1Role: 'Autorité du Cadre Fiscal',
+      min1Role: 'Autorità del Quadro Fiscale',
       min1Desc: 'Controlla i quadri di incentivi fiscali all\'interno del PSE, supervisiona i processi di appalto PPP e approva le strutture di finanza mista con co-investitori multilaterali. Interfaccia chiave per le esenzioni fiscali nelle ZES.',
       min1M1: 'Marchés PPP',
       min1M2: 'Codes d\'incitations fiscales',
