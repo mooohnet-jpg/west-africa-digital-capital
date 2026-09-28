@@ -23,12 +23,12 @@ const variantStyles: Record<RevealVariant, { hidden: string; visible: string }> 
     visible: 'opacity-100',
   },
   'slide-left': {
-    hidden: 'opacity-0 -translate-x-8',
-    visible: 'opacity-100 translate-x-0',
+    hidden: 'opacity-0 translate-y-8 md:translate-y-0 md:-translate-x-8',
+    visible: 'opacity-100 translate-x-0 translate-y-0',
   },
   'slide-right': {
-    hidden: 'opacity-0 translate-x-8',
-    visible: 'opacity-100 translate-x-0',
+    hidden: 'opacity-0 translate-y-8 md:translate-y-0 md:translate-x-8',
+    visible: 'opacity-100 translate-x-0 translate-y-0',
   },
   'scale': {
     hidden: 'opacity-0 scale-95',

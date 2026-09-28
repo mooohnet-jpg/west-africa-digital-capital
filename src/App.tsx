@@ -58,7 +58,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     <>
       <ScrollToTop />
       {!isAuthPage && <Navbar />}
-      <main>{children}</main>
+      <main className="w-full max-w-full overflow-x-clip">{children}</main>
       {!isAuthPage && !isReport && <Footer />}
     </>
   );
