@@ -733,6 +733,93 @@ const AdminDashboard = () => {
           </div>
         )}
 
+        {/* ── Contact Messages Tab ── */}
+        {tab === 'messages' && (
+          <div>
+            <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
+              <div>
+                <h2 className="font-serif text-foreground text-lg font-semibold">Contact Messages</h2>
+                <p className="text-muted-foreground text-sm mt-0.5">Private inbox from the public contact page</p>
+              </div>
+              <div className="flex items-center gap-2 flex-wrap">
+                {['all', 'unread', 'read', 'archived'].map(f => (
+                  <button
+                    key={f}
+                    onClick={() => setMsgFilter(f)}
+                    className={`px-3 py-1.5 text-xs rounded border transition-colors capitalize ${
+                      msgFilter === f ? 'border-accent text-accent bg-accent/10' : 'border-border text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {f}
+                  </button>
+                ))}
+                <button onClick={fetchMessages} className="text-xs text-accent hover:text-accent-light transition-colors ml-2">Refresh</button>
+              </div>
+            </div>
+
+            {messagesLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+              </div>
+            ) : filteredMessages.length === 0 ? (
+              <div className="text-center py-16 text-muted-foreground">
+                <Mail size={32} className="mx-auto mb-3 opacity-30" />
+                <p className="font-serif text-xl">No messages</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {filteredMessages.map((m, i) => (
+                  <ScrollReveal key={m.id} variant="fade-up" delay={i * 30}>
+                    <div className={`bg-card border rounded shadow-card p-5 ${m.status === 'unread' ? 'border-accent/40' : 'border-border'}`}>
+                      <div className="flex items-start justify-between gap-4 flex-wrap">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap mb-2">
+                            {m.status === 'unread' && (
+                              <span className="label-caps text-[0.55rem] px-2 py-0.5 rounded bg-accent/15 text-accent">New</span>
+                            )}
+                            {m.status === 'archived' && (
+                              <span className="label-caps text-[0.55rem] px-2 py-0.5 rounded bg-muted text-muted-foreground">Archived</span>
+                            )}
+                            <span className="label-caps text-[0.6rem] text-muted-foreground border border-border px-2 py-0.5 rounded">
+                              {CATEGORY_LABELS[m.category] || m.category}
+                            </span>
+                            <span className="text-[0.65rem] text-muted-foreground">
+                              {new Date(m.created_at).toLocaleString()}
+                            </span>
+                          </div>
+                          <h3 className="font-serif text-foreground font-semibold leading-snug">
+                            {m.name}{m.organization ? ` · ${m.organization}` : ''}
+                          </h3>
+                          <a href={`mailto:${m.email}`} className="text-xs text-accent hover:underline break-all">{m.email}</a>
+                          <p className="text-sm text-muted-foreground leading-relaxed mt-2 whitespace-pre-wrap break-words">{m.message}</p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                          {m.status !== 'read' && (
+                            <button onClick={() => setMessageStatus(m.id, 'read')}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-primary/40 text-primary hover:bg-primary/10 rounded transition-colors">
+                              <MailOpen size={10} /> Mark read
+                            </button>
+                          )}
+                          {m.status !== 'archived' && (
+                            <button onClick={() => setMessageStatus(m.id, 'archived')}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-border text-muted-foreground hover:text-foreground rounded transition-colors">
+                              <Archive size={10} /> Archive
+                            </button>
+                          )}
+                          <button onClick={() => deleteMessage(m.id)}
+                            className="p-2 text-muted-foreground hover:text-destructive transition-colors rounded hover:bg-muted">
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* ── Inquiries Tab ── */}
         {tab === 'inquiries' && (
           <div>
