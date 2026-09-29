@@ -151,7 +151,7 @@ const Sectors = () => {
               </Link>
               <Link to="/solar-pdf" className="inline-flex items-center gap-2 px-6 py-3 border border-sand-200/30 text-sand-200 font-semibold text-sm rounded hover:border-accent/60 hover:text-accent transition-colors">
                 <Sun size={14} />
-                {lang === 'wo' ? 'Rapoor Tokenisasiyoŋu Energi Jant (PDF)' : lang === 'fr' ? 'Rapport Tokenisation Solaire (PDF)' : lang === 'zh' ? '太阳能代币化报告 (PDF)' : 'Solar Tokenization Report (PDF)'}
+                {lang === 'wo' ? 'Rapoor Tokenisasiyoŋu Energi Jant (PDF)' : lang === 'fr' ? 'Rapport Tokenisation Solaire (PDF)' : lang === 'zh' ? '太阳能代币化报告 (PDF)' : lang === 'it' ? 'Rapporto Tokenizzazione Solare (PDF)' : 'Solar Tokenization Report (PDF)'}
               </Link>
             </div>
           </ScrollReveal>
