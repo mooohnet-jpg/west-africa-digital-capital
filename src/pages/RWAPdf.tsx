@@ -4,7 +4,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { useRef, useState } from 'react';
 import { downloadPdfFromElement } from '@/lib/pdf-utils';
 
-const REPORT_DATE = 'February 2026';
+const DATES: Record<string,string> = { en: 'February 2026', fr: 'Février 2026', zh: '2026年2月', it: 'Febbraio 2026' };
 const REPORT_NUMBER = 'SCI-RWA-2026-001';
 
 type Lang = 'en' | 'fr' | 'zh' | 'it';
@@ -26,6 +26,7 @@ const RWAPdf = () => {
   };
 
   const L = (language === 'wo' ? 'fr' : language) as Lang;
+  const REPORT_DATE = DATES[L] ?? DATES.en;
   const labels = {
     back: n(L, 'Back to RWA & Digital', 'Retour à ARR & Numérique', '返回实物资产与数字化', 'Torna a RWA & Digitale'),
     download: n(L, 'Download PDF', 'Télécharger le PDF', '下载PDF', 'Scarica il PDF'),

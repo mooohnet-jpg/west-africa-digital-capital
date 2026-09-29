@@ -4,12 +4,13 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { useRef, useState } from 'react';
 import { downloadPdfFromElement } from '@/lib/pdf-utils';
 
-const REPORT_DATE = 'February 2026';
+const DATES: Record<string,string> = { en: 'February 2026', fr: 'Février 2026', zh: '2026年2月', it: 'Febbraio 2026' };
 const REPORT_NUMBER = 'SCI-SOLAR-2026-002';
 
 const SolarPdf = () => {
   const { language } = useLanguage();
   const lang = language === 'wo' ? 'fr' : language;
+  const REPORT_DATE = DATES[lang] ?? DATES.en;
   const contentRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
 
