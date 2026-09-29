@@ -365,6 +365,38 @@ const AdminDashboard = () => {
 
   useEffect(() => { if (user && tab === 'inquiries') fetchInquiries(); }, [user, tab]);
 
+  const fetchMessages = async () => {
+    setMessagesLoading(true);
+    const { data } = await supabase.from('contact_messages').select('*').order('created_at', { ascending: false });
+    const msgs = (data || []) as ContactMessage[];
+    setMessages(msgs);
+    setUnreadCount(msgs.filter(m => m.status === 'unread').length);
+    setMessagesLoading(false);
+  };
+
+  useEffect(() => { if (user && isAdmin) fetchMessages(); }, [user, isAdmin]);
+  useEffect(() => { if (user && tab === 'messages') fetchMessages(); }, [user, tab]);
+
+  const setMessageStatus = async (id: string, status: string) => {
+    await supabase.from('contact_messages').update({ status }).eq('id', id);
+    setMessages(prev => {
+      const next = prev.map(m => m.id === id ? { ...m, status } : m);
+      setUnreadCount(next.filter(m => m.status === 'unread').length);
+      return next;
+    });
+  };
+
+  const deleteMessage = async (id: string) => {
+    await supabase.from('contact_messages').delete().eq('id', id);
+    setMessages(prev => {
+      const next = prev.filter(m => m.id !== id);
+      setUnreadCount(next.filter(m => m.status === 'unread').length);
+      return next;
+    });
+  };
+
+  const filteredMessages = msgFilter === 'all' ? messages : messages.filter(m => m.status === msgFilter);
+
   // Deal CRUD
   const handleCreate = async (formData: Omit<Deal, 'id'>) => {
     setSaving(true);
