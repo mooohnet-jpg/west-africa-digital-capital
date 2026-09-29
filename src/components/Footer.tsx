@@ -45,6 +45,7 @@ const Footer = () => {
                 { label: f.linkRwa, href: '/rwa-digital' },
                 { label: f.linkPartnerships, href: '/partnerships' },
                 { label: f.linkLeadership, href: '/leadership' },
+                { label: ({ en: 'Contact', fr: 'Contact', it: 'Contatti', wo: 'Jokkoo', zh: '联系我们' } as Record<string, string>)[lang] ?? 'Contact', href: '/contact' },
               ].map(l => (
                 <li key={l.href}>
                   <Link to={l.href} className="text-sand-400 hover:text-accent transition-colors">

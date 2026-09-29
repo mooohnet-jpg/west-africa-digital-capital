@@ -58,6 +58,10 @@ const Navbar = () => {
     return () => { supabase.removeChannel(channel); };
   }, [isAdmin, user]);
 
+  const CONTACT_LABEL: Record<string, string> = {
+    en: 'Contact', fr: 'Contact', it: 'Contatti', wo: 'Jokkoo', zh: '联系我们',
+  };
+
   const navLinks = [
     { label: t.nav.home, href: '/' },
     { label: t.nav.whySenegal, href: '/why-senegal' },
@@ -67,6 +71,7 @@ const Navbar = () => {
     { label: t.nav.insights, href: '/insights' },
     { label: t.nav.leadership, href: '/leadership' },
     { label: 'Deal Flow', href: '/deal-flow' },
+    { label: CONTACT_LABEL[language] ?? CONTACT_LABEL.en, href: '/contact' },
   ];
 
   const currentLang = LANGUAGES.find(l => l.code === language);
