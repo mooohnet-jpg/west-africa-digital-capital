@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus, FileText, Upload, Download, CheckCircle2, Clock, XCircle, Loader2, MessageSquare, ChevronDown, ChevronUp, Send, Eye } from 'lucide-react';
+import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus, FileText, Upload, Download, CheckCircle2, Clock, XCircle, Loader2, MessageSquare, ChevronDown, ChevronUp, Send, Eye, Mail, Archive, MailOpen } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -264,7 +264,25 @@ const DealDocSection = ({ dealId, userId }: { dealId: string; userId: string }) 
 };
 
 // ──────────── Main Dashboard ────────────
-type Tab = 'deals' | 'users' | 'inquiries' | 'proposals';
+type Tab = 'deals' | 'users' | 'inquiries' | 'proposals' | 'messages';
+
+interface ContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  organization: string | null;
+  category: string;
+  message: string;
+  status: string;
+  created_at: string;
+}
+
+const CATEGORY_LABELS: Record<string, string> = {
+  deal: 'Deal / Project',
+  institutional: 'Institutional',
+  general: 'General',
+  media: 'Media',
+};
 
 const AdminDashboard = () => {
   const { user, loading: authLoading, isAdmin } = useAuth();
@@ -290,6 +308,12 @@ const AdminDashboard = () => {
   // Inquiries state
   const [inquiries, setInquiries] = useState<DealInquiry[]>([]);
   const [inquiriesLoading, setInquiriesLoading] = useState(false);
+
+  // Contact messages state
+  const [messages, setMessages] = useState<ContactMessage[]>([]);
+  const [messagesLoading, setMessagesLoading] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [msgFilter, setMsgFilter] = useState<string>('all');
 
   // Proposals state
   const [proposals, setProposals] = useState<any[]>([]);
@@ -340,6 +364,38 @@ const AdminDashboard = () => {
   };
 
   useEffect(() => { if (user && tab === 'inquiries') fetchInquiries(); }, [user, tab]);
+
+  const fetchMessages = async () => {
+    setMessagesLoading(true);
+    const { data } = await supabase.from('contact_messages').select('*').order('created_at', { ascending: false });
+    const msgs = (data || []) as ContactMessage[];
+    setMessages(msgs);
+    setUnreadCount(msgs.filter(m => m.status === 'unread').length);
+    setMessagesLoading(false);
+  };
+
+  useEffect(() => { if (user && isAdmin) fetchMessages(); }, [user, isAdmin]);
+  useEffect(() => { if (user && tab === 'messages') fetchMessages(); }, [user, tab]);
+
+  const setMessageStatus = async (id: string, status: string) => {
+    await supabase.from('contact_messages').update({ status }).eq('id', id);
+    setMessages(prev => {
+      const next = prev.map(m => m.id === id ? { ...m, status } : m);
+      setUnreadCount(next.filter(m => m.status === 'unread').length);
+      return next;
+    });
+  };
+
+  const deleteMessage = async (id: string) => {
+    await supabase.from('contact_messages').delete().eq('id', id);
+    setMessages(prev => {
+      const next = prev.filter(m => m.id !== id);
+      setUnreadCount(next.filter(m => m.status === 'unread').length);
+      return next;
+    });
+  };
+
+  const filteredMessages = msgFilter === 'all' ? messages : messages.filter(m => m.status === msgFilter);
 
   // Deal CRUD
   const handleCreate = async (formData: Omit<Deal, 'id'>) => {
@@ -426,6 +482,7 @@ const AdminDashboard = () => {
     { key: 'proposals', label: 'Proposals', icon: Send, count: proposals.filter(p => p.status === 'submitted' || p.status === 'under_review').length || undefined },
     { key: 'users', label: 'User Roles', icon: Users },
     { key: 'inquiries', label: 'Inquiries', icon: MessageSquare, count: inquiries.length || undefined },
+    { key: 'messages', label: 'Messages', icon: Mail, count: unreadCount || undefined },
   ];
 
   return (
@@ -671,6 +728,93 @@ const AdminDashboard = () => {
                     </ScrollReveal>
                   );
                 })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── Contact Messages Tab ── */}
+        {tab === 'messages' && (
+          <div>
+            <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
+              <div>
+                <h2 className="font-serif text-foreground text-lg font-semibold">Contact Messages</h2>
+                <p className="text-muted-foreground text-sm mt-0.5">Private inbox from the public contact page</p>
+              </div>
+              <div className="flex items-center gap-2 flex-wrap">
+                {['all', 'unread', 'read', 'archived'].map(f => (
+                  <button
+                    key={f}
+                    onClick={() => setMsgFilter(f)}
+                    className={`px-3 py-1.5 text-xs rounded border transition-colors capitalize ${
+                      msgFilter === f ? 'border-accent text-accent bg-accent/10' : 'border-border text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {f}
+                  </button>
+                ))}
+                <button onClick={fetchMessages} className="text-xs text-accent hover:text-accent-light transition-colors ml-2">Refresh</button>
+              </div>
+            </div>
+
+            {messagesLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+              </div>
+            ) : filteredMessages.length === 0 ? (
+              <div className="text-center py-16 text-muted-foreground">
+                <Mail size={32} className="mx-auto mb-3 opacity-30" />
+                <p className="font-serif text-xl">No messages</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {filteredMessages.map((m, i) => (
+                  <ScrollReveal key={m.id} variant="fade-up" delay={i * 30}>
+                    <div className={`bg-card border rounded shadow-card p-5 ${m.status === 'unread' ? 'border-accent/40' : 'border-border'}`}>
+                      <div className="flex items-start justify-between gap-4 flex-wrap">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap mb-2">
+                            {m.status === 'unread' && (
+                              <span className="label-caps text-[0.55rem] px-2 py-0.5 rounded bg-accent/15 text-accent">New</span>
+                            )}
+                            {m.status === 'archived' && (
+                              <span className="label-caps text-[0.55rem] px-2 py-0.5 rounded bg-muted text-muted-foreground">Archived</span>
+                            )}
+                            <span className="label-caps text-[0.6rem] text-muted-foreground border border-border px-2 py-0.5 rounded">
+                              {CATEGORY_LABELS[m.category] || m.category}
+                            </span>
+                            <span className="text-[0.65rem] text-muted-foreground">
+                              {new Date(m.created_at).toLocaleString()}
+                            </span>
+                          </div>
+                          <h3 className="font-serif text-foreground font-semibold leading-snug">
+                            {m.name}{m.organization ? ` · ${m.organization}` : ''}
+                          </h3>
+                          <a href={`mailto:${m.email}`} className="text-xs text-accent hover:underline break-all">{m.email}</a>
+                          <p className="text-sm text-muted-foreground leading-relaxed mt-2 whitespace-pre-wrap break-words">{m.message}</p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                          {m.status !== 'read' && (
+                            <button onClick={() => setMessageStatus(m.id, 'read')}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-primary/40 text-primary hover:bg-primary/10 rounded transition-colors">
+                              <MailOpen size={10} /> Mark read
+                            </button>
+                          )}
+                          {m.status !== 'archived' && (
+                            <button onClick={() => setMessageStatus(m.id, 'archived')}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-border text-muted-foreground hover:text-foreground rounded transition-colors">
+                              <Archive size={10} /> Archive
+                            </button>
+                          )}
+                          <button onClick={() => deleteMessage(m.id)}
+                            className="p-2 text-muted-foreground hover:text-destructive transition-colors rounded hover:bg-muted">
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                ))}
               </div>
             )}
           </div>
