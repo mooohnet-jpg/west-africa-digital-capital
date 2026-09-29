@@ -309,6 +309,12 @@ const AdminDashboard = () => {
   const [inquiries, setInquiries] = useState<DealInquiry[]>([]);
   const [inquiriesLoading, setInquiriesLoading] = useState(false);
 
+  // Contact messages state
+  const [messages, setMessages] = useState<ContactMessage[]>([]);
+  const [messagesLoading, setMessagesLoading] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [msgFilter, setMsgFilter] = useState<string>('all');
+
   // Proposals state
   const [proposals, setProposals] = useState<any[]>([]);
   const [proposalsLoading, setProposalsLoading] = useState(false);
