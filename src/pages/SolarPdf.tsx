@@ -4,12 +4,13 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { useRef, useState } from 'react';
 import { downloadPdfFromElement } from '@/lib/pdf-utils';
 
-const REPORT_DATE = 'February 2026';
+const DATES: Record<string,string> = { en: 'February 2026', fr: 'Février 2026', zh: '2026年2月', it: 'Febbraio 2026' };
 const REPORT_NUMBER = 'SCI-SOLAR-2026-002';
 
 const SolarPdf = () => {
   const { language } = useLanguage();
   const lang = language === 'wo' ? 'fr' : language;
+  const REPORT_DATE = DATES[lang] ?? DATES.en;
   const contentRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
 
@@ -67,6 +68,27 @@ const SolarPdf = () => {
         s05: '05 — 社区影响', s05Title: '服务社区',
         s06: '06 — 路线图', s06Title: '实施计划',
       }
+    : lang === 'it'
+    ? { back: 'Torna a RWA & Digitale', download: 'Scarica il PDF', downloading: 'Generazione…',
+        coverTitle: 'Tokenizzazione dell\'Energia Solare',
+        coverSub: 'Rispondere al Fabbisogno Energetico del Senegal tramite Innovazione Digitale e Cooperazione Sino-Africana',
+        coverDesc: 'Come gli attivi solari tokenizzati possono colmare il divario energetico, dare autonomia alle comunità rurali e creare nuove opportunità di monetizzazione attraverso partenariati strategici con i produttori solari cinesi.',
+        pubDate: 'Data di Pubblicazione', classification: 'Classificazione', preparedBy: 'A cura di',
+        classValue: 'Strategico — Distribuzione Aperta', prepValue: 'Team di Ricerca SCI',
+        s01: '01 — Sintesi Esecutiva', s01Title: 'L\'Opportunità Solare in Senegal',
+        s01p1: 'Il Senegal gode di un irraggiamento solare eccezionale, pari a 5,5-6,5 kWh/m²/giorno, che lo colloca tra i mercati solari più attrattivi dell\'Africa. Con un\'elettrificazione rurale ferma al 43% e una domanda energetica in crescita dell\'8% annuo, la tokenizzazione degli attivi solari offre una soluzione trasformativa.',
+        s01p2: 'Il rapporto analizza come la tokenizzazione dei progetti solari — dalle micro-reti rurali agli impianti di scala industriale — possa democratizzare l\'investimento, accelerare la realizzazione e generare flussi di reddito sostenibili per le comunità locali, in cooperazione con i principali produttori solari cinesi.',
+        stat1L: 'Potenziale Solare', stat1V: '2.500 MW', stat1D: 'Capacità solare installabile stimata',
+        stat2L: 'Partenariato Cinese', stat2V: '70%', stat2D: 'Quota cinese della produzione mondiale di pannelli solari',
+        stat3L: 'Divario di Elettrificazione', stat3V: '57%', stat3D: 'Popolazione rurale priva di accesso affidabile',
+        s02: '02 — Cooperazione Sino-Senegalese', s02Title: 'Partenariato Strategico con i Produttori Cinesi',
+        s02p1: 'La Cina domina la filiera solare mondiale, producendo l\'80% delle celle fotovoltaiche e il 70% dei pannelli. I principali produttori — LONGi, JA Solar, Trina Solar, JinkoSolar — offrono tecnologie all\'avanguardia a costi competitivi.',
+        s02p2: 'I progetti tokenizzati creano un nuovo canale di finanziamento che consente ai produttori cinesi di partecipare direttamente all\'ecosistema finanziario dei progetti, oltre la semplice vendita di apparecchiature.',
+        s03: '03 — Modelli di Tokenizzazione', s03Title: 'Strutture di Tokenizzazione Solare',
+        s04: '04 — Opportunità di Monetizzazione', s04Title: 'Flussi di Ricavo e Monetizzazione',
+        s05: '05 — Impatto sulle Comunità', s05Title: 'Al Servizio delle Comunità',
+        s06: '06 — Tabella di Marcia', s06Title: 'Piano di Attuazione',
+      }
     : { back: 'Back to RWA & Digital', download: 'Download PDF', downloading: 'Generating…',
         coverTitle: 'Solar Energy Tokenization',
         coverSub: 'Addressing Senegal\'s Energy Needs Through Digital Innovation & Sino-African Cooperation',
@@ -98,6 +120,11 @@ const SolarPdf = () => {
     { title: '代币化绿色债券', desc: '以太阳能项目现金流为支撑的固定收益债务工具，票息7-9%，期限10-15年。', icon: DollarSign },
     { title: '社区微电网代币', desc: '农村社区通过代币集体拥有太阳能微电网，从电费中获得分红。', icon: Users },
     { title: '代币化碳信用', desc: '太阳能项目生成经验证的碳信用，代币化后在全球市场透明交易。', icon: Globe },
+  ] : lang === 'it' ? [
+    { title: 'Token sui Ricavi Solari', desc: 'Proprietà frazionata di impianti solari con distribuzione automatica dei ricavi tramite smart contract. Rendimento stimato: 12-18% annuo.', icon: Sun },
+    { title: 'Obbligazioni Verdi Tokenizzate', desc: 'Strumenti di debito a reddito fisso garantiti dai flussi di cassa dei progetti solari, con cedola del 7-9% e scadenza 10-15 anni.', icon: DollarSign },
+    { title: 'Token di Micro-Rete Comunitaria', desc: 'Le comunità rurali possiedono collettivamente micro-reti solari tramite token, ricevendo dividendi dai pagamenti dell\'elettricità.', icon: Users },
+    { title: 'Crediti di Carbonio Tokenizzati', desc: 'I progetti solari generano crediti di carbonio verificati, tokenizzati per una negoziazione trasparente sui mercati globali.', icon: Globe },
   ] : [
     { title: 'Solar Revenue Tokens', desc: 'Fractional ownership of solar farms with automatic revenue distribution via smart contracts. Estimated yield: 12-18% per annum.', icon: Sun },
     { title: 'Tokenized Green Bonds', desc: 'Fixed-income debt instruments backed by solar project cash flows, with 7-9% coupon and 10-15 year maturity.', icon: DollarSign },
@@ -117,6 +144,12 @@ const SolarPdf = () => {
     { stream: '社区分红', value: '5-8%收益率', growth: '稳定', desc: '向社区代币持有者每季度分配' },
     { stream: '储能收入', value: '$0.03/kWh', growth: '+25%/年', desc: '电池储能系统提供电网稳定服务' },
     { stream: '数据服务', value: '$5万-20万/年', growth: '+30%/年', desc: 'IoT气象和能源数据出售给研究机构' },
+  ] : lang === 'it' ? [
+    { stream: 'Vendita di Elettricità (PPA)', value: '$0,08-0,12/kWh', growth: '+15% annuo', desc: 'Contratti di acquisto di energia a lungo termine con SENELEC e utenti industriali' },
+    { stream: 'Crediti di Carbonio', value: '$12-25/tCO2e', growth: '+20% annuo', desc: 'Crediti di carbonio verificati secondo gli standard Gold Standard e Verra' },
+    { stream: 'Dividendi Comunitari', value: 'Rendimento 5-8%', growth: 'Stabile', desc: 'Distribuzione trimestrale ai detentori di token comunitari' },
+    { stream: 'Ricavi da Accumulo', value: '$0,03/kWh', growth: '+25% annuo', desc: 'Sistemi di accumulo a batteria per la stabilizzazione della rete' },
+    { stream: 'Servizi Dati', value: '$50K-200K/anno', growth: '+30% annuo', desc: 'Dati meteorologici ed energetici IoT venduti a istituti di ricerca' },
   ] : [
     { stream: 'Electricity Sales (PPA)', value: '$0.08-0.12/kWh', growth: '+15% p.a.', desc: 'Long-term power purchase agreements with SENELEC and industrial off-takers' },
     { stream: 'Carbon Credits', value: '$12-25/tCO2e', growth: '+20% p.a.', desc: 'Verified carbon credits under Gold Standard and Verra standards' },
@@ -160,7 +193,7 @@ const SolarPdf = () => {
             <div className="h-px bg-gradient-to-r from-yellow-400 via-yellow-400/40 to-transparent mb-12 w-48" />
             <div className="mb-4 flex items-center gap-3">
               <Sun className="text-yellow-400" size={28} />
-              <span className="label-caps text-yellow-400 text-[0.65rem]">Strategic Research Report</span>
+              <span className="label-caps text-yellow-400 text-[0.65rem]">{lang === 'fr' ? 'Rapport de Recherche Stratégique' : lang === 'zh' ? '战略研究报告' : lang === 'it' ? 'Rapporto di Ricerca Strategica' : 'Strategic Research Report'}</span>
             </div>
             <h1 className="font-serif text-sand-50 text-4xl font-bold leading-tight mb-6 max-w-xl">
               {labels.coverTitle}
@@ -232,15 +265,15 @@ const SolarPdf = () => {
               {/* China solar production graph */}
               <div className="bg-muted/30 border border-border rounded-lg p-6">
                 <h3 className="font-serif text-foreground font-semibold text-sm mb-4">
-                  {lang === 'fr' ? 'Part de Production Mondiale de Panneaux Solaires' : lang === 'zh' ? '全球太阳能面板产能分布' : 'Global Solar Panel Production Share'}
+                  {lang === 'fr' ? 'Part de Production Mondiale de Panneaux Solaires' : lang === 'zh' ? '全球太阳能面板产能分布' : lang === 'it' ? 'Quota Mondiale di Produzione di Pannelli Solari' : 'Global Solar Panel Production Share'}
                 </h3>
                 <div className="space-y-3">
                   {[
-                    { name: lang === 'fr' ? 'Chine' : lang === 'zh' ? '中国' : 'China', pct: 70, color: 'bg-red-500' },
-                    { name: lang === 'fr' ? 'Asie du Sud-Est' : lang === 'zh' ? '东南亚' : 'Southeast Asia', pct: 12, color: 'bg-yellow-500' },
-                    { name: lang === 'fr' ? 'Union Européenne' : lang === 'zh' ? '欧盟' : 'European Union', pct: 8, color: 'bg-blue-500' },
-                    { name: lang === 'fr' ? 'Inde' : lang === 'zh' ? '印度' : 'India', pct: 5, color: 'bg-green-500' },
-                    { name: lang === 'fr' ? 'Autres' : lang === 'zh' ? '其他' : 'Others', pct: 5, color: 'bg-gray-400' },
+                    { name: lang === 'fr' ? 'Chine' : lang === 'zh' ? '中国' : lang === 'it' ? 'Cina' : 'China', pct: 70, color: 'bg-red-500' },
+                    { name: lang === 'fr' ? 'Asie du Sud-Est' : lang === 'zh' ? '东南亚' : lang === 'it' ? 'Sud-est asiatico' : 'Southeast Asia', pct: 12, color: 'bg-yellow-500' },
+                    { name: lang === 'fr' ? 'Union Européenne' : lang === 'zh' ? '欧盟' : lang === 'it' ? 'Unione Europea' : 'European Union', pct: 8, color: 'bg-blue-500' },
+                    { name: lang === 'fr' ? 'Inde' : lang === 'zh' ? '印度' : lang === 'it' ? 'India' : 'India', pct: 5, color: 'bg-green-500' },
+                    { name: lang === 'fr' ? 'Autres' : lang === 'zh' ? '其他' : lang === 'it' ? 'Altri' : 'Others', pct: 5, color: 'bg-gray-400' },
                   ].map(item => (
                     <div key={item.name}>
                       <div className="flex justify-between text-xs mb-1">
@@ -289,10 +322,10 @@ const SolarPdf = () => {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-primary text-primary-foreground">
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Flux de Revenus' : lang === 'zh' ? '收入流' : 'Revenue Stream'}</th>
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Valeur' : lang === 'zh' ? '价值' : 'Value'}</th>
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Croissance' : lang === 'zh' ? '增长' : 'Growth'}</th>
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Description' : lang === 'zh' ? '描述' : 'Description'}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Flux de Revenus' : lang === 'zh' ? '收入流' : lang === 'it' ? 'Flusso di Ricavo' : 'Revenue Stream'}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Valeur' : lang === 'zh' ? '价值' : lang === 'it' ? 'Valore' : 'Value'}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Croissance' : lang === 'zh' ? '增长' : lang === 'it' ? 'Crescita' : 'Growth'}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Description' : lang === 'zh' ? '描述' : lang === 'it' ? 'Descrizione' : 'Description'}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -311,7 +344,7 @@ const SolarPdf = () => {
               {/* Investment projection graph */}
               <div className="mt-6 bg-muted/30 border border-border rounded-lg p-6">
                 <h3 className="font-serif text-foreground font-semibold text-sm mb-4">
-                  {lang === 'fr' ? 'Projection d\'Investissement Solaire Tokenisé — Sénégal (M$)' : lang === 'zh' ? '代币化太阳能投资预测——塞内加尔（百万美元）' : 'Tokenized Solar Investment Projection — Senegal ($M)'}
+                  {lang === 'fr' ? 'Projection d\'Investissement Solaire Tokenisé — Sénégal (M$)' : lang === 'zh' ? '代币化太阳能投资预测——塞内加尔（百万美元）' : lang === 'it' ? 'Proiezione degli Investimenti Solari Tokenizzati — Senegal (M$)' : 'Tokenized Solar Investment Projection — Senegal ($M)'}
                 </h3>
                 <div className="flex items-end gap-2 h-40">
                   {[
@@ -348,6 +381,10 @@ const SolarPdf = () => {
                   { icon: Zap, title: '农村电气化', desc: '500+个村庄成为太阳能微电网目标，为灌溉、教育和医疗供电。' },
                   { icon: Users, title: '当地就业', desc: '安装、维护和社区管理领域创造15,000+个直接就业岗位。' },
                   { icon: TrendingUp, title: '经济包容', desc: '最低10美元投资使小储户可以参与太阳能基础设施。' },
+                ] : lang === 'it' ? [
+                  { icon: Zap, title: 'Elettrificazione Rurale', desc: 'Oltre 500 villaggi individuati per micro-reti solari a servizio di irrigazione, istruzione e sanità.' },
+                  { icon: Users, title: 'Occupazione Locale', desc: 'Oltre 15.000 posti di lavoro diretti in installazione, manutenzione e gestione comunitaria.' },
+                  { icon: TrendingUp, title: 'Inclusione Economica', desc: 'Un investimento minimo di 10 dollari consente ai piccoli risparmiatori di partecipare all\'infrastruttura solare.' },
                 ] : [
                   { icon: Zap, title: 'Rural Electrification', desc: '500+ villages targeted for solar mini-grids powering irrigation, education, and healthcare.' },
                   { icon: Users, title: 'Local Employment', desc: '15,000+ direct jobs in installation, maintenance, and community management.' },
@@ -380,6 +417,10 @@ const SolarPdf = () => {
                     { phase: '第一阶段 (2026)', title: '试点', items: ['与隆基/晶澳签署50MW产能协议', '首个代币化微电网——法蒂克村', 'BCEAO太阳能代币监管框架'] },
                     { phase: '第二阶段 (2027)', title: '扩展', items: ['200MW代币化太阳能容量', '整合宁德时代电池储能', '启动二级市场交易平台'] },
                     { phase: '第三阶段 (2028-2030)', title: '规模化', items: ['1,000MW目标——能源自给', '50亿美元代币化太阳能资产管理规模', '模式复制到5个西非经共体国家'] },
+                  ] : lang === 'it' ? [
+                    { phase: 'Fase 1 (2026)', title: 'Pilota', items: ['Accordo con LONGi/JA Solar per 50 MW di capacità', 'Prima micro-rete tokenizzata — villaggio di Fatick', 'Quadro regolamentare BCEAO per i token solari'] },
+                    { phase: 'Fase 2 (2027)', title: 'Espansione', items: ['200 MW di capacità solare tokenizzata', 'Integrazione dell\'accumulo a batteria CATL', 'Lancio della piattaforma di mercato secondario'] },
+                    { phase: 'Fase 3 (2028-2030)', title: 'Scala', items: ['Obiettivo 1.000 MW — autosufficienza energetica', '5 miliardi di dollari di attivi solari tokenizzati in gestione', 'Replica del modello in 5 Paesi CEDEAO'] },
                   ] : [
                     { phase: 'Phase 1 (2026)', title: 'Pilot', items: ['MOU with LONGi/JA Solar for 50MW capacity', 'First tokenized mini-grid — Fatick village', 'BCEAO regulatory framework for solar tokens'] },
                     { phase: 'Phase 2 (2027)', title: 'Expansion', items: ['200MW tokenized solar capacity', 'CATL battery storage integration', 'Secondary market platform launch'] },
@@ -411,12 +452,12 @@ const SolarPdf = () => {
             <section data-pdf-section className="pt-4">
               <div className="border-t border-border pt-6">
                 <p className="label-caps text-muted-foreground text-[0.6rem] mb-4">
-                  {lang === 'fr' ? 'Notes & Avertissements' : lang === 'zh' ? '注释与免责声明' : 'Footnotes & Disclaimers'}
+                  {lang === 'fr' ? 'Notes & Avertissements' : lang === 'zh' ? '注释与免责声明' : lang === 'it' ? 'Note e Avvertenze' : 'Footnotes & Disclaimers'}
                 </p>
                 <div className="space-y-2 text-[0.7rem] text-muted-foreground leading-relaxed">
-                  <p><sup>1</sup> {lang === 'fr' ? 'Les données solaires proviennent de l\'IRENA, de la Banque Mondiale (ESMAP) et du PERACOD.' : lang === 'zh' ? '太阳能数据来源于IRENA、世界银行（ESMAP）和PERACOD。' : 'Solar data sourced from IRENA, World Bank (ESMAP), and PERACOD.'}</p>
-                  <p><sup>2</sup> {lang === 'fr' ? 'Les données de fabrication chinoise proviennent de l\'Association Chinoise de l\'Industrie Photovoltaïque (CPIA) 2025.' : lang === 'zh' ? '中国制造数据来源于中国光伏行业协会（CPIA）2025年报告。' : 'Chinese manufacturing data from China Photovoltaic Industry Association (CPIA) 2025.'}</p>
-                  <p><sup>3</sup> {lang === 'fr' ? 'Ce document est préparé à des fins d\'information et d\'analyse uniquement. Il ne constitue pas un conseil en investissement.' : lang === 'zh' ? '本文件仅供信息和分析目的。不构成投资建议。' : 'This document is prepared for informational and analytical purposes only. It does not constitute investment advice.'}</p>
+                  <p><sup>1</sup> {lang === 'fr' ? 'Les données solaires proviennent de l\'IRENA, de la Banque Mondiale (ESMAP) et du PERACOD.' : lang === 'zh' ? '太阳能数据来源于IRENA、世界银行（ESMAP）和PERACOD。' : lang === 'it' ? 'Dati solari tratti da IRENA, Banca Mondiale (ESMAP) e PERACOD.' : 'Solar data sourced from IRENA, World Bank (ESMAP), and PERACOD.'}</p>
+                  <p><sup>2</sup> {lang === 'fr' ? 'Les données de fabrication chinoise proviennent de l\'Association Chinoise de l\'Industrie Photovoltaïque (CPIA) 2025.' : lang === 'zh' ? '中国制造数据来源于中国光伏行业协会（CPIA）2025年报告。' : lang === 'it' ? 'Dati sulla produzione cinese dalla China Photovoltaic Industry Association (CPIA) 2025.' : 'Chinese manufacturing data from China Photovoltaic Industry Association (CPIA) 2025.'}</p>
+                  <p><sup>3</sup> {lang === 'fr' ? 'Ce document est préparé à des fins d\'information et d\'analyse uniquement. Il ne constitue pas un conseil en investissement.' : lang === 'zh' ? '本文件仅供信息和分析目的。不构成投资建议。' : lang === 'it' ? 'Il presente documento è redatto esclusivamente a fini informativi e di analisi. Non costituisce consulenza in materia di investimenti.' : 'This document is prepared for informational and analytical purposes only. It does not constitute investment advice.'}</p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
                   <div>
