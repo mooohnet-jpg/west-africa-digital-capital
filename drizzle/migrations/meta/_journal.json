@@ -8,6 +8,13 @@
       "when": 1790255780696,
       "tag": "0000_restrict_deal_documents_access",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790649187602,
+      "tag": "0001_create_contact_messages",
+      "breakpoints": true
     }
   ]
 }
