@@ -33,20 +33,22 @@ const Sectors = () => {
     { icon: BarChart3, id: 'fintech', label: t.sectors.fintechLabel, title: t.sectors.fintechTitle, body: sp.fintechBody, opportunity: sp.fintechOpp, risk: sp.fintechRisk, alignment: sp.fintechAlign, stat: sp.fintechStat, statLabel: sp.fintechStatLabel },
     { icon: Globe2, id: 'mining', label: t.sectors.miningLabel, title: t.sectors.miningTitle, body: sp.miningBody, opportunity: sp.miningOpp, risk: sp.miningRisk, alignment: sp.miningAlign, stat: sp.miningStat, statLabel: sp.miningStatLabel },
     { icon: Sun, id: 'solar',
-      label: lang === 'wo' ? 'Energi Jant' : lang === 'fr' ? 'Énergie Solaire' : lang === 'zh' ? '太阳能' : 'Solar Energy',
-      title: lang === 'wo' ? 'Tokenisasiyoŋu Energi Jant ak Leeral Àll yi' : lang === 'fr' ? 'Tokenisation Solaire & Électrification Rurale' : lang === 'zh' ? '太阳能代币化与农村电气化' : 'Solar Tokenization & Rural Electrification',
+      label: lang === 'wo' ? 'Energi Jant' : lang === 'fr' ? 'Énergie Solaire' : lang === 'zh' ? '太阳能' : lang === 'it' ? 'Energia Solare' : 'Solar Energy',
+      title: lang === 'wo' ? 'Tokenisasiyoŋu Energi Jant ak Leeral Àll yi' : lang === 'fr' ? 'Tokenisation Solaire & Électrification Rurale' : lang === 'zh' ? '太阳能代币化与农村电气化' : lang === 'it' ? 'Tokenizzazione Solare & Elettrificazione Rurale' : 'Solar Tokenization & Rural Electrification',
       body: lang === 'wo'
         ? 'Senegaal am na leeru jant bu am doole lool (5,5–6,5 kWh/m²/bés), loolu dugal ko ci marse energi jant yi gën a xiir ci Afrik. Tokenisasiyoŋu projee energi jant yi — mini-réseaux yu àll yi ba ci tool yu mag yi — mën na ubbi investissement ci ñépp, gaawal liggéey bi, te sos ay njariñ yu sax ngir askan yi, ànd ak liggéeykat energi jant yu Siin yi.'
         : lang === 'fr'
         ? 'Le Sénégal bénéficie d\'un rayonnement solaire exceptionnel (5,5–6,5 kWh/m²/jour), positionnant le pays parmi les marchés solaires les plus attractifs d\'Afrique. La tokenisation des projets solaires — des mini-réseaux ruraux aux fermes à l\'échelle industrielle — peut démocratiser l\'investissement, accélérer le déploiement et créer des flux de revenus durables pour les communautés locales, en coopération avec les producteurs solaires chinois.'
         : lang === 'zh'
         ? '塞内加尔拥有5.5–6.5 kWh/m²/天的卓越太阳辐射量，是非洲最具吸引力的太阳能市场之一。太阳能项目代币化——从农村微电网到工业规模太阳能农场——可以民主化投资、加速部署，并与中国领先的太阳能制造商合作，为当地社区创造可持续收入流。'
+        : lang === 'it'
+        ? 'Il Senegal gode di un irraggiamento solare eccezionale (5,5–6,5 kWh/m²/giorno), che lo colloca tra i mercati solari più attraenti dell\'Africa. La tokenizzazione dei progetti solari — dalle mini-reti rurali agli impianti su scala industriale — può democratizzare l\'investimento, accelerare l\'implementazione e creare flussi di ricavi sostenibili per le comunità locali, in cooperazione con i produttori solari cinesi.'
         : 'Senegal enjoys exceptional solar irradiation of 5.5–6.5 kWh/m²/day, positioning it among Africa\'s most attractive solar markets. Tokenization of solar projects — from rural mini-grids to utility-scale solar farms — can democratize investment, accelerate deployment, and create sustainable revenue streams for local communities in cooperation with Chinese solar manufacturers.',
-      opportunity: lang === 'wo' ? 'Mini-réseaux yu tokenise, obligations vertes, crédits carbone, denc energi ci batri' : lang === 'fr' ? 'Mini-réseaux tokenisés, obligations vertes, crédits carbone, stockage par batterie' : lang === 'zh' ? '代币化微电网、绿色债券、碳信用、电池储能' : 'Tokenized mini-grids, green bonds, carbon credits, battery storage',
-      risk: lang === 'wo' ? 'Cadre réglementaire bu ngi tabax, riskab jant bu dul sax, boole ci réseau bi' : lang === 'fr' ? 'Cadre réglementaire en développement, risque d\'intermittence, intégration réseau' : lang === 'zh' ? '监管框架发展中，间歇性风险，电网整合' : 'Regulatory framework in development, intermittency risk, grid integration',
-      alignment: lang === 'wo' ? 'BCEAO, SENELEC, PERACOD, liggéeykat yu Siin (LONGi, JA Solar)' : lang === 'fr' ? 'BCEAO, SENELEC, PERACOD, fabricants chinois (LONGi, JA Solar)' : lang === 'zh' ? 'BCEAO、SENELEC、PERACOD、中国制造商（隆基、晶澳）' : 'BCEAO, SENELEC, PERACOD, Chinese manufacturers (LONGi, JA Solar)',
+      opportunity: lang === 'wo' ? 'Mini-réseaux yu tokenise, obligations vertes, crédits carbone, denc energi ci batri' : lang === 'fr' ? 'Mini-réseaux tokenisés, obligations vertes, crédits carbone, stockage par batterie' : lang === 'zh' ? '代币化微电网、绿色债券、碳信用、电池储能' : lang === 'it' ? 'Mini-reti tokenizzate, green bond, crediti di carbonio, stoccaggio a batteria' : 'Tokenized mini-grids, green bonds, carbon credits, battery storage',
+      risk: lang === 'wo' ? 'Cadre réglementaire bu ngi tabax, riskab jant bu dul sax, boole ci réseau bi' : lang === 'fr' ? 'Cadre réglementaire en développement, risque d\'intermittence, intégration réseau' : lang === 'zh' ? '监管框架发展中，间歇性风险，电网整合' : lang === 'it' ? 'Quadro normativo in evoluzione, rischio di intermittenza, integrazione con la rete' : 'Regulatory framework in development, intermittency risk, grid integration',
+      alignment: lang === 'wo' ? 'BCEAO, SENELEC, PERACOD, liggéeykat yu Siin (LONGi, JA Solar)' : lang === 'fr' ? 'BCEAO, SENELEC, PERACOD, fabricants chinois (LONGi, JA Solar)' : lang === 'zh' ? 'BCEAO、SENELEC、PERACOD、中国制造商（隆基、晶澳）' : lang === 'it' ? 'BCEAO, SENELEC, PERACOD, produttori cinesi (LONGi, JA Solar)' : 'BCEAO, SENELEC, PERACOD, Chinese manufacturers (LONGi, JA Solar)',
       stat: '2 500 MW',
-      statLabel: lang === 'wo' ? 'Kapasite energi jant bi mën a am ci Senegaal' : lang === 'fr' ? 'Capacité solaire installable estimée au Sénégal' : lang === 'zh' ? '塞内加尔预估可安装太阳能容量' : 'Estimated installable solar capacity in Senegal',
+      statLabel: lang === 'wo' ? 'Kapasite energi jant bi mën a am ci Senegaal' : lang === 'fr' ? 'Capacité solaire installable estimée au Sénégal' : lang === 'zh' ? '塞内加尔预估可安装太阳能容量' : lang === 'it' ? 'Capacità solare installabile stimata in Senegal' : 'Estimated installable solar capacity in Senegal',
     },
   ];
 
@@ -149,7 +151,7 @@ const Sectors = () => {
               </Link>
               <Link to="/solar-pdf" className="inline-flex items-center gap-2 px-6 py-3 border border-sand-200/30 text-sand-200 font-semibold text-sm rounded hover:border-accent/60 hover:text-accent transition-colors">
                 <Sun size={14} />
-                {lang === 'wo' ? 'Rapoor Tokenisasiyoŋu Energi Jant (PDF)' : lang === 'fr' ? 'Rapport Tokenisation Solaire (PDF)' : lang === 'zh' ? '太阳能代币化报告 (PDF)' : 'Solar Tokenization Report (PDF)'}
+                {lang === 'wo' ? 'Rapoor Tokenisasiyoŋu Energi Jant (PDF)' : lang === 'fr' ? 'Rapport Tokenisation Solaire (PDF)' : lang === 'zh' ? '太阳能代币化报告 (PDF)' : lang === 'it' ? 'Rapporto Tokenizzazione Solare (PDF)' : 'Solar Tokenization Report (PDF)'}
               </Link>
             </div>
           </ScrollReveal>
