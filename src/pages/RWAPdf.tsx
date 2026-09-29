@@ -386,10 +386,10 @@ const RWAPdf = () => {
                 {institutions.map(inst => (
                   <div key={inst.name} className="flex gap-3 p-4 bg-card border border-border rounded">
                     <div className={`w-1 self-stretch rounded-full shrink-0 ${
-                      inst.type === 'Sovereign' || inst.type === 'Souverain' || inst.type === '主权' ? 'bg-accent' :
+                      inst.type === 'Sovereign' || inst.type === 'Souverain' || inst.type === '主权' || inst.type === 'Sovrano' ? 'bg-accent' :
                       inst.type === 'DFI' ? 'bg-primary' :
-                      inst.type === 'Regulatory' || inst.type === 'Réglementaire' || inst.type === '监管' ? 'bg-secondary' :
-                      inst.type === 'Infrastructure' || inst.type === '基础设施' ? 'bg-emerald-500' : 'bg-muted-foreground'
+                      inst.type === 'Regulatory' || inst.type === 'Réglementaire' || inst.type === '监管' || inst.type === 'Regolamentare' ? 'bg-secondary' :
+                      inst.type === 'Infrastructure' || inst.type === '基础设施' || inst.type === 'Infrastruttura' ? 'bg-emerald-500' : 'bg-muted-foreground'
                     }`} />
                     <div>
                       <div className="flex items-center gap-2 mb-0.5">
