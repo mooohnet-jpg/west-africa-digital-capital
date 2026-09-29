@@ -48,6 +48,8 @@ const Portal = () => {
     ? { rwa: 'Rapport ARR Stratégique', solar: 'Rapport Tokenisation Solaire' }
     : lang === 'zh'
     ? { rwa: 'RWA战略报告', solar: '太阳能代币化报告' }
+    : lang === 'it'
+    ? { rwa: 'Rapporto Strategico RWA', solar: 'Rapporto Tokenizzazione Solare' }
     : { rwa: 'RWA Strategic Report', solar: 'Solar Tokenization Report' };
 
   useEffect(() => {
