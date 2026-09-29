@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus, FileText, Upload, Download, CheckCircle2, Clock, XCircle, Loader2, MessageSquare, ChevronDown, ChevronUp, Send, Eye } from 'lucide-react';
+import { Plus, Pencil, Trash2, X, Check, ArrowLeft, Shield, AlertCircle, Users, Crown, UserMinus, FileText, Upload, Download, CheckCircle2, Clock, XCircle, Loader2, MessageSquare, ChevronDown, ChevronUp, Send, Eye, Mail, Archive, MailOpen } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -482,6 +482,7 @@ const AdminDashboard = () => {
     { key: 'proposals', label: 'Proposals', icon: Send, count: proposals.filter(p => p.status === 'submitted' || p.status === 'under_review').length || undefined },
     { key: 'users', label: 'User Roles', icon: Users },
     { key: 'inquiries', label: 'Inquiries', icon: MessageSquare, count: inquiries.length || undefined },
+    { key: 'messages', label: 'Messages', icon: Mail, count: unreadCount || undefined },
   ];
 
   return (
