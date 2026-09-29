@@ -7,8 +7,9 @@ import { downloadPdfFromElement } from '@/lib/pdf-utils';
 const REPORT_DATE = 'February 2026';
 const REPORT_NUMBER = 'SCI-RWA-2026-001';
 
-type Lang = 'en' | 'fr' | 'zh';
-const n = (lang: Lang, en: string, fr: string, zh: string) => lang === 'fr' ? fr : lang === 'zh' ? zh : en;
+type Lang = 'en' | 'fr' | 'zh' | 'it';
+const n = (lang: Lang, en: string, fr: string, zh: string, it?: string) =>
+  lang === 'fr' ? fr : lang === 'zh' ? zh : lang === 'it' ? (it ?? en) : en;
 
 const RWAPdf = () => {
   const { language } = useLanguage();
