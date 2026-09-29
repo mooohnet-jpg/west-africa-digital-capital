@@ -271,30 +271,30 @@ const RWAPdf = () => {
             {/* 03 */}
             <section data-pdf-section>
               <div className="flex items-center gap-3 mb-5">
-                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{n(L, '03 — Sector-by-Sector RWA Opportunity Analysis', '03 — Analyse Sectorielle des Opportunités RWA', '03 — 逐行业RWA机会分析')}</span>
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{n(L, '03 — Sector-by-Sector RWA Opportunity Analysis', '03 — Analyse Sectorielle des Opportunités RWA', '03 — 逐行业RWA机会分析', '03 — Analisi Settoriale delle Opportunità RWA')}</span>
               </div>
-              <h2 className="font-serif text-foreground text-2xl font-bold mb-6">{n(L, 'Tokenizable Asset Classes in Senegal', 'Classes d\'Actifs Tokenisables au Sénégal', '塞内加尔可代币化资产类别')}</h2>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-6">{n(L, 'Tokenizable Asset Classes in Senegal', 'Classes d\'Actifs Tokenisables au Sénégal', '塞内加尔可代币化资产类别', 'Classi di Attivi Tokenizzabili in Senegal')}</h2>
               {sectors03.map((sector, i) => (
                 <div key={sector.sector} className={`${i > 0 ? 'mt-8 pt-8 border-t border-border' : ''}`}>
                   <h3 className="font-serif text-foreground text-xl font-bold mb-4">{sector.sector}</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-3">
                       <div>
-                        <p className="label-caps text-primary text-[0.6rem] mb-1">{n(L, 'Key Assets', 'Actifs Clés', '关键资产')}</p>
+                        <p className="label-caps text-primary text-[0.6rem] mb-1">{n(L, 'Key Assets', 'Actifs Clés', '关键资产', 'Attivi Principali')}</p>
                         <p className="text-sm text-muted-foreground leading-relaxed">{sector.opportunity}</p>
                       </div>
                       <div>
-                        <p className="label-caps text-secondary text-[0.6rem] mb-1">{n(L, 'Tokenization Model', 'Modèle de Tokenisation', '代币化模型')}</p>
+                        <p className="label-caps text-secondary text-[0.6rem] mb-1">{n(L, 'Tokenization Model', 'Modèle de Tokenisation', '代币化模型', 'Modello di Tokenizzazione')}</p>
                         <p className="text-sm text-muted-foreground leading-relaxed">{sector.tokenModel}</p>
                       </div>
                     </div>
                     <div className="space-y-3">
                       <div>
-                        <p className="label-caps text-accent text-[0.6rem] mb-1">{n(L, 'Projected Impact', 'Impact Projeté', '预期影响')}</p>
+                        <p className="label-caps text-accent text-[0.6rem] mb-1">{n(L, 'Projected Impact', 'Impact Projeté', '预期影响', 'Impatto Previsto')}</p>
                         <p className="text-sm text-muted-foreground leading-relaxed">{sector.impact}</p>
                       </div>
                       <div>
-                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-1">{n(L, 'Regulatory Status', 'Statut Réglementaire', '监管状态')}</p>
+                        <p className="label-caps text-muted-foreground text-[0.6rem] mb-1">{n(L, 'Regulatory Status', 'Statut Réglementaire', '监管状态', 'Stato Regolamentare')}</p>
                         <p className="text-xs text-muted-foreground leading-relaxed">{sector.regulatory}</p>
                       </div>
                     </div>
@@ -308,19 +308,19 @@ const RWAPdf = () => {
             {/* 04 */}
             <section data-pdf-section>
               <div className="flex items-center gap-3 mb-5">
-                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{n(L, '04 — Democratizing Investment: Shared Opportunities', '04 — Démocratiser l\'Investissement : Opportunités Partagées', '04 — 民主化投资：共享机遇')}</span>
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{n(L, '04 — Democratizing Investment: Shared Opportunities', '04 — Démocratiser l\'Investissement : Opportunités Partagées', '04 — 民主化投资：共享机遇', '04 — Democratizzare l\'Investimento: Opportunità Condivise')}</span>
               </div>
-              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{n(L, 'From Exclusion to Participation', 'De l\'Exclusion à la Participation', '从排斥到参与')}</h2>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{n(L, 'From Exclusion to Participation', 'De l\'Exclusion à la Participation', '从排斥到参与', 'Dall\'Esclusione alla Partecipazione')}</h2>
               <p className="body-editorial text-muted-foreground mb-6">
-                {n(L, 'Traditional capital markets in West Africa serve a narrow segment of institutional investors. RWA tokenization fundamentally changes who can invest, how they invest, and how returns are distributed — creating a more equitable development model.', 'Les marchés traditionnels des capitaux en Afrique de l\'Ouest servent un segment étroit d\'investisseurs institutionnels. La tokenisation RWA change fondamentalement qui peut investir, comment investir et comment les rendements sont distribués — créant un modèle de développement plus équitable.', '西非传统资本市场仅服务于狭窄的机构投资者群体。RWA代币化从根本上改变了谁可以投资、如何投资以及回报如何分配——创造更公平的发展模式。')}
+                {n(L, 'Traditional capital markets in West Africa serve a narrow segment of institutional investors. RWA tokenization fundamentally changes who can invest, how they invest, and how returns are distributed — creating a more equitable development model.', 'Les marchés traditionnels des capitaux en Afrique de l\'Ouest servent un segment étroit d\'investisseurs institutionnels. La tokenisation RWA change fondamentalement qui peut investir, comment investir et comment les rendements sont distribués — créant un modèle de développement plus équitable.', '西非传统资本市场仅服务于狭窄的机构投资者群体。RWA代币化从根本上改变了谁可以投资、如何投资以及回报如何分配——创造更公平的发展模式。', 'I mercati dei capitali tradizionali in Africa Occidentale servono un segmento ristretto di investitori istituzionali. La tokenizzazione RWA cambia radicalmente chi può investire, come investe e come vengono distribuiti i rendimenti, creando un modello di sviluppo più equo.')}
               </p>
               <div className="overflow-x-auto rounded border border-border">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-primary text-primary-foreground">
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{n(L, 'Dimension', 'Dimension', '维度')}</th>
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{n(L, 'Traditional Model', 'Modèle Traditionnel', '传统模式')}</th>
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{n(L, 'Tokenized Model', 'Modèle Tokenisé', '代币化模式')}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{n(L, 'Dimension', 'Dimension', '维度', 'Dimensione')}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{n(L, 'Traditional Model', 'Modèle Traditionnel', '传统模式', 'Modello Tradizionale')}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{n(L, 'Tokenized Model', 'Modèle Tokenisé', '代币化模式', 'Modello Tokenizzato')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -341,17 +341,17 @@ const RWAPdf = () => {
             {/* 05 */}
             <section data-pdf-section>
               <div className="flex items-center gap-3 mb-5">
-                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{n(L, '05 — A New Development Trajectory', '05 — Une Nouvelle Trajectoire de Développement', '05 — 新的发展轨迹')}</span>
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{n(L, '05 — A New Development Trajectory', '05 — Une Nouvelle Trajectoire de Développement', '05 — 新的发展轨迹', '05 — Una Nuova Traiettoria di Sviluppo')}</span>
               </div>
-              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{n(L, 'Leapfrogging Legacy Financial Systems', 'Dépasser les Systèmes Financiers Hérités', '跨越传统金融体系')}</h2>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{n(L, 'Leapfrogging Legacy Financial Systems', 'Dépasser les Systèmes Financiers Hérités', '跨越传统金融体系', 'Superare i Sistemi Finanziari Tradizionali')}</h2>
               <p className="body-editorial text-muted-foreground mb-4">
-                {n(L, 'Just as M-Pesa enabled East Africa to leapfrog traditional banking, RWA tokenization positions Senegal to leapfrog legacy capital markets. The convergence of BCEAO\'s e-CFA digital currency initiative, the Pan-African Payment and Settlement System (PAPSS), and growing institutional appetite for digital securities creates a unique window.', 'Tout comme M-Pesa a permis à l\'Afrique de l\'Est de dépasser le système bancaire traditionnel, la tokenisation RWA positionne le Sénégal pour dépasser les marchés de capitaux hérités. La convergence de l\'initiative e-CFA de la BCEAO, du Système Panafricain de Paiement et de Règlement (PAPSS) et de l\'appétit institutionnel croissant pour les titres numériques crée une fenêtre unique.', '正如M-Pesa使东非跨越了传统银行业，RWA代币化使塞内加尔有望跨越传统资本市场。BCEAO的e-CFA数字货币倡议、泛非支付和结算系统（PAPSS）以及机构对数字证券日益增长的兴趣的融合创造了独特的窗口。')}
+                {n(L, 'Just as M-Pesa enabled East Africa to leapfrog traditional banking, RWA tokenization positions Senegal to leapfrog legacy capital markets. The convergence of BCEAO\'s e-CFA digital currency initiative, the Pan-African Payment and Settlement System (PAPSS), and growing institutional appetite for digital securities creates a unique window.', 'Tout comme M-Pesa a permis à l\'Afrique de l\'Est de dépasser le système bancaire traditionnel, la tokenisation RWA positionne le Sénégal pour dépasser les marchés de capitaux hérités. La convergence de l\'initiative e-CFA de la BCEAO, du Système Panafricain de Paiement et de Règlement (PAPSS) et de l\'appétit institutionnel croissant pour les titres numériques crée une fenêtre unique.', '正如M-Pesa使东非跨越了传统银行业，RWA代币化使塞内加尔有望跨越传统资本市场。BCEAO的e-CFA数字货币倡议、泛非支付和结算系统（PAPSS）以及机构对数字证券日益增长的兴趣的融合创造了独特的窗口。', 'Come M-Pesa ha permesso all\'Africa Orientale di superare il sistema bancario tradizionale, la tokenizzazione RWA consente al Senegal di superare i mercati dei capitali tradizionali. La convergenza tra l\'iniziativa e-CFA della BCEAO, il Sistema Panafricano di Pagamento e Regolamento (PAPSS) e il crescente interesse istituzionale per i titoli digitali apre una finestra unica.')}
               </p>
               <p className="body-editorial text-muted-foreground mb-6">
-                {n(L, 'Senegal\'s "Plan Sénégal Émergent" (PSE 2035) explicitly targets digital transformation as a development accelerator. RWA tokenization aligns perfectly with PSE priorities: infrastructure financing, private sector development, financial inclusion, and regional economic integration.', 'Le « Plan Sénégal Émergent » (PSE 2035) cible explicitement la transformation numérique comme accélérateur de développement. La tokenisation RWA s\'aligne parfaitement avec les priorités du PSE : financement des infrastructures, développement du secteur privé, inclusion financière et intégration économique régionale.', '塞内加尔的"新兴塞内加尔计划"（PSE 2035）明确将数字化转型作为发展加速器。RWA代币化与PSE优先事项完美契合：基础设施融资、私营部门发展、普惠金融和区域经济一体化。')}
+                {n(L, 'Senegal\'s "Plan Sénégal Émergent" (PSE 2035) explicitly targets digital transformation as a development accelerator. RWA tokenization aligns perfectly with PSE priorities: infrastructure financing, private sector development, financial inclusion, and regional economic integration.', 'Le « Plan Sénégal Émergent » (PSE 2035) cible explicitement la transformation numérique comme accélérateur de développement. La tokenisation RWA s\'aligne parfaitement avec les priorités du PSE : financement des infrastructures, développement du secteur privé, inclusion financière et intégration économique régionale.', '塞内加尔的"新兴塞内加尔计划"（PSE 2035）明确将数字化转型作为发展加速器。RWA代币化与PSE优先事项完美契合：基础设施融资、私营部门发展、普惠金融和区域经济一体化。', 'Il « Plan Sénégal Émergent » (PSE 2035) individua esplicitamente la trasformazione digitale come acceleratore di sviluppo. La tokenizzazione RWA si allinea perfettamente alle priorità del PSE: finanziamento delle infrastrutture, sviluppo del settore privato, inclusione finanziaria e integrazione economica regionale.')}
               </p>
               <div className="bg-atlantic-900 rounded-lg p-8 my-6">
-                <h3 className="font-serif text-sand-50 text-lg font-bold mb-6">{n(L, 'Implementation Roadmap', 'Feuille de Route de Mise en Œuvre', '实施路线图')}</h3>
+                <h3 className="font-serif text-sand-50 text-lg font-bold mb-6">{n(L, 'Implementation Roadmap', 'Feuille de Route de Mise en Œuvre', '实施路线图', 'Tabella di Marcia per l\'Attuazione')}</h3>
                 <div className="space-y-6">
                   {roadmap.map(phase => (
                     <div key={phase.phase} className="flex gap-4">
@@ -379,9 +379,9 @@ const RWAPdf = () => {
             {/* 06 */}
             <section data-pdf-section>
               <div className="flex items-center gap-3 mb-5">
-                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{n(L, '06 — Institutional & Regulatory Alignment', '06 — Alignement Institutionnel & Réglementaire', '06 — 制度与监管对齐')}</span>
+                <span className="label-caps text-accent text-[0.65rem] border-l-2 border-accent pl-3">{n(L, '06 — Institutional & Regulatory Alignment', '06 — Alignement Institutionnel & Réglementaire', '06 — 制度与监管对齐', '06 — Allineamento Istituzionale e Regolamentare')}</span>
               </div>
-              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{n(L, 'Sovereign & Multilateral Framework', 'Cadre Souverain & Multilatéral', '主权与多边框架')}</h2>
+              <h2 className="font-serif text-foreground text-2xl font-bold mb-4">{n(L, 'Sovereign & Multilateral Framework', 'Cadre Souverain & Multilatéral', '主权与多边框架', 'Quadro Sovrano e Multilaterale')}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {institutions.map(inst => (
                   <div key={inst.name} className="flex gap-3 p-4 bg-card border border-border rounded">
@@ -418,7 +418,7 @@ const RWAPdf = () => {
                 <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
                   <div>
                     <p className="label-caps text-muted-foreground text-[0.58rem]">Senegal Capital Intelligence</p>
-                    <p className="text-xs text-muted-foreground">{n(L, 'Strategic Research', 'Recherche Stratégique', '战略研究')} · {REPORT_DATE}</p>
+                    <p className="text-xs text-muted-foreground">{n(L, 'Strategic Research', 'Recherche Stratégique', '战略研究', 'Ricerca Strategica')} · {REPORT_DATE}</p>
                   </div>
                   <p className="font-mono text-muted-foreground text-[0.65rem]">{REPORT_NUMBER}</p>
                 </div>
