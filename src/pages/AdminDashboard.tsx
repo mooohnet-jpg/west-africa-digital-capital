@@ -264,7 +264,25 @@ const DealDocSection = ({ dealId, userId }: { dealId: string; userId: string }) 
 };
 
 // ──────────── Main Dashboard ────────────
-type Tab = 'deals' | 'users' | 'inquiries' | 'proposals';
+type Tab = 'deals' | 'users' | 'inquiries' | 'proposals' | 'messages';
+
+interface ContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  organization: string | null;
+  category: string;
+  message: string;
+  status: string;
+  created_at: string;
+}
+
+const CATEGORY_LABELS: Record<string, string> = {
+  deal: 'Deal / Project',
+  institutional: 'Institutional',
+  general: 'General',
+  media: 'Media',
+};
 
 const AdminDashboard = () => {
   const { user, loading: authLoading, isAdmin } = useAuth();
