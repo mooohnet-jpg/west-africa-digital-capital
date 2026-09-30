@@ -56,6 +56,10 @@ const STAGE_COLORS: Record<Stage, string> = {
   'Closing': 'bg-emerald-500/15 text-emerald-600',
 };
 
+// Pick a localized string across the five supported languages
+const pick = (lang: UiLanguage, en: string, fr: string, zh: string, it: string, wo: string) =>
+  lang === 'fr' ? fr : lang === 'zh' ? zh : lang === 'it' ? it : lang === 'wo' ? wo : en;
+
 // Generate realistic capital stack data based on deal
 const getCapitalStack = (deal: Deal, lang: UiLanguage) => {
   const totalStr = deal.capital_requirement.replace(/[^0-9.]/g, '');
@@ -63,23 +67,23 @@ const getCapitalStack = (deal: Deal, lang: UiLanguage) => {
   const isMining = deal.sector === 'Mining';
   const isEnergy = deal.sector === 'Energy & Gas';
 
-  const n = (en: string, fr: string, zh: string) => (lang === 'wo' || lang === 'fr') ? fr : lang === 'zh' ? zh : en;
+  const n = (en: string, fr: string, zh: string, it: string, wo: string) => pick(lang, en, fr, zh, it, wo);
 
   if (isEnergy) return [
-    { name: n('DFI Senior Debt', 'Dette Senior DFI', 'DFI高级债务'), amount: +(total * 0.40).toFixed(1), fill: 'hsl(var(--primary))' },
-    { name: n('ECA Guarantee', 'Garantie ACE', 'ECA担保'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
-    { name: n('Commercial Tranche', 'Tranche Commerciale', '商业分层'), amount: +(total * 0.20).toFixed(1), fill: 'hsl(var(--accent))' },
-    { name: n('Equity', 'Fonds Propres', '股权'), amount: +(total * 0.15).toFixed(1), fill: 'hsl(var(--primary-light))' },
+    { name: n('DFI Senior Debt', 'Dette Senior DFI', 'DFI高级债务', 'Debito Senior DFI', 'Bor Senior DFI'), amount: +(total * 0.40).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: n('ECA Guarantee', 'Garantie ACE', 'ECA担保', 'Garanzia ECA', 'Garanti ECA'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+    { name: n('Commercial Tranche', 'Tranche Commerciale', '商业分层', 'Tranche Commerciale', 'Tranche Komersiyal'), amount: +(total * 0.20).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: n('Equity', 'Fonds Propres', '股权', 'Capitale Proprio', 'Alalu Boroom'), amount: +(total * 0.15).toFixed(1), fill: 'hsl(var(--primary-light))' },
   ];
   if (isMining) return [
-    { name: n('Royalty Stream', 'Flux de Redevance', '特许权收益流'), amount: +(total * 0.45).toFixed(1), fill: 'hsl(var(--accent))' },
-    { name: n('AfDB Guarantee', 'Garantie BAD', 'AfDB担保'), amount: +(total * 0.30).toFixed(1), fill: 'hsl(var(--primary))' },
-    { name: n('Commercial Debt', 'Dette Commerciale', '商业债务'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+    { name: n('Royalty Stream', 'Flux de Redevance', '特许权收益流', 'Flusso di Royalty', 'Rawaayu Njëg Sañ-sañ'), amount: +(total * 0.45).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: n('AfDB Guarantee', 'Garantie BAD', 'AfDB担保', 'Garanzia AfDB', 'Garanti AfDB'), amount: +(total * 0.30).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: n('Commercial Debt', 'Dette Commerciale', '商业债务', 'Debito Commerciale', 'Bor Komersiyal'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
   ];
   return [
-    { name: n('Senior Debt', 'Dette Senior', '高级债务'), amount: +(total * 0.50).toFixed(1), fill: 'hsl(var(--primary))' },
-    { name: n('Mezzanine', 'Mezzanine', '夹层融资'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--accent))' },
-    { name: n('Equity', 'Fonds Propres', '股权'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+    { name: n('Senior Debt', 'Dette Senior', '高级债务', 'Debito Senior', 'Bor Senior'), amount: +(total * 0.50).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: n('Mezzanine', 'Mezzanine', '夹层融资', 'Mezzanino', 'Mezzanine'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: n('Equity', 'Fonds Propres', '股权', 'Capitale Proprio', 'Alalu Boroom'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
   ];
 };
 
