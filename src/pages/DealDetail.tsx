@@ -56,6 +56,10 @@ const STAGE_COLORS: Record<Stage, string> = {
   'Closing': 'bg-emerald-500/15 text-emerald-600',
 };
 
+// Pick a localized string across the five supported languages
+const pick = (lang: UiLanguage, en: string, fr: string, zh: string, it: string, wo: string) =>
+  lang === 'fr' ? fr : lang === 'zh' ? zh : lang === 'it' ? it : lang === 'wo' ? wo : en;
+
 // Generate realistic capital stack data based on deal
 const getCapitalStack = (deal: Deal, lang: UiLanguage) => {
   const totalStr = deal.capital_requirement.replace(/[^0-9.]/g, '');
@@ -63,23 +67,23 @@ const getCapitalStack = (deal: Deal, lang: UiLanguage) => {
   const isMining = deal.sector === 'Mining';
   const isEnergy = deal.sector === 'Energy & Gas';
 
-  const n = (en: string, fr: string, zh: string) => (lang === 'wo' || lang === 'fr') ? fr : lang === 'zh' ? zh : en;
+  const n = (en: string, fr: string, zh: string, it: string, wo: string) => pick(lang, en, fr, zh, it, wo);
 
   if (isEnergy) return [
-    { name: n('DFI Senior Debt', 'Dette Senior DFI', 'DFI高级债务'), amount: +(total * 0.40).toFixed(1), fill: 'hsl(var(--primary))' },
-    { name: n('ECA Guarantee', 'Garantie ACE', 'ECA担保'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
-    { name: n('Commercial Tranche', 'Tranche Commerciale', '商业分层'), amount: +(total * 0.20).toFixed(1), fill: 'hsl(var(--accent))' },
-    { name: n('Equity', 'Fonds Propres', '股权'), amount: +(total * 0.15).toFixed(1), fill: 'hsl(var(--primary-light))' },
+    { name: n('DFI Senior Debt', 'Dette Senior DFI', 'DFI高级债务', 'Debito Senior DFI', 'Bor Senior DFI'), amount: +(total * 0.40).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: n('ECA Guarantee', 'Garantie ACE', 'ECA担保', 'Garanzia ECA', 'Garanti ECA'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+    { name: n('Commercial Tranche', 'Tranche Commerciale', '商业分层', 'Tranche Commerciale', 'Tranche Komersiyal'), amount: +(total * 0.20).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: n('Equity', 'Fonds Propres', '股权', 'Capitale Proprio', 'Alalu Boroom'), amount: +(total * 0.15).toFixed(1), fill: 'hsl(var(--primary-light))' },
   ];
   if (isMining) return [
-    { name: n('Royalty Stream', 'Flux de Redevance', '特许权收益流'), amount: +(total * 0.45).toFixed(1), fill: 'hsl(var(--accent))' },
-    { name: n('AfDB Guarantee', 'Garantie BAD', 'AfDB担保'), amount: +(total * 0.30).toFixed(1), fill: 'hsl(var(--primary))' },
-    { name: n('Commercial Debt', 'Dette Commerciale', '商业债务'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+    { name: n('Royalty Stream', 'Flux de Redevance', '特许权收益流', 'Flusso di Royalty', 'Rawaayu Njëg Sañ-sañ'), amount: +(total * 0.45).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: n('AfDB Guarantee', 'Garantie BAD', 'AfDB担保', 'Garanzia AfDB', 'Garanti AfDB'), amount: +(total * 0.30).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: n('Commercial Debt', 'Dette Commerciale', '商业债务', 'Debito Commerciale', 'Bor Komersiyal'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
   ];
   return [
-    { name: n('Senior Debt', 'Dette Senior', '高级债务'), amount: +(total * 0.50).toFixed(1), fill: 'hsl(var(--primary))' },
-    { name: n('Mezzanine', 'Mezzanine', '夹层融资'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--accent))' },
-    { name: n('Equity', 'Fonds Propres', '股权'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
+    { name: n('Senior Debt', 'Dette Senior', '高级债务', 'Debito Senior', 'Bor Senior'), amount: +(total * 0.50).toFixed(1), fill: 'hsl(var(--primary))' },
+    { name: n('Mezzanine', 'Mezzanine', '夹层融资', 'Mezzanino', 'Mezzanine'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--accent))' },
+    { name: n('Equity', 'Fonds Propres', '股权', 'Capitale Proprio', 'Alalu Boroom'), amount: +(total * 0.25).toFixed(1), fill: 'hsl(var(--secondary))' },
   ];
 };
 
@@ -103,17 +107,17 @@ const getIRRSensitivity = (deal: Deal) => {
 };
 
 const getRiskMatrix = (deal: Deal, lang: UiLanguage) => {
-  const n = (en: string, fr: string, zh: string) => (lang === 'wo' || lang === 'fr') ? fr : lang === 'zh' ? zh : en;
+  const n = (en: string, fr: string, zh: string, it: string, wo: string) => pick(lang, en, fr, zh, it, wo);
   const base = [
-    { risk: n('Sovereign / Political Risk', 'Risque Souverain / Politique', '主权/政治风险'), likelihood: 'Low', impact: 'High', mitigation: n('Multilateral DFI co-investment provides implicit sovereign comfort; bilateral treaty protections in place.', 'Le co-investissement multilatéral DFI offre un confort souverain implicite ; protections bilatérales en place.', '多边DFI联合投资提供隐性主权保障；双边条约保护已到位。') },
-    { risk: n('Currency & FX Risk', 'Risque de Change', '货币与外汇风险'), likelihood: 'Medium', impact: 'Medium', mitigation: n('USD-denominated revenue streams with partial CFA franc hedging via BCEAO mechanisms.', 'Flux de revenus libellés en USD avec couverture partielle en franc CFA via les mécanismes BCEAO.', '以美元计价的收入流，通过BCEAO机制进行部分CFA法郎对冲。') },
-    { risk: n('Regulatory / Permitting Risk', 'Risque Réglementaire / Permis', '监管/许可风险'), likelihood: 'Low', impact: 'High', mitigation: n('Government of Senegal classified as strategic infrastructure; fast-track permitting engaged.', 'Le Gouvernement du Sénégal a classé le projet comme infrastructure stratégique ; permis accélérés engagés.', '塞内加尔政府将其列为战略基础设施；快速审批已启动。') },
-    { risk: n('Construction / Completion Risk', 'Risque de Construction / Achèvement', '建设/完工风险'), likelihood: 'Medium', impact: 'High', mitigation: n('Fixed-price EPC contract with liquidated damages; performance bonds from Tier-1 contractor.', 'Contrat EPC à prix fixe avec dommages-intérêts ; cautions de bonne exécution d\'un entrepreneur de rang 1.', '固定价格EPC合同附违约金条款；一级承包商提供履约保函。') },
-    { risk: n('Offtake / Revenue Risk', 'Risque d\'Offtake / Revenu', '承购/收入风险'), likelihood: 'Low', impact: 'High', mitigation: n('Long-term offtake agreements with investment-grade counterparties; minimum revenue guarantees.', 'Contrats d\'achat à long terme avec des contreparties investment-grade ; garanties de revenu minimum.', '与投资级交易对手签订长期承购协议；最低收入保障。') },
-    { risk: n('ESG / Reputational Risk', 'Risque ESG / Réputation', 'ESG/声誉风险'), likelihood: 'Low', impact: 'Medium', mitigation: n('IFC Performance Standards compliance; independent environmental monitoring committee.', 'Conformité aux normes de performance IFC ; comité de surveillance environnementale indépendant.', '符合IFC绩效标准；独立环境监测委员会。') },
+    { risk: n('Sovereign / Political Risk', 'Risque Souverain / Politique', '主权/政治风险', 'Rischio Sovrano / Politico', 'Rìsk Souveren / Politig'), likelihood: 'Low', impact: 'High', mitigation: n('Multilateral DFI co-investment provides implicit sovereign comfort; bilateral treaty protections in place.', 'Le co-investissement multilatéral DFI offre un confort souverain implicite ; protections bilatérales en place.', '多边DFI联合投资提供隐性主权保障；双边条约保护已到位。', 'Il co-investimento multilaterale DFI fornisce una garanzia sovrana implicita; protezioni da trattati bilaterali in essere.', 'Boolewaale koppar ak DFI yu bare dafay joxe kaaraange souveren; aji-aar yu bilateral ñu leen teg.') },
+    { risk: n('Currency & FX Risk', 'Risque de Change', '货币与外汇风险', 'Rischio Valutario & Cambi', 'Rìsk Xaalis ak Coppite'), likelihood: 'Medium', impact: 'Medium', mitigation: n('USD-denominated revenue streams with partial CFA franc hedging via BCEAO mechanisms.', 'Flux de revenus libellés en USD avec couverture partielle en franc CFA via les mécanismes BCEAO.', '以美元计价的收入流，通过BCEAO机制进行部分CFA法郎对冲。', 'Flussi di ricavi denominati in USD con copertura parziale in franchi CFA tramite i meccanismi BCEAO.', 'Rawaayu xaalis ci USD ak aar bu tollook ci franc CFA jaarale ci mecanism yu BCEAO.') },
+    { risk: n('Regulatory / Permitting Risk', 'Risque Réglementaire / Permis', '监管/许可风险', 'Rischio Regolamentare / Autorizzativo', 'Rìsk Àtte / Ndigal'), likelihood: 'Low', impact: 'High', mitigation: n('Government of Senegal classified as strategic infrastructure; fast-track permitting engaged.', 'Le Gouvernement du Sénégal a classé le projet comme infrastructure stratégique ; permis accélérés engagés.', '塞内加尔政府将其列为战略基础设施；快速审批已启动。', 'Il Governo del Senegal lo ha classificato come infrastruttura strategica; procedura autorizzativa accelerata avviata.', 'Nguuru Senegaal teg ko ci infrastriktir bu strategig; ndigal yu gaaw ñu leen tàmbali.') },
+    { risk: n('Construction / Completion Risk', 'Risque de Construction / Achèvement', '建设/完工风险', 'Rischio di Costruzione / Completamento', 'Rìsk Tabax / Mottali'), likelihood: 'Medium', impact: 'High', mitigation: n('Fixed-price EPC contract with liquidated damages; performance bonds from Tier-1 contractor.', 'Contrat EPC à prix fixe avec dommages-intérêts ; cautions de bonne exécution d\'un entrepreneur de rang 1.', '固定价格EPC合同附违约金条款；一级承包商提供履约保函。', 'Contratto EPC a prezzo fisso con penali contrattuali; garanzie di performance da appaltatore di primo livello.', 'Kontaraa EPC bu njëg dëgër ak alamaan; garanti liggéey bu jóge ci tabaxkat bu Tier-1.') },
+    { risk: n('Offtake / Revenue Risk', 'Risque d\'Offtake / Revenu', '承购/收入风险', 'Rischio di Offtake / Ricavi', 'Rìsk Jënd / Rawaay'), likelihood: 'Low', impact: 'High', mitigation: n('Long-term offtake agreements with investment-grade counterparties; minimum revenue guarantees.', 'Contrats d\'achat à long terme avec des contreparties investment-grade ; garanties de revenu minimum.', '与投资级交易对手签订长期承购协议；最低收入保障。', 'Accordi di offtake a lungo termine con controparti investment-grade; garanzie di ricavo minimo.', 'Kontaraa jënd yu gudd ak partenaire yu am investment-grade; garanti rawaay bu gën a tuuti.') },
+    { risk: n('ESG / Reputational Risk', 'Risque ESG / Réputation', 'ESG/声誉风险', 'Rischio ESG / Reputazionale', 'Rìsk ESG / Tur'), likelihood: 'Low', impact: 'Medium', mitigation: n('IFC Performance Standards compliance; independent environmental monitoring committee.', 'Conformité aux normes de performance IFC ; comité de surveillance environnementale indépendant.', '符合IFC绩效标准；独立环境监测委员会。', 'Conformità agli IFC Performance Standards; comitato indipendente di monitoraggio ambientale.', 'Topp normes yu IFC Performance; komite bu wuute buy saytu wàll gi.') },
   ];
   if (deal.sector === 'Digital Finance') {
-    base[2] = { risk: n('Regulatory / Sandbox Risk', 'Risque Réglementaire / Sandbox', '监管/沙盒风险'), likelihood: 'Medium', impact: 'High', mitigation: n('BCEAO sandbox engagement ongoing; MAS co-regulatory dialogue provides dual jurisdiction comfort.', 'Engagement dans le sandbox BCEAO en cours ; le dialogue co-réglementaire MAS offre un confort de double juridiction.', 'BCEAO沙盒参与进行中；MAS协同监管对话提供双重管辖保障。') };
+    base[2] = { risk: n('Regulatory / Sandbox Risk', 'Risque Réglementaire / Sandbox', '监管/沙盒风险', 'Rischio Regolamentare / Sandbox', 'Rìsk Àtte / Sandbox'), likelihood: 'Medium', impact: 'High', mitigation: n('BCEAO sandbox engagement ongoing; MAS co-regulatory dialogue provides dual jurisdiction comfort.', 'Engagement dans le sandbox BCEAO en cours ; le dialogue co-réglementaire MAS offre un confort de double juridiction.', 'BCEAO沙盒参与进行中；MAS协同监管对话提供双重管辖保障。', 'Partecipazione al sandbox BCEAO in corso; il dialogo co-regolamentare con MAS offre una garanzia di doppia giurisdizione.', 'Bokk ci sandbox bu BCEAO angi dox; waxtaan ak MAS ci wàllu àtte dafay joxe kaaraange ci ñaari juridiksion.') };
   }
   return base;
 };
@@ -124,10 +128,11 @@ const LIKELIHOOD_COLOR: Record<string, string> = {
   High: 'text-destructive bg-destructive/10 border-destructive/20',
 };
 
-const getCommitmentRanges = (language: UiLanguage) => {
-  const lang = language === 'wo' ? 'fr' : language;
+const getCommitmentRanges = (lang: UiLanguage) => {
   if (lang === 'fr') return ['Moins de 5M$', '5M$ – 25M$', '25M$ – 50M$', '50M$ – 100M$', '100M$+'];
   if (lang === 'zh') return ['低于500万美元', '500万–2500万美元', '2500万–5000万美元', '5000万–1亿美元', '1亿美元以上'];
+  if (lang === 'it') return ['Meno di 5M$', '5M$ – 25M$', '25M$ – 50M$', '50M$ – 100M$', 'Oltre 100M$'];
+  if (lang === 'wo') return ['Lu gën a tuuti 5M$', '5M$ – 25M$', '25M$ – 50M$', '50M$ – 100M$', '100M$ ak lu ëpp'];
   return ['Under $5M', '$5M – $25M', '$25M – $50M', '$50M – $100M', '$100M+'];
 };
 
@@ -141,13 +146,17 @@ const DealDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
   const { language } = useLanguage();
-  const lang = language === 'wo' ? 'fr' : language;
+  const lang = language;
   const navigate = useNavigate();
 
   const dl = lang === 'fr'
     ? { capital: 'Capital', targetReturn: 'Rendement Cible', timeline: 'Calendrier', execSummary: 'Résumé Exécutif', capitalStack: 'Structure du Capital', financingStructure: 'Structure de Financement', total: 'Total', irrSensitivity: 'Analyse de Sensibilité IRR', scenarioAnalysis: 'Analyse de Scénarios', riskMatrix: 'Matrice de Risques', riskFactor: 'Facteur de Risque', likelihood: 'Probabilité', impact: 'Impact', mitigation: 'Atténuation', dealDocuments: 'Documents', noDocuments: 'Aucun document joint.', documentsNote: 'Documents ajoutés par l\'équipe.', expressInterest: 'Exprimer un Intérêt', fullName: 'Nom Complet', institution: 'Institution', commitmentRange: 'Engagement Indicatif', message: 'Message', selectRange: 'Sélectionner (optionnel)', signInRequired: 'Connectez-vous pour exprimer votre intérêt.', signIn: 'Se Connecter', interestRegistered: 'Intérêt Enregistré', interestBody: 'Votre expression d\'intérêt a été soumise. Un gestionnaire vous contactera sous 48 heures.', submitInterest: 'Soumettre l\'Intérêt', confidential: 'Confidentiel.', backToPipeline: 'Retour au Pipeline', viewReport: 'Voir le Rapport PDF', restricted: 'Intelligence Restreinte', restrictedBody: 'Les analyses complètes nécessitent un compte authentifié.', accessPortal: 'Accéder au Portail', dealNotFound: 'Transaction non trouvée', backToDealFlow: '← Retour aux Transactions', institutionalOnly: 'Institutionnel Uniquement', baseIRR: 'IRR de Base', stressedIRR: 'IRR Sous Stress', scenario: 'Scénario', sensitivityNote: 'Modélisation de sensibilité sur des scénarios macro, fx et d\'offtake.' }
     : lang === 'zh'
     ? { capital: '资本', targetReturn: '目标回报', timeline: '时间线', execSummary: '执行摘要', capitalStack: '资本结构', financingStructure: '融资结构', total: '总计', irrSensitivity: 'IRR敏感性分析', scenarioAnalysis: '情景分析', riskMatrix: '风险矩阵', riskFactor: '风险因素', likelihood: '可能性', impact: '影响', mitigation: '缓解措施', dealDocuments: '文档', noDocuments: '暂无附件。', documentsNote: '由交易团队添加。', expressInterest: '表达参与意向', fullName: '全名', institution: '机构', commitmentRange: '意向承诺范围', message: '消息', selectRange: '选择（可选）', signInRequired: '请登录以表达兴趣。', signIn: '登录', interestRegistered: '意向已登记', interestBody: '您的意向表达已提交给交易团队。关系经理将在48小时内联系您。', submitInterest: '提交意向', confidential: '机密。', backToPipeline: '返回管道', viewReport: '查看PDF报告', restricted: '受限情报', restrictedBody: '完整的交易分析需要认证账户。', accessPortal: '访问情报门户', dealNotFound: '未找到交易', backToDealFlow: '← 返回交易流', institutionalOnly: '仅限机构', baseIRR: '基础IRR', stressedIRR: '压力IRR', scenario: '情景', sensitivityNote: '基于宏观、外汇和承购压力情景的敏感性建模。' }
+    : lang === 'it'
+    ? { capital: 'Capitale', targetReturn: 'Rendimento Obiettivo', timeline: 'Cronoprogramma', execSummary: 'Sintesi Esecutiva', capitalStack: 'Struttura del Capitale', financingStructure: 'Struttura di Finanziamento', total: 'Totale', irrSensitivity: 'Analisi di Sensibilità IRR', scenarioAnalysis: 'Analisi di Scenario', riskMatrix: 'Matrice dei Rischi', riskFactor: 'Fattore di Rischio', likelihood: 'Probabilità', impact: 'Impatto', mitigation: 'Mitigazione', dealDocuments: 'Documenti dell\'Operazione', noDocuments: 'Nessun documento allegato.', documentsNote: 'I documenti sono caricati dal team dell\'operazione.', expressInterest: 'Manifestare Interesse alla Partecipazione', fullName: 'Nome e Cognome', institution: 'Istituzione', commitmentRange: 'Impegno Indicativo', message: 'Messaggio', selectRange: 'Seleziona intervallo (facoltativo)', signInRequired: 'Accedi per manifestare interesse in questa operazione.', signIn: 'Accedi', interestRegistered: 'Interesse Registrato', interestBody: 'La sua manifestazione di interesse è stata inviata al team dell\'operazione. Un relationship manager la contatterà entro 48 ore.', submitInterest: 'Invia Manifestazione di Interesse', confidential: 'Riservato — non condiviso esternamente.', backToPipeline: 'Torna alla Pipeline', viewReport: 'Vedi Rapporto PDF', restricted: 'Intelligence Riservata', restrictedBody: 'Analisi complete, struttura del capitale, matrice dei rischi e documenti istituzionali richiedono un account autenticato.', accessPortal: 'Accedi al Portale Intelligence', dealNotFound: 'Operazione non trovata', backToDealFlow: '← Torna al Deal Flow', institutionalOnly: 'Solo Istituzionale', baseIRR: 'IRR Caso Base', stressedIRR: 'IRR sotto Stress', scenario: 'Scenario', sensitivityNote: 'Sensibilità modellata su scenari di stress macroeconomici, valutari e di offtake. Il caso base assume il contesto dei tassi della banca centrale al primo trimestre 2026.' }
+    : lang === 'wo'
+    ? { capital: 'Alal', targetReturn: 'Njariñ bu ñu Bëgg', timeline: 'Jaar-jaaru Waxtu', execSummary: 'Xàmmeel bu Gàtt', capitalStack: 'Struktuur bu Alal', financingStructure: 'Struktuur bu Koppar', total: 'Mboolem', irrSensitivity: 'Saytu Sensibilite bu IRR', scenarioAnalysis: 'Saytu Senaaryo yi', riskMatrix: 'Matris bu Rìsk yi', riskFactor: 'Faktoor bu Rìsk', likelihood: 'Ndax mën na am', impact: 'Njeexital', mitigation: 'Way-wàññi', dealDocuments: 'Kayit yu Njaay gi', noDocuments: 'Amul kayit bu ñu boole.', documentsNote: 'Ekip bu njaay gi ñoo di yokk kayit yi.', expressInterest: 'Wax sa Bëgg-bëgg ci Bokk', fullName: 'Tur wu Mat', institution: 'Institisyon', commitmentRange: 'Ngëneel bu ñu Xalaat', message: 'Bataaxal', selectRange: 'Tànn ngëneel (soxlawul)', signInRequired: 'Dugg ngir wax sa bëgg-bëgg ci njaay bii.', signIn: 'Dugg', interestRegistered: 'Bëgg-bëgg bi Ñu ko Bind', interestBody: 'Sa bëgg-bëgg yónnee nañu ko ekip bu njaay gi. Kenn ci ñoom dina la woo ci 48 waxtu.', submitInterest: 'Yónnee Bëgg-bëgg bi', confidential: 'Sekere — duñu ko wall ci biti.', backToPipeline: 'Dellu ci Pipeline bi', viewReport: 'Xool Rapoor PDF bi', restricted: 'Xibaar yu Tëj', restrictedBody: 'Saytu yu mat, struktuur bu alal, matris bu rìsk ak kayit yu institisyonel dañu laaj kont bu ñu wóoral.', accessPortal: 'Dugg ci Portaal bu Xibaar', dealNotFound: 'Gisuñu njaay gi', backToDealFlow: '← Dellu ci Deal Flow', institutionalOnly: 'Institisyon rekk', baseIRR: 'IRR bu Sédd', stressedIRR: 'IRR ci Jafe-jafe', scenario: 'Senaaryo', sensitivityNote: 'Sensibilite bi ñu ko saytu ci senaaryo yu makro, coppite xaalis ak jënd. Sédd bi dafa jàppe njëgu bànk bu mag bi ci trimes bu njëkk 2026.' }
     : { capital: 'Capital', targetReturn: 'Target Return', timeline: 'Timeline', execSummary: 'Executive Summary', capitalStack: 'Capital Stack', financingStructure: 'Financing Structure', total: 'Total', irrSensitivity: 'IRR Sensitivity Analysis', scenarioAnalysis: 'Scenario Analysis', riskMatrix: 'Risk Matrix', riskFactor: 'Risk Factor', likelihood: 'Likelihood', impact: 'Impact', mitigation: 'Mitigation', dealDocuments: 'Deal Documents', noDocuments: 'No documents attached yet.', documentsNote: 'Documents are added by the deal team.', expressInterest: 'Express Participation Interest', fullName: 'Full Name', institution: 'Institution', commitmentRange: 'Indicative Commitment Range', message: 'Message', selectRange: 'Select range (optional)', signInRequired: 'Sign in to express interest in this deal.', signIn: 'Sign In', interestRegistered: 'Interest Registered', interestBody: 'Your expression of interest has been submitted to the deal team. A relationship manager will contact you within 48 hours.', submitInterest: 'Submit Interest', confidential: 'Confidential — not shared externally.', backToPipeline: 'Back to Pipeline', viewReport: 'View PDF Report', restricted: 'Restricted Intelligence', restrictedBody: 'Full deal analytics, capital stack, risk matrix, and institutional documents require an authenticated account.', accessPortal: 'Access Intelligence Portal', dealNotFound: 'Deal not found', backToDealFlow: '← Back to Deal Flow', institutionalOnly: 'Institutional Only', baseIRR: 'Base Case IRR', stressedIRR: 'Stressed IRR', scenario: 'Scenario', sensitivityNote: 'Sensitivity modelled across macro, fx, and offtake stress scenarios. Base case assumes central bank rate environment as of Q1 2026.' };
 
   const [deal, setDeal] = useState<Deal | null>(null);
@@ -547,7 +556,7 @@ const DealDetail = () => {
                                 {downloading === doc.id
                                   ? <Loader2 size={11} className="animate-spin" />
                                   : <Download size={11} />}
-                                {lang === 'fr' ? 'Télécharger' : lang === 'zh' ? '下载' : 'Download'}
+                                {pick(lang, 'Download', 'Télécharger', '下载', 'Scarica', 'Yeb')}
                               </button>
                             </div>
                           ))}
@@ -556,7 +565,7 @@ const DealDetail = () => {
                       <div className="px-5 py-3 bg-muted/30 border-t border-border">
                         <p className="text-[0.65rem] text-muted-foreground flex items-center gap-1.5">
                           <Shield size={10} className="text-accent" />
-                          {lang === 'fr' ? 'Documents réservés aux destinataires autorisés. Toute redistribution est strictement interdite. Impression désactivée pour les documents institutionnels.' : lang === 'zh' ? '文件仅限授权接收方使用。严禁再次分发。机构文件已禁用打印。' : 'Documents are for authorized recipients only. Redistribution is strictly prohibited. Printing disabled on institutional documents.'}
+                          {pick(lang, 'Documents are for authorized recipients only. Redistribution is strictly prohibited. Printing disabled on institutional documents.', 'Documents réservés aux destinataires autorisés. Toute redistribution est strictement interdite. Impression désactivée pour les documents institutionnels.', '文件仅限授权接收方使用。严禁再次分发。机构文件已禁用打印。', 'Documenti riservati esclusivamente ai destinatari autorizzati. Qualsiasi ridistribuzione è severamente vietata. Stampa disabilitata sui documenti istituzionali.', 'Kayit yi ñoo ngi ci ñi ñu may rekk. Wallaate ko tere na lool. Impërime tëj nañu ko ci kayit yu institisyonel.')}
                         </p>
                       </div>
                     </div>
@@ -597,7 +606,7 @@ const DealDetail = () => {
                               value={formData.full_name}
                               onChange={e => setFormData(f => ({ ...f, full_name: e.target.value }))}
                               required maxLength={100}
-                              placeholder={lang === 'fr' ? 'Votre nom complet' : lang === 'zh' ? '请输入您的姓名' : 'Your full name'}
+                              placeholder={pick(lang, 'Your full name', 'Votre nom complet', '请输入您的姓名', 'Il suo nome e cognome', 'Sa tur wu mat')}
                             />
                           </div>
                           <div>
@@ -607,7 +616,7 @@ const DealDetail = () => {
                               value={formData.institution}
                               onChange={e => setFormData(f => ({ ...f, institution: e.target.value }))}
                               required maxLength={100}
-                              placeholder={lang === 'fr' ? 'Fonds / Banque / Institution' : lang === 'zh' ? '基金 / 银行 / 机构' : 'Fund / Bank / Institution'}
+                              placeholder={pick(lang, 'Fund / Bank / Institution', 'Fonds / Banque / Institution', '基金 / 银行 / 机构', 'Fondo / Banca / Istituzione', 'Fond / Bànk / Institisyon')}
                             />
                           </div>
                           <div className="md:col-span-2">
@@ -628,7 +637,7 @@ const DealDetail = () => {
                               value={formData.message}
                               onChange={e => setFormData(f => ({ ...f, message: e.target.value }))}
                               required maxLength={1000}
-                              placeholder={lang === 'fr' ? 'Décrivez votre intérêt, vos exigences de due diligence ou vos questions pour l’équipe transaction…' : lang === 'zh' ? '请描述您的参与意向、尽调需求或希望与项目团队沟通的问题…' : 'Describe your interest, due diligence requirements, or questions for the deal team…'}
+                              placeholder={pick(lang, 'Describe your interest, due diligence requirements, or questions for the deal team…', 'Décrivez votre intérêt, vos exigences de due diligence ou vos questions pour l’équipe transaction…', '请描述您的参与意向、尽调需求或希望与项目团队沟通的问题…', 'Descriva il suo interesse, i requisiti di due diligence o le domande per il team dell’operazione…', 'Wax sa bëgg-bëgg, li nga soxla ci due diligence, walla say laaj ci ekip bu njaay gi…')}
                             />
                           </div>
                         </div>
