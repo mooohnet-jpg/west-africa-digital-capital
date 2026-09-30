@@ -556,7 +556,7 @@ const DealDetail = () => {
                                 {downloading === doc.id
                                   ? <Loader2 size={11} className="animate-spin" />
                                   : <Download size={11} />}
-                                {lang === 'fr' ? 'Télécharger' : lang === 'zh' ? '下载' : 'Download'}
+                                {pick(lang, 'Download', 'Télécharger', '下载', 'Scarica', 'Yeb')}
                               </button>
                             </div>
                           ))}
@@ -565,7 +565,7 @@ const DealDetail = () => {
                       <div className="px-5 py-3 bg-muted/30 border-t border-border">
                         <p className="text-[0.65rem] text-muted-foreground flex items-center gap-1.5">
                           <Shield size={10} className="text-accent" />
-                          {lang === 'fr' ? 'Documents réservés aux destinataires autorisés. Toute redistribution est strictement interdite. Impression désactivée pour les documents institutionnels.' : lang === 'zh' ? '文件仅限授权接收方使用。严禁再次分发。机构文件已禁用打印。' : 'Documents are for authorized recipients only. Redistribution is strictly prohibited. Printing disabled on institutional documents.'}
+                          {pick(lang, 'Documents are for authorized recipients only. Redistribution is strictly prohibited. Printing disabled on institutional documents.', 'Documents réservés aux destinataires autorisés. Toute redistribution est strictement interdite. Impression désactivée pour les documents institutionnels.', '文件仅限授权接收方使用。严禁再次分发。机构文件已禁用打印。', 'Documenti riservati esclusivamente ai destinatari autorizzati. Qualsiasi ridistribuzione è severamente vietata. Stampa disabilitata sui documenti istituzionali.', 'Kayit yi ñoo ngi ci ñi ñu may rekk. Wallaate ko tere na lool. Impërime tëj nañu ko ci kayit yu institisyonel.')}
                         </p>
                       </div>
                     </div>
@@ -606,7 +606,7 @@ const DealDetail = () => {
                               value={formData.full_name}
                               onChange={e => setFormData(f => ({ ...f, full_name: e.target.value }))}
                               required maxLength={100}
-                              placeholder={lang === 'fr' ? 'Votre nom complet' : lang === 'zh' ? '请输入您的姓名' : 'Your full name'}
+                              placeholder={pick(lang, 'Your full name', 'Votre nom complet', '请输入您的姓名', 'Il suo nome e cognome', 'Sa tur wu mat')}
                             />
                           </div>
                           <div>
@@ -616,7 +616,7 @@ const DealDetail = () => {
                               value={formData.institution}
                               onChange={e => setFormData(f => ({ ...f, institution: e.target.value }))}
                               required maxLength={100}
-                              placeholder={lang === 'fr' ? 'Fonds / Banque / Institution' : lang === 'zh' ? '基金 / 银行 / 机构' : 'Fund / Bank / Institution'}
+                              placeholder={pick(lang, 'Fund / Bank / Institution', 'Fonds / Banque / Institution', '基金 / 银行 / 机构', 'Fondo / Banca / Istituzione', 'Fond / Bànk / Institisyon')}
                             />
                           </div>
                           <div className="md:col-span-2">
@@ -637,7 +637,7 @@ const DealDetail = () => {
                               value={formData.message}
                               onChange={e => setFormData(f => ({ ...f, message: e.target.value }))}
                               required maxLength={1000}
-                              placeholder={lang === 'fr' ? 'Décrivez votre intérêt, vos exigences de due diligence ou vos questions pour l’équipe transaction…' : lang === 'zh' ? '请描述您的参与意向、尽调需求或希望与项目团队沟通的问题…' : 'Describe your interest, due diligence requirements, or questions for the deal team…'}
+                              placeholder={pick(lang, 'Describe your interest, due diligence requirements, or questions for the deal team…', 'Décrivez votre intérêt, vos exigences de due diligence ou vos questions pour l’équipe transaction…', '请描述您的参与意向、尽调需求或希望与项目团队沟通的问题…', 'Descriva il suo interesse, i requisiti di due diligence o le domande per il team dell’operazione…', 'Wax sa bëgg-bëgg, li nga soxla ci due diligence, walla say laaj ci ekip bu njaay gi…')}
                             />
                           </div>
                         </div>
