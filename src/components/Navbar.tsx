@@ -29,6 +29,14 @@ const Navbar = () => {
     setUserOpen(false);
   }, [location]);
 
+  // Lock background scroll while the mobile menu is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previous; };
+  }, [mobileOpen]);
+
   // Real-time pending verifications for admins
   useEffect(() => {
     if (!isAdmin || !user) { setPendingCount(0); return; }
@@ -274,8 +282,8 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-atlantic-900 border-t border-sand-200/10">
-          <div className="container mx-auto px-4 py-4 flex flex-col gap-1">
+        <div className="lg:hidden bg-atlantic-900 border-t border-sand-200/10 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
+          <div className="container mx-auto px-4 py-3 pb-10 flex flex-col gap-1">
             {navLinks.map(link => (
               <Link
                 key={link.href}
