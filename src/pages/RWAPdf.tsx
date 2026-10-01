@@ -162,7 +162,7 @@ const RWAPdf = () => {
 
       <div ref={contentRef} className="max-w-4xl mx-auto my-8 print:my-0 print:max-w-none shadow-2xl print:shadow-none">
         {/* COVER */}
-        <section data-pdf-section className="bg-atlantic-900 min-h-[900px] print:min-h-screen flex flex-col justify-between p-16 print:p-12 relative overflow-hidden">
+        <section data-pdf-section className="bg-atlantic-900 min-h-[560px] sm:min-h-[900px] print:min-h-screen flex flex-col justify-between p-5 sm:p-8 md:p-16 print:p-12 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 70% 30%, hsl(38,62%,52%) 0%, transparent 50%), radial-gradient(circle at 20% 80%, hsl(155,45%,30%) 0%, transparent 40%)' }} />
           <div className="relative z-10">
             <div className="flex items-start justify-between mb-16">
@@ -188,7 +188,7 @@ const RWAPdf = () => {
           </div>
           <div className="relative z-10">
             <div className="h-px bg-sand-200/15 mb-8" />
-            <div className="grid grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8">
               {[
                 { label: cover.pubDate, value: REPORT_DATE },
                 { label: cover.classLabel, value: cover.classValue },
@@ -209,7 +209,7 @@ const RWAPdf = () => {
 
         {/* BODY */}
         <div className="bg-white print:bg-white">
-          <div data-pdf-section className="bg-muted/50 border-b border-border px-16 print:px-12 py-5 flex items-center justify-between">
+          <div data-pdf-section className="bg-muted/50 border-b border-border px-5 sm:px-8 md:px-16 print:px-12 py-5 flex flex-wrap gap-2 items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="h-4 w-1 bg-accent rounded-full" />
               <span className="label-caps text-muted-foreground text-[0.6rem]">Senegal Capital Intelligence · {REPORT_NUMBER}</span>
@@ -217,7 +217,7 @@ const RWAPdf = () => {
             <span className="label-caps text-muted-foreground text-[0.6rem]">{REPORT_DATE}</span>
           </div>
 
-          <div className="px-16 print:px-12 py-12 space-y-12">
+          <div className="px-5 sm:px-8 md:px-16 print:px-12 py-8 sm:py-12 space-y-10 sm:space-y-12">
 
             {/* 01 */}
             <section data-pdf-section>
@@ -351,12 +351,12 @@ const RWAPdf = () => {
               <p className="body-editorial text-muted-foreground mb-6">
                 {n(L, 'Senegal\'s "Plan Sénégal Émergent" (PSE 2035) explicitly targets digital transformation as a development accelerator. RWA tokenization aligns perfectly with PSE priorities: infrastructure financing, private sector development, financial inclusion, and regional economic integration.', 'Le « Plan Sénégal Émergent » (PSE 2035) cible explicitement la transformation numérique comme accélérateur de développement. La tokenisation RWA s\'aligne parfaitement avec les priorités du PSE : financement des infrastructures, développement du secteur privé, inclusion financière et intégration économique régionale.', '塞内加尔的"新兴塞内加尔计划"（PSE 2035）明确将数字化转型作为发展加速器。RWA代币化与PSE优先事项完美契合：基础设施融资、私营部门发展、普惠金融和区域经济一体化。', 'Il « Plan Sénégal Émergent » (PSE 2035) individua esplicitamente la trasformazione digitale come acceleratore di sviluppo. La tokenizzazione RWA si allinea perfettamente alle priorità del PSE: finanziamento delle infrastrutture, sviluppo del settore privato, inclusione finanziaria e integrazione economica regionale.')}
               </p>
-              <div className="bg-atlantic-900 rounded-lg p-8 my-6">
+              <div className="bg-atlantic-900 rounded-lg p-5 sm:p-8 my-6">
                 <h3 className="font-serif text-sand-50 text-lg font-bold mb-6">{n(L, 'Implementation Roadmap', 'Feuille de Route de Mise en Œuvre', '实施路线图', 'Tabella di Marcia per l\'Attuazione')}</h3>
                 <div className="space-y-6">
                   {roadmap.map(phase => (
-                    <div key={phase.phase} className="flex gap-4">
-                      <div className="shrink-0 w-28">
+                    <div key={phase.phase} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
+                      <div className="shrink-0 sm:w-28">
                         <span className="label-caps text-accent text-[0.65rem]">{phase.phase}</span>
                         <p className="text-sand-200 text-xs font-semibold mt-0.5">{phase.title}</p>
                       </div>

@@ -177,7 +177,7 @@ const SolarPdf = () => {
 
       <div ref={contentRef} className="max-w-4xl mx-auto my-8 shadow-2xl">
         {/* COVER */}
-        <section data-pdf-section className="bg-atlantic-900 min-h-[900px] flex flex-col justify-between p-16 relative overflow-hidden">
+        <section data-pdf-section className="bg-atlantic-900 min-h-[560px] sm:min-h-[900px] flex flex-col justify-between p-5 sm:p-8 md:p-16 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 70% 30%, hsl(45,80%,55%) 0%, transparent 50%), radial-gradient(circle at 20% 80%, hsl(38,62%,52%) 0%, transparent 40%)' }} />
           <div className="relative z-10">
             <div className="flex items-start justify-between mb-16">
@@ -203,7 +203,7 @@ const SolarPdf = () => {
           </div>
           <div className="relative z-10">
             <div className="h-px bg-sand-200/15 mb-8" />
-            <div className="grid grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8">
               {[
                 { label: labels.pubDate, value: REPORT_DATE },
                 { label: labels.classification, value: labels.classValue },
@@ -220,7 +220,7 @@ const SolarPdf = () => {
 
         {/* BODY */}
         <div className="bg-white">
-          <div data-pdf-section className="bg-muted/50 border-b border-border px-16 py-5 flex items-center justify-between">
+          <div data-pdf-section className="bg-muted/50 border-b border-border px-5 sm:px-8 md:px-16 py-5 flex flex-wrap gap-2 items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="h-4 w-1 bg-yellow-500 rounded-full" />
               <span className="label-caps text-muted-foreground text-[0.6rem]">Senegal Capital Intelligence · {REPORT_NUMBER}</span>
@@ -228,7 +228,7 @@ const SolarPdf = () => {
             <span className="label-caps text-muted-foreground text-[0.6rem]">{REPORT_DATE}</span>
           </div>
 
-          <div className="px-16 py-12 space-y-12">
+          <div className="px-5 sm:px-8 md:px-16 py-8 sm:py-12 space-y-10 sm:space-y-12">
             {/* 01 - Executive Summary */}
             <section data-pdf-section>
               <div className="flex items-center gap-3 mb-5">
@@ -407,7 +407,7 @@ const SolarPdf = () => {
                 <span className="label-caps text-yellow-600 text-[0.65rem] border-l-2 border-yellow-500 pl-3">{labels.s06}</span>
               </div>
               <h2 className="font-serif text-foreground text-2xl font-bold mb-6">{labels.s06Title}</h2>
-              <div className="bg-atlantic-900 rounded-lg p-8">
+              <div className="bg-atlantic-900 rounded-lg p-5 sm:p-8">
                 <div className="space-y-6">
                   {(lang === 'fr' ? [
                     { phase: 'Phase 1 (2026)', title: 'Pilote', items: ['Accord avec LONGi/JA Solar pour 50MW de capacité', 'Premier mini-réseau tokenisé — village de Fatick', 'Cadre réglementaire BCEAO pour les tokens solaires'] },
@@ -426,8 +426,8 @@ const SolarPdf = () => {
                     { phase: 'Phase 2 (2027)', title: 'Expansion', items: ['200MW tokenized solar capacity', 'CATL battery storage integration', 'Secondary market platform launch'] },
                     { phase: 'Phase 3 (2028-2030)', title: 'Scale', items: ['1,000MW target — energy self-sufficiency', '$5B tokenized solar assets under management', 'Model replication across 5 ECOWAS countries'] },
                   ]).map(phase => (
-                    <div key={phase.phase} className="flex gap-4">
-                      <div className="shrink-0 w-28">
+                    <div key={phase.phase} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
+                      <div className="shrink-0 sm:w-28">
                         <span className="label-caps text-yellow-400 text-[0.65rem]">{phase.phase}</span>
                         <p className="text-sand-200 text-xs font-semibold mt-0.5">{phase.title}</p>
                       </div>
