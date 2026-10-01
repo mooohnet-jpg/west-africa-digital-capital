@@ -29,6 +29,14 @@ const Navbar = () => {
     setUserOpen(false);
   }, [location]);
 
+  // Lock background scroll while the mobile menu is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previous; };
+  }, [mobileOpen]);
+
   // Real-time pending verifications for admins
   useEffect(() => {
     if (!isAdmin || !user) { setPendingCount(0); return; }
