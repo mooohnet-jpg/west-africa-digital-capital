@@ -3,14 +3,17 @@ import { ArrowLeft, Download, Shield, Sun, Zap, DollarSign, Users, TrendingUp, G
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useRef, useState } from 'react';
 import { downloadPdfFromElement } from '@/lib/pdf-utils';
+import { SOLAR_WO } from './solar-pdf-wo';
 
-const DATES: Record<string,string> = { en: 'February 2026', fr: 'Février 2026', zh: '2026年2月', it: 'Febbraio 2026' };
+const DATES: Record<string,string> = { en: 'February 2026', fr: 'Février 2026', zh: '2026年2月', it: 'Febbraio 2026', wo: 'Féewiriye 2026' };
 const REPORT_NUMBER = 'SCI-SOLAR-2026-002';
 
 const SolarPdf = () => {
   const { language } = useLanguage();
-  const lang = language === 'wo' ? 'fr' : language;
-  const REPORT_DATE = DATES[lang] ?? DATES.en;
+  const isWo = language === 'wo';
+  const lang: string = isWo ? 'en' : language;
+  const w = (str: string) => (isWo ? (SOLAR_WO[str] ?? str) : str);
+  const REPORT_DATE = DATES[language] ?? DATES.en;
   const contentRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
 
@@ -26,7 +29,7 @@ const SolarPdf = () => {
     finally { setDownloading(false); }
   };
 
-  const labels = lang === 'fr'
+  const labelsRaw = lang === 'fr'
     ? { back: 'Retour à ARR & Numérique', download: 'Télécharger le PDF', downloading: 'Génération…',
         coverTitle: 'Tokenisation de l\'Énergie Solaire',
         coverSub: 'Répondre aux Besoins Énergétiques du Sénégal grâce à l\'Innovation Numérique et la Coopération Sino-Africaine',
@@ -110,7 +113,9 @@ const SolarPdf = () => {
         s06: '06 — Implementation Roadmap', s06Title: 'Implementation Plan',
       };
 
-  const tokenModels = lang === 'fr' ? [
+  const labels = Object.fromEntries(Object.entries(labelsRaw).map(([k, v]) => [k, w(v)])) as typeof labelsRaw;
+
+  const tokenModelsRaw = lang === 'fr' ? [
     { title: 'Tokens de Revenu Solaire', desc: 'Propriété fractionnée de fermes solaires avec distribution automatique des revenus via contrats intelligents. Rendement estimé: 12-18% par an.', icon: Sun },
     { title: 'Obligations Vertes Tokenisées', desc: 'Instruments de dette à revenu fixe adossés aux flux de trésorerie des projets solaires, avec coupon de 7-9% et maturité de 10-15 ans.', icon: DollarSign },
     { title: 'Tokens de Mini-Réseau Communautaire', desc: 'Les communautés rurales détiennent collectivement des mini-réseaux solaires via des tokens, recevant des dividendes des paiements d\'électricité.', icon: Users },
@@ -132,7 +137,9 @@ const SolarPdf = () => {
     { title: 'Tokenized Carbon Credits', desc: 'Solar projects generate verified carbon credits, tokenized for transparent trading on global markets.', icon: Globe },
   ];
 
-  const monetization = lang === 'fr' ? [
+  const tokenModels = tokenModelsRaw.map(m => ({ ...m, title: w(m.title), desc: w(m.desc) }));
+
+  const monetizationRaw = lang === 'fr' ? [
     { stream: 'Vente d\'Électricité (PPA)', value: '$0.08-0.12/kWh', growth: '+15% p.a.', desc: 'Contrats d\'achat d\'énergie à long terme avec SENELEC et consommateurs industriels' },
     { stream: 'Crédits Carbone', value: '$12-25/tCO2e', growth: '+20% p.a.', desc: 'Crédits carbone vérifiés sous les normes Gold Standard et Verra' },
     { stream: 'Dividendes Communautaires', value: '5-8% rendement', growth: 'Stable', desc: 'Distribution trimestrielle aux détenteurs de tokens communautaires' },
@@ -157,6 +164,7 @@ const SolarPdf = () => {
     { stream: 'Storage Revenue', value: '$0.03/kWh', growth: '+25% p.a.', desc: 'Battery storage systems providing grid stabilization services' },
     { stream: 'Data Services', value: '$50K-200K/yr', growth: '+30% p.a.', desc: 'IoT weather and energy data sold to research institutions' },
   ];
+  const monetization = monetizationRaw.map(r => ({ stream: w(r.stream), value: w(r.value), growth: w(r.growth), desc: w(r.desc) }));
 
   return (
     <div className="min-h-screen bg-muted/60 pt-16">
@@ -193,7 +201,7 @@ const SolarPdf = () => {
             <div className="h-px bg-gradient-to-r from-yellow-400 via-yellow-400/40 to-transparent mb-12 w-48" />
             <div className="mb-4 flex items-center gap-3">
               <Sun className="text-yellow-400" size={28} />
-              <span className="label-caps text-yellow-400 text-[0.65rem]">{lang === 'fr' ? 'Rapport de Recherche Stratégique' : lang === 'zh' ? '战略研究报告' : lang === 'it' ? 'Rapporto di Ricerca Strategica' : 'Strategic Research Report'}</span>
+              <span className="label-caps text-yellow-400 text-[0.65rem]">{w(lang === 'fr' ? 'Rapport de Recherche Stratégique' : lang === 'zh' ? '战略研究报告' : lang === 'it' ? 'Rapporto di Ricerca Strategica' : 'Strategic Research Report')}</span>
             </div>
             <h1 className="font-serif text-sand-50 text-4xl font-bold leading-tight mb-6 max-w-xl">
               {labels.coverTitle}
@@ -265,15 +273,15 @@ const SolarPdf = () => {
               {/* China solar production graph */}
               <div className="bg-muted/30 border border-border rounded-lg p-6">
                 <h3 className="font-serif text-foreground font-semibold text-sm mb-4">
-                  {lang === 'fr' ? 'Part de Production Mondiale de Panneaux Solaires' : lang === 'zh' ? '全球太阳能面板产能分布' : lang === 'it' ? 'Quota Mondiale di Produzione di Pannelli Solari' : 'Global Solar Panel Production Share'}
+                  {w(lang === 'fr' ? 'Part de Production Mondiale de Panneaux Solaires' : lang === 'zh' ? '全球太阳能面板产能分布' : lang === 'it' ? 'Quota Mondiale di Produzione di Pannelli Solari' : 'Global Solar Panel Production Share')}
                 </h3>
                 <div className="space-y-3">
                   {[
-                    { name: lang === 'fr' ? 'Chine' : lang === 'zh' ? '中国' : lang === 'it' ? 'Cina' : 'China', pct: 70, color: 'bg-red-500' },
-                    { name: lang === 'fr' ? 'Asie du Sud-Est' : lang === 'zh' ? '东南亚' : lang === 'it' ? 'Sud-est asiatico' : 'Southeast Asia', pct: 12, color: 'bg-yellow-500' },
-                    { name: lang === 'fr' ? 'Union Européenne' : lang === 'zh' ? '欧盟' : lang === 'it' ? 'Unione Europea' : 'European Union', pct: 8, color: 'bg-blue-500' },
-                    { name: lang === 'fr' ? 'Inde' : lang === 'zh' ? '印度' : lang === 'it' ? 'India' : 'India', pct: 5, color: 'bg-green-500' },
-                    { name: lang === 'fr' ? 'Autres' : lang === 'zh' ? '其他' : lang === 'it' ? 'Altri' : 'Others', pct: 5, color: 'bg-gray-400' },
+                    { name: w(lang === 'fr' ? 'Chine' : lang === 'zh' ? '中国' : lang === 'it' ? 'Cina' : 'China'), pct: 70, color: 'bg-red-500' },
+                    { name: w(lang === 'fr' ? 'Asie du Sud-Est' : lang === 'zh' ? '东南亚' : lang === 'it' ? 'Sud-est asiatico' : 'Southeast Asia'), pct: 12, color: 'bg-yellow-500' },
+                    { name: w(lang === 'fr' ? 'Union Européenne' : lang === 'zh' ? '欧盟' : lang === 'it' ? 'Unione Europea' : 'European Union'), pct: 8, color: 'bg-blue-500' },
+                    { name: w(lang === 'fr' ? 'Inde' : lang === 'zh' ? '印度' : lang === 'it' ? 'India' : 'India'), pct: 5, color: 'bg-green-500' },
+                    { name: w(lang === 'fr' ? 'Autres' : lang === 'zh' ? '其他' : lang === 'it' ? 'Altri' : 'Others'), pct: 5, color: 'bg-gray-400' },
                   ].map(item => (
                     <div key={item.name}>
                       <div className="flex justify-between text-xs mb-1">
@@ -322,10 +330,10 @@ const SolarPdf = () => {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-primary text-primary-foreground">
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Flux de Revenus' : lang === 'zh' ? '收入流' : lang === 'it' ? 'Flusso di Ricavo' : 'Revenue Stream'}</th>
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Valeur' : lang === 'zh' ? '价值' : lang === 'it' ? 'Valore' : 'Value'}</th>
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Croissance' : lang === 'zh' ? '增长' : lang === 'it' ? 'Crescita' : 'Growth'}</th>
-                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{lang === 'fr' ? 'Description' : lang === 'zh' ? '描述' : lang === 'it' ? 'Descrizione' : 'Description'}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{w(lang === 'fr' ? 'Flux de Revenus' : lang === 'zh' ? '收入流' : lang === 'it' ? 'Flusso di Ricavo' : 'Revenue Stream')}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{w(lang === 'fr' ? 'Valeur' : lang === 'zh' ? '价值' : lang === 'it' ? 'Valore' : 'Value')}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{w(lang === 'fr' ? 'Croissance' : lang === 'zh' ? '增长' : lang === 'it' ? 'Crescita' : 'Growth')}</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[0.8rem]">{w(lang === 'fr' ? 'Description' : lang === 'zh' ? '描述' : lang === 'it' ? 'Descrizione' : 'Description')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -344,7 +352,7 @@ const SolarPdf = () => {
               {/* Investment projection graph */}
               <div className="mt-6 bg-muted/30 border border-border rounded-lg p-6">
                 <h3 className="font-serif text-foreground font-semibold text-sm mb-4">
-                  {lang === 'fr' ? 'Projection d\'Investissement Solaire Tokenisé — Sénégal (M$)' : lang === 'zh' ? '代币化太阳能投资预测——塞内加尔（百万美元）' : lang === 'it' ? 'Proiezione degli Investimenti Solari Tokenizzati — Senegal (M$)' : 'Tokenized Solar Investment Projection — Senegal ($M)'}
+                  {w(lang === 'fr' ? 'Projection d\'Investissement Solaire Tokenisé — Sénégal (M$)' : lang === 'zh' ? '代币化太阳能投资预测——塞内加尔（百万美元）' : lang === 'it' ? 'Proiezione degli Investimenti Solari Tokenizzati — Senegal (M$)' : 'Tokenized Solar Investment Projection — Senegal ($M)')}
                 </h3>
                 <div className="flex items-end gap-2 h-40">
                   {[
@@ -389,7 +397,7 @@ const SolarPdf = () => {
                   { icon: Zap, title: 'Rural Electrification', desc: '500+ villages targeted for solar mini-grids powering irrigation, education, and healthcare.' },
                   { icon: Users, title: 'Local Employment', desc: '15,000+ direct jobs in installation, maintenance, and community management.' },
                   { icon: TrendingUp, title: 'Economic Inclusion', desc: '$10 minimum investment enables small savers to participate in solar infrastructure.' },
-                ]).map(item => (
+                ]).map(it => ({ ...it, title: w(it.title), desc: w(it.desc) })).map(item => (
                   <div key={item.title} className="data-callout text-center">
                     <item.icon size={24} className="text-yellow-600 mx-auto mb-3" />
                     <h3 className="font-serif font-semibold text-foreground text-sm mb-2">{item.title}</h3>
@@ -425,7 +433,7 @@ const SolarPdf = () => {
                     { phase: 'Phase 1 (2026)', title: 'Pilot', items: ['MOU with LONGi/JA Solar for 50MW capacity', 'First tokenized mini-grid — Fatick village', 'BCEAO regulatory framework for solar tokens'] },
                     { phase: 'Phase 2 (2027)', title: 'Expansion', items: ['200MW tokenized solar capacity', 'CATL battery storage integration', 'Secondary market platform launch'] },
                     { phase: 'Phase 3 (2028-2030)', title: 'Scale', items: ['1,000MW target — energy self-sufficiency', '$5B tokenized solar assets under management', 'Model replication across 5 ECOWAS countries'] },
-                  ]).map(phase => (
+                  ]).map(ph => ({ phase: w(ph.phase), title: w(ph.title), items: ph.items.map(w) })).map(phase => (
                     <div key={phase.phase} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
                       <div className="shrink-0 sm:w-28">
                         <span className="label-caps text-yellow-400 text-[0.65rem]">{phase.phase}</span>
@@ -452,17 +460,17 @@ const SolarPdf = () => {
             <section data-pdf-section className="pt-4">
               <div className="border-t border-border pt-6">
                 <p className="label-caps text-muted-foreground text-[0.6rem] mb-4">
-                  {lang === 'fr' ? 'Notes & Avertissements' : lang === 'zh' ? '注释与免责声明' : lang === 'it' ? 'Note e Avvertenze' : 'Footnotes & Disclaimers'}
+                  {w(lang === 'fr' ? 'Notes & Avertissements' : lang === 'zh' ? '注释与免责声明' : lang === 'it' ? 'Note e Avvertenze' : 'Footnotes & Disclaimers')}
                 </p>
                 <div className="space-y-2 text-[0.7rem] text-muted-foreground leading-relaxed">
-                  <p><sup>1</sup> {lang === 'fr' ? 'Les données solaires proviennent de l\'IRENA, de la Banque Mondiale (ESMAP) et du PERACOD.' : lang === 'zh' ? '太阳能数据来源于IRENA、世界银行（ESMAP）和PERACOD。' : lang === 'it' ? 'Dati solari tratti da IRENA, Banca Mondiale (ESMAP) e PERACOD.' : 'Solar data sourced from IRENA, World Bank (ESMAP), and PERACOD.'}</p>
-                  <p><sup>2</sup> {lang === 'fr' ? 'Les données de fabrication chinoise proviennent de l\'Association Chinoise de l\'Industrie Photovoltaïque (CPIA) 2025.' : lang === 'zh' ? '中国制造数据来源于中国光伏行业协会（CPIA）2025年报告。' : lang === 'it' ? 'Dati sulla produzione cinese dalla China Photovoltaic Industry Association (CPIA) 2025.' : 'Chinese manufacturing data from China Photovoltaic Industry Association (CPIA) 2025.'}</p>
-                  <p><sup>3</sup> {lang === 'fr' ? 'Ce document est préparé à des fins d\'information et d\'analyse uniquement. Il ne constitue pas un conseil en investissement.' : lang === 'zh' ? '本文件仅供信息和分析目的。不构成投资建议。' : lang === 'it' ? 'Il presente documento è redatto esclusivamente a fini informativi e di analisi. Non costituisce consulenza in materia di investimenti.' : 'This document is prepared for informational and analytical purposes only. It does not constitute investment advice.'}</p>
+                  <p><sup>1</sup> {w(lang === 'fr' ? 'Les données solaires proviennent de l\'IRENA, de la Banque Mondiale (ESMAP) et du PERACOD.' : lang === 'zh' ? '太阳能数据来源于IRENA、世界银行（ESMAP）和PERACOD。' : lang === 'it' ? 'Dati solari tratti da IRENA, Banca Mondiale (ESMAP) e PERACOD.' : 'Solar data sourced from IRENA, World Bank (ESMAP), and PERACOD.')}</p>
+                  <p><sup>2</sup> {w(lang === 'fr' ? 'Les données de fabrication chinoise proviennent de l\'Association Chinoise de l\'Industrie Photovoltaïque (CPIA) 2025.' : lang === 'zh' ? '中国制造数据来源于中国光伏行业协会（CPIA）2025年报告。' : lang === 'it' ? 'Dati sulla produzione cinese dalla China Photovoltaic Industry Association (CPIA) 2025.' : 'Chinese manufacturing data from China Photovoltaic Industry Association (CPIA) 2025.')}</p>
+                  <p><sup>3</sup> {w(lang === 'fr' ? 'Ce document est préparé à des fins d\'information et d\'analyse uniquement. Il ne constitue pas un conseil en investissement.' : lang === 'zh' ? '本文件仅供信息和分析目的。不构成投资建议。' : lang === 'it' ? 'Il presente documento è redatto esclusivamente a fini informativi e di analisi. Non costituisce consulenza in materia di investimenti.' : 'This document is prepared for informational and analytical purposes only. It does not constitute investment advice.')}</p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
                   <div>
                     <p className="label-caps text-muted-foreground text-[0.58rem]">Senegal Capital Intelligence</p>
-                    <p className="text-xs text-muted-foreground">Strategic Research · {REPORT_DATE}</p>
+                    <p className="text-xs text-muted-foreground">{w('Strategic Research')} · {REPORT_DATE}</p>
                   </div>
                   <p className="font-mono text-muted-foreground text-[0.65rem]">{REPORT_NUMBER}</p>
                 </div>
