@@ -3,13 +3,14 @@ import { ArrowLeft, Download, Shield, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useRef, useState } from 'react';
 import { downloadPdfFromElement } from '@/lib/pdf-utils';
+import { RWA_WO } from './rwa-pdf-wo';
 
-const DATES: Record<string,string> = { en: 'February 2026', fr: 'Février 2026', zh: '2026年2月', it: 'Febbraio 2026' };
+const DATES: Record<string,string> = { en: 'February 2026', fr: 'Février 2026', zh: '2026年2月', it: 'Febbraio 2026', wo: 'Féewiriye 2026' };
 const REPORT_NUMBER = 'SCI-RWA-2026-001';
 
-type Lang = 'en' | 'fr' | 'zh' | 'it';
+type Lang = 'en' | 'fr' | 'zh' | 'it' | 'wo';
 const n = (lang: Lang, en: string, fr: string, zh: string, it?: string) =>
-  lang === 'fr' ? fr : lang === 'zh' ? zh : lang === 'it' ? (it ?? en) : en;
+  lang === 'wo' ? (RWA_WO[en] ?? fr) : lang === 'fr' ? fr : lang === 'zh' ? zh : lang === 'it' ? (it ?? en) : en;
 
 const RWAPdf = () => {
   const { language } = useLanguage();
@@ -25,7 +26,7 @@ const RWAPdf = () => {
     finally { setDownloading(false); }
   };
 
-  const L = (language === 'wo' ? 'fr' : language) as Lang;
+  const L = language as Lang;
   const REPORT_DATE = DATES[L] ?? DATES.en;
   const labels = {
     back: n(L, 'Back to RWA & Digital', 'Retour à ARR & Numérique', '返回实物资产与数字化', 'Torna a RWA & Digitale'),
