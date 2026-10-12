@@ -30,7 +30,7 @@ const Insights = () => {
       <section className="relative py-24 bg-atlantic-900 overflow-hidden">
         <PageHeroImage src={heroImage} alt="Digital finance network across West Africa" />
         <div className="container mx-auto px-4 relative z-10">
-          <ScrollReveal variant="fade-up">
+          <div className="animate-fade-in-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
               <span className="label-caps text-accent text-[0.65rem]">{ip.headerLabel}</span>
@@ -39,7 +39,7 @@ const Insights = () => {
               <h1 className="display-lg text-sand-50 mb-5">{ip.headerTitle}</h1>
               <p className="text-sand-300 body-editorial">{ip.headerBody}</p>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 

@@ -50,7 +50,7 @@ const Partnerships = () => {
       <section className="relative py-24 bg-atlantic-900 overflow-hidden">
         <PageHeroImage src={heroImage} alt="Institutional meeting room overlooking a coastal city" />
         <div className="container mx-auto px-4 relative z-10">
-          <ScrollReveal variant="fade-up">
+          <div className="animate-fade-in-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
               <span className="label-caps text-accent text-[0.65rem]">{pp.headerLabel}</span>
@@ -59,7 +59,7 @@ const Partnerships = () => {
               <h1 className="display-lg text-sand-50 mb-5">{pp.headerTitle}</h1>
               <p className="text-sand-300 body-editorial">{pp.headerBody}</p>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 

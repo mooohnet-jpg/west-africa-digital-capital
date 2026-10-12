@@ -4,6 +4,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import SEOHead from '@/components/SEOHead';
+import PageHeroImage from '@/components/PageHeroImage';
 import rwaImage from '@/assets/rwa-digital.jpg';
 
 const RWADigital = () => {
@@ -51,12 +52,9 @@ const RWADigital = () => {
       <SEOHead title="RWA & Digital Assets — Tokenization" description="Real world asset tokenization for West African sovereignty — infrastructure bonds, mining royalties, and digital settlement frameworks." jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: 'RWA & Digital Assets — Tokenization' }} />
       {/* Header */}
       <section className="relative py-24 bg-atlantic-900 overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <img src={rwaImage} alt="RWA Digital Infrastructure" loading="lazy" className="w-full h-full object-cover" />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, hsl(218,42%,10%) 0%, hsl(218,42%,10%,0.7) 70%, transparent 100%)' }} />
-        </div>
+        <PageHeroImage src={rwaImage} alt="RWA Digital Infrastructure" />
         <div className="container mx-auto px-4 relative z-10">
-          <ScrollReveal variant="fade-up">
+          <div className="animate-fade-in-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
               <span className="label-caps text-accent text-[0.65rem]">{rp.headerLabel}</span>
@@ -65,7 +63,7 @@ const RWADigital = () => {
               <h1 className="display-lg text-sand-50 mb-5">{rp.headerTitle}</h1>
               <p className="text-sand-300 body-editorial">{rp.headerBody}</p>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 

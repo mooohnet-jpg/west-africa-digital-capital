@@ -10,6 +10,8 @@ import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import SEOHead from '@/components/SEOHead';
+import PageHeroImage from '@/components/PageHeroImage';
+import heroImage from '@/assets/deal-flow-hero.jpg';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { localizeDealContent, translateDealSector, translateDealStatus } from '@/lib/deal-localization';
@@ -243,20 +245,20 @@ const DealFlow = () => {
       <SEOHead title="Deal Flow — Active Transactions" description="Institutional deal flow for Senegal and ECOWAS — active infrastructure, energy, mining, and fintech transactions with sovereign alignment." jsonLd={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Deal Flow' }} />
       {/* Header */}
       <section className="py-24 bg-atlantic-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 30% 50%, hsl(38,62%,52%) 0%, transparent 60%)' }} />
+        <PageHeroImage src={heroImage} alt="Institutional deal room overlooking the Dakar coastline" />
         <div className="container mx-auto px-4 relative z-10">
-          <ScrollReveal variant="fade-up">
+          <div className="animate-fade-in-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
               <span className="label-caps text-accent text-[0.65rem]">{dp.headerLabel}</span>
             </div>
-          </ScrollReveal>
-          <ScrollReveal variant="fade-up" delay={80}>
+          </div>
+          <div className="animate-fade-in-up animate-delay-100">
             <div className="max-w-2xl">
               <h1 className="display-lg text-sand-50 mb-5">{dp.headerTitle}</h1>
               <p className="text-sand-300 body-editorial">{dp.headerBody}</p>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
