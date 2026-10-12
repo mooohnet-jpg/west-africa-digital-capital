@@ -5,6 +5,8 @@ import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import SEOHead from '@/components/SEOHead';
+import PageHeroImage from '@/components/PageHeroImage';
+import heroImage from '@/assets/sectors-hero.jpg';
 
 interface SectorBlock {
   icon: LucideIcon;

@@ -5,6 +5,8 @@ import { useAuth } from '@/hooks/useAuth';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import SEOHead from '@/components/SEOHead';
+import PageHeroImage from '@/components/PageHeroImage';
+import heroImage from '@/assets/insights-hero.jpg';
 
 const Insights = () => {
   const { t } = useLanguage();

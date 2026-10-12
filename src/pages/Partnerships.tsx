@@ -3,6 +3,8 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import SEOHead from '@/components/SEOHead';
+import PageHeroImage from '@/components/PageHeroImage';
+import heroImage from '@/assets/ecosystem-hero.jpg';
 
 const colorMap = {
   primary: { bar: 'bg-gradient-primary', icon: 'bg-primary/10 text-primary', role: 'text-primary', dot: 'bg-primary' },

@@ -5,6 +5,8 @@ import { useAuth } from '@/hooks/useAuth';
 import AuthGate from '@/components/AuthGate';
 import ScrollReveal from '@/components/ScrollReveal';
 import SEOHead from '@/components/SEOHead';
+import PageHeroImage from '@/components/PageHeroImage';
+import heroImage from '@/assets/leadership-hero.jpg';
 import carloPortrait from '@/assets/carlo-portrait.jpg';
 
 const Leadership = () => {
