@@ -3,6 +3,8 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import SEOHead from '@/components/SEOHead';
+import PageHeroImage from '@/components/PageHeroImage';
+import heroImage from '@/assets/why-senegal-hero.jpg';
 
 const WhySenegal = () => {
   const { t } = useLanguage();
@@ -28,8 +30,9 @@ const WhySenegal = () => {
     <div className="min-h-screen pt-16">
       <SEOHead title="Why Senegal — Investment Case" description="Discover why Senegal is West Africa's premier investment destination — political stability, Atlantic positioning, and ECOWAS gateway status." jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: 'Why Senegal — Investment Case', author: { '@type': 'Organization', name: 'Senegal Capital Intelligence' } }} />
       {/* Header */}
-      <section className="py-24 bg-atlantic-900">
-        <div className="container mx-auto px-4">
+      <section className="relative py-24 bg-atlantic-900 overflow-hidden">
+        <PageHeroImage src={heroImage} alt="Dakar coastline and Cap-Vert peninsula" />
+        <div className="container mx-auto px-4 relative z-10">
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />

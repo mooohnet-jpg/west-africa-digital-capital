@@ -5,6 +5,8 @@ import AuthGate from '@/components/AuthGate';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import SEOHead from '@/components/SEOHead';
+import PageHeroImage from '@/components/PageHeroImage';
+import heroImage from '@/assets/sectors-hero.jpg';
 
 interface SectorBlock {
   icon: LucideIcon;
@@ -56,8 +58,8 @@ const Sectors = () => {
     <div className="min-h-screen pt-16">
       <SEOHead title="Sectors — Senegal Investment Sectors" description="Explore key investment sectors in Senegal — energy, ports, real estate, agriculture, fintech, and mining opportunities in West Africa." jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: 'Senegal Investment Sectors' }} />
       {/* Header */}
-      <section className="py-20 bg-atlantic-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 40px, hsl(38,62%,52%) 40px, hsl(38,62%,52%) 41px)' }} />
+      <section className="py-24 bg-atlantic-900 relative overflow-hidden">
+        <PageHeroImage src={heroImage} alt="Solar arrays, port cranes and farmland in West Africa" />
         <div className="container mx-auto px-4 relative z-10">
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-6">

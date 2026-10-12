@@ -5,6 +5,8 @@ import { useAuth } from '@/hooks/useAuth';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import SEOHead from '@/components/SEOHead';
+import PageHeroImage from '@/components/PageHeroImage';
+import heroImage from '@/assets/insights-hero.jpg';
 
 const Insights = () => {
   const { t } = useLanguage();
@@ -25,8 +27,9 @@ const Insights = () => {
     <div className="min-h-screen pt-16">
       <SEOHead title="Insights — Stablecoin & Digital Finance" description="Strategic analysis of BCEAO-aligned digital payment infrastructure, stablecoin frameworks, and cross-border settlement for ECOWAS." />
       {/* Header */}
-      <section className="py-24 bg-atlantic-900">
-        <div className="container mx-auto px-4">
+      <section className="relative py-24 bg-atlantic-900 overflow-hidden">
+        <PageHeroImage src={heroImage} alt="Digital finance network across West Africa" />
+        <div className="container mx-auto px-4 relative z-10">
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />

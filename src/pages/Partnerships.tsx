@@ -3,6 +3,8 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import DataCallout from '@/components/DataCallout';
 import ScrollReveal from '@/components/ScrollReveal';
 import SEOHead from '@/components/SEOHead';
+import PageHeroImage from '@/components/PageHeroImage';
+import heroImage from '@/assets/ecosystem-hero.jpg';
 
 const colorMap = {
   primary: { bar: 'bg-gradient-primary', icon: 'bg-primary/10 text-primary', role: 'text-primary', dot: 'bg-primary' },
@@ -45,8 +47,9 @@ const Partnerships = () => {
     <div className="min-h-screen pt-16">
       <SEOHead title="Institutional Ecosystem — Senegal & WAEMU" description="The sovereign, multilateral and regulatory architecture Dakar Capital aligns with — ministries, development finance institutions and regional authorities. Prospective engagement scope, not signed partnerships." />
       {/* Header */}
-      <section className="py-24 bg-atlantic-900">
-        <div className="container mx-auto px-4">
+      <section className="relative py-24 bg-atlantic-900 overflow-hidden">
+        <PageHeroImage src={heroImage} alt="Institutional meeting room overlooking a coastal city" />
+        <div className="container mx-auto px-4 relative z-10">
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
