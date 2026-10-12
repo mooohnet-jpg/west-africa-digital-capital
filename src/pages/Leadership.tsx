@@ -40,8 +40,9 @@ const Leadership = () => {
     <div className="min-h-screen pt-16">
       <SEOHead title="Leadership — Senegal Capital Intelligence" description="Meet the leadership driving sovereign investment research and financial innovation for Senegal and West Africa." jsonLd={{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Leadership' }} />
       {/* Header */}
-      <section className="py-24 bg-atlantic-900">
-        <div className="container mx-auto px-4">
+      <section className="relative py-24 bg-atlantic-900 overflow-hidden">
+        <PageHeroImage src={heroImage} alt="Government building facade at blue hour" />
+        <div className="container mx-auto px-4 relative z-10">
           <ScrollReveal variant="fade-up">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-10 bg-accent" />
