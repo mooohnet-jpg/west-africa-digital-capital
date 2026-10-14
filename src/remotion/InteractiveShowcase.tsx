@@ -78,7 +78,7 @@ const Macro: React.FC<VideoProps> = (p) => {
   const labels = t.devices.split(' · ');
   return (
     <AbsoluteFill style={{ padding: '110px 140px' }}>
-      <Kicker locale={p.locale}>Dakar · {t.illustrative === 'Illustrative' ? 'West Africa' : 'ECOWAS'}</Kicker>
+      <Kicker locale={p.locale}>Dakar · ECOWAS · WAEMU</Kicker>
       <div style={{ fontFamily: font(p.locale), color: SAND, fontSize: 80, marginTop: 16, opacity: useFadeIn(5) }}>{t.macroTitle}</div>
       <div style={{ display: 'flex', gap: 60, marginTop: 50 }}>
         {t.macroStats.map((s, i) => {
