@@ -69,7 +69,7 @@ const Showcase = () => {
           {/* Player */}
           <div className="overflow-hidden rounded-xl border border-sand-500/15 shadow-2xl shadow-black/50">
             <Player
-              component={InteractiveShowcase}
+              component={InteractiveShowcase as unknown as React.ComponentType<Record<string, unknown>>}
               inputProps={inputProps}
               durationInFrames={VIDEO_DURATION}
               fps={VIDEO_FPS}
