@@ -37,6 +37,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfUse from "./pages/TermsOfUse";
 import InstitutionalAccessPage from "./pages/InstitutionalAccessPage";
 import Contact from "./pages/Contact";
+import Showcase from "./pages/Showcase";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -103,7 +104,8 @@ const App = () => (
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/terms-of-use" element={<TermsOfUse />} />
                 <Route path="/institutional-access" element={<InstitutionalAccessPage />} />
-                <Route path="/contact" element={<Contact />} />
+<Route path="/contact" element={<Contact />} />
+                <Route path="/showcase" element={<Showcase />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Layout>
