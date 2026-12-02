@@ -1,73 +1,121 @@
-# Welcome to your Lovable project
+# Senegal Capital Hub
 
-## Project info
+Enhance the existing strategic investment platform with the following upgrades:
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+PROJECT CONTEXT:
+Magazine-style Bloomberg × New York Times inspired platform promoting Senegal & ECOWAS investment opportunities. Institutional, geopolitical, visionary but analytical tone.
 
-## How can I edit this code?
+MAJOR UPGRADES:
 
-There are several ways of editing your application.
+1) AUTHENTICATION STRUCTURE (KEEP SIGN-IN LOCKED)
+- Maintain gated access model.
+- Public Pages: Home, Why Senegal & ECOWAS, Strategic Sectors, Institutional Partnerships, Leadership.
+- Locked (Login Required):
+   • Deal Flow Intelligence
+   • RWA Structuring Models
+   • Stablecoin & Digital Settlement Framework Papers
+   • Investor Dossiers
+   • Premium Reports (PDF-ready layouts)
+- Institutional-grade login UI (clean, executive, minimal).
 
-**Use Lovable**
+2) MULTI-LANGUAGE IMPLEMENTATION
+Add scalable internationalization (i18n) architecture.
+Languages:
+- English (default)
+- French
+- Wolof
+- Chinese (Simplified)
+- Italian
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Requirements:
+- Language selector dropdown in navbar.
+- SEO-friendly language routing.
+- Structured translation files for scalability.
+- Translated placeholder content for hero sections and sector summaries.
 
-Changes made via Lovable will be committed automatically to this repo.
+3) NEW STRATEGIC SECTION: RWA & DIGITAL FINANCIAL INFRASTRUCTURE
+Create a premium analytical section titled:
+"Real World Assets & Digital Capital Formation"
 
-**Use your preferred IDE**
+Subsections:
+A) Infrastructure Tokenization
+- Energy projects
+- Ports & logistics corridors
+- Gas-to-power infrastructure
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+B) Mining & Commodity-Backed Structures
+- Tokenized gold output
+- Structured offtake financing
+- Blended finance integration
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+C) Real Estate & Tourism Tokenization
+- Mixed-use development
+- Eco-resort fractional models
 
-Follow these steps:
+D) Agricultural Value Chain Digitalization
+
+For each subsection include blocks:
+- Strategic Opportunity
+- Capital Market Impact
+- Regulatory Considerations (conceptual, no legal claims)
+- Institutional Alignment (BCEAO, Ministries, BOAD)
+- Asian Partnership Angle (Hong Kong, Singapore, China)
+
+4) STABLECOIN & CROSS-BORDER SETTLEMENT FRAMEWORK
+Create analytical section explaining:
+- Stablecoins for remittances
+- Intra-ECOWAS trade settlement rails
+- USD-backed vs commodity-backed settlement concepts
+- Compliance alignment with regional banking frameworks
+- Institutional-grade custody and transparency models
+
+Tone: analytical and structured. No speculative or promotional language.
+
+5) HOMEPAGE ADDITION
+Add strategic manifesto block:
+"From Natural Resources to Digital Assets: Structuring the Next Phase of West African Capital Formation."
+
+6) DESIGN CONTINUITY
+- Maintain Atlantic blue primary, professional green secondary, sand neutrals.
+- Editorial serif headlines + clean sans body.
+- Clear section dividers.
+- Data callout boxes.
+- Magazine feature layouts.
+- Smooth scroll animations.
+
+7) NAVIGATION UPDATE
+Home
+Why Senegal
+Sectors
+RWA & Digital Infrastructure
+Institutional Partnerships
+Insights
+Leadership
+Login
+
+No ecommerce.
+Maintain responsiveness.
+Position platform as sovereign-grade investment intelligence hub.
+
+This project was built with [Lovable](https://lovable.dev).
+
+**Live app**: https://west-africa-digital-capital.lovable.app
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/bdf88c73-e6ed-4940-8d54-e96144b8315a).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
